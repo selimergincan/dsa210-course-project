@@ -1,0 +1,186 @@
+{
+  "method": "metadata-only; timestamps and trend-list lengths only",
+  "trend_names_read": false,
+  "fixtures": 21,
+  "cities": 12,
+  "possible_city_bins_per_phase": 1512,
+  "valid_city_bins_per_phase": {
+    "pre": 1447,
+    "post": 1456
+  },
+  "all_fixtures_have_all_cities_with_at_least_4_of_6_in_both_phases": true,
+  "duplicate_metadata_counts": {
+    "identical_metadata_duplicates": 0,
+    "conflicting_length_timestamps": 0
+  },
+  "per_fixture": [
+    {
+      "fixture_id": "234850",
+      "pre_valid_city_bins": 72,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 72,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234865",
+      "pre_valid_city_bins": 72,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 72,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234872",
+      "pre_valid_city_bins": 72,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 72,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "247177",
+      "pre_valid_city_bins": 72,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 72,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234884",
+      "pre_valid_city_bins": 72,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 72,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234892",
+      "pre_valid_city_bins": 72,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 72,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234901",
+      "pre_valid_city_bins": 72,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 72,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "247199",
+      "pre_valid_city_bins": 67,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 71,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234919",
+      "pre_valid_city_bins": 66,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 69,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "2037607",
+      "pre_valid_city_bins": 69,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 68,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "2037615",
+      "pre_valid_city_bins": 70,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 66,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234938",
+      "pre_valid_city_bins": 66,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 69,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234942",
+      "pre_valid_city_bins": 70,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 68,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "247187",
+      "pre_valid_city_bins": 69,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 69,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234955",
+      "pre_valid_city_bins": 56,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 70,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234962",
+      "pre_valid_city_bins": 70,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 67,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234973",
+      "pre_valid_city_bins": 68,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 69,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234982",
+      "pre_valid_city_bins": 68,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 68,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "234991",
+      "pre_valid_city_bins": 68,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 71,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "235036",
+      "pre_valid_city_bins": 69,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 69,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    },
+    {
+      "fixture_id": "248738",
+      "pre_valid_city_bins": 67,
+      "pre_cities_with_at_least_4_of_6": 12,
+      "post_valid_city_bins": 58,
+      "post_cities_with_at_least_4_of_6": 12,
+      "cities_with_at_least_4_of_6_in_both_phases": 12
+    }
+  ]
+}

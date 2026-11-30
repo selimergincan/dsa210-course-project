@@ -1,0 +1,135 @@
+# Selim Ergincan • DSA 210 proje protokolü
+
+**Sürüm 3 · 30 Kasım 2026 · İç çalışma belgesi**
+
+## Araştırma sorusu
+
+2023’ün ilk yarısındaki Fenerbahçe A takımı maçlarında, Türkiye ve 12 il için eş zamanlı X/Twitter gündem listelerindeki maça özgü başlıkların şehir–ülke uyuşmazlığı maçtan önceki üç saat ile maç başlangıcından sonraki üç saatte nasıl değişiyor? İlk 10 sırayla bulunan sonuç, arşivde yayımlanan listenin tamamına bakınca ne kadar değişiyor?
+
+Burada “görünürlük”, arşivdeki bir trend başlığının listede yer almasıdır. Tweet, kullanıcı, taraftar sayısı, takım desteği, oy verme davranışı veya nedensel etki ölçmüyoruz.
+
+## 1. Yenilik iddiamız ve sınırı
+
+Yenilik iddiasını altı doğrudan veya yakın birincil çalışmayla karşılaştırdık. Bu, hedefli bir taramadır; sistematik literatür taraması değildir.
+
+| Çalışma | Veri ve soru | Bizim konumuzla örtüşen taraf | Bu projeden ayrıldığı nokta |
+|---|---|---|---|
+| Najafi ve ark. (2024), [#Secim2023 veri makalesi](https://doi.org/10.1038/s41598-024-58006-w) | Türkiye ve 12 il için gündem verisi; gündemlerin zaman içindeki görünümü ve şehir/ülke benzerliği | Aynı arşiv ve yerel–ulusal trend karşılaştırması; bu nedenle genel şehir–ülke benzerliği bizim yeniliğimiz değildir | Biz sabit bir gerçek maç fikstürünü olay çıpası yapıyor, kaynaklı maç etiketlerinin görünürlüğünü eşlenmiş maç pencerelerinde ölçüyor ve ilk 10 ile arşivde dönen tüm girdileri aynı gözlemlerde kıyaslıyoruz |
+| Van Horn, Beveridge ve Morey (2016), [Attention Ecology](https://dhq-static.digitalhumanities.org/pdf/000271.pdf) | ABD’de dokuz şehir ve ülke listelerinde beş dakikada bir arşivlenen ilk 10 trend; trend dolaşımı ve coğrafi yayılım | Yerel ve ulusal trend listelerini birlikte incelemesi ve ilk 10 listesini kullanması yakın yöntemsel örnektir | Fikstür-temelli futbol olayı ve maç başına eşlenmiş görünürlük sorusu yoktur; ilk 10/tam arşiv listesi duyarlılığını bu Türkiye vaka tasarımıyla ele almaz |
+| Öztürkcan ve ark. (2019), [Türkiye liglerinde futbol tweetleri](https://doi.org/10.1080/0144929X.2019.1583284) | 2013 ve 2018 Türk ligleri için gerçek zamanlı tweet akışları; maç öncesi, maç sırası ve sonrası tweet hacmi | Türk futbolu ve maç çevresindeki zaman pencereleri örtüşür | Tweet hacmi/ileti davranışı ölçer; şehir ve Türkiye gündem listelerindeki başlık sırası veya görünürlüğünü ölçmez |
+| Higham ve ark. (2014), [Anticipating Activity in Social Media Spikes](https://arxiv.org/abs/1406.2017) | İngiltere Premier Ligi teknik direktör haberi ve Bundesliga maçı çevresinde Twitter etkinliği; ağ yapısıyla etkinlik sıçramalarını modelleme | Futbol olayı çevresinde Twitter verisini ve zamansal etkinlik değişimini inceler; konuya en yakın olay-temelli çalışmalardan biridir | Kullanıcı/tweet etkinliğini tahmin eder; Türkiye ile şehirlerin trend listelerindeki etiket görünürlüğünü veya liste derinliğini eşleştirmez |
+| Akpınar (2022), [derbi hashtag analizi](https://doi.org/10.52693/jsas.1214612) | Galatasaray–Beşiktaş derbisi için `#GSvBJK` etiketli 49.258 tweet; hashtag, emoji ve n-gram analizi | Maça özgü etiketin kullanımı ve Türk futbolu doğrudan örtüşür | Tek maçın tweet içeriklerini inceler; eşlenmiş şehir–ülke trend listesi veya liste derinliği karşılaştırması yapmaz |
+| Tabuk ve Karadağ (2022), [dört kulübün kurumsal Twitter hesapları](https://doi.org/10.30769/usbd.1211775) | Dört büyük kulübün 1 Ağustos 2019–10 Ağustos 2020 tarihli resmî gönderileri; hashtag ve içerik kullanımı | Türk kulüplerinin hashtag pratikleri ile futbol/diğer branş ayrımı için bağlam sağlar | Kulüplerin yayımladığı gönderileri inceler; kullanıcıların şehir/ülke trend listelerini incelemez |
+
+Bu karşılaştırmadan çıkan **sınırlı ve savunulabilir katkı** şudur: gerçek fikstürden tüm uygun maçları önceden belirlemek (etiket görünmese de maçı paydada tutmak); Türkiye ve il listelerini aynı 30 dakikalık aralık içinde zaman bakımından eşlemek; her maç için maç-özgü, kaynaklandırılmış etiket görünürlüğünü maç öncesi ve maç başlangıcından sonraki sabit pencerelerde karşılaştırmak; ilk 10 ile arşivde dönen bütün girdileri aynı eşlenmiş kayıtlarda duyarlılık analizi olarak kıyaslamak; önce illeri, sonra maçları eşit ağırlıklandırmak. Bu, mevcut genel trend benzerliği ve tweet hacmi çalışmalarının aynısı değildir; ancak hedefli tarama literatürde “ilk” olduğumuzu kanıtlamaz. Son metinde “ilk çalışma” denmeyecek.
+
+Fenerbahçe vakası Selim’in ilgisiyle kişisel anlam taşır; tek başına yöntemsel yenilik değildir. Selim’in uzun futbol geçmişi, otomatik sonuçları veya faz/şehir bilgisini görmeden, bir başlığın ilgili maçı mı, başka branşı/olayı mı anlattığını gerekçeli biçimde değerlendireceği kör etiket denetimine katkı sağlar. Bu deneyim bir veri kaynağı veya bağımsız uzman doğrulaması gibi sunulmayacaktır.
+
+## 2. Veri ve çalışma kapsamı
+
+Ana kaynak Sabancı Viral Lab’ın Harvard Dataverse’te yayımladığı #Seçim2023 gündem arşivinin 8. sürümüdür. Katalogda Türkiye ve 12 il için Ocak–Haziran 2023 arasında 78 aylık dosya vardır. `data/dataverse_manifest.csv` dosya kimliklerini, boyutları ve katalog MD5 değerlerini saklar; ham arşivler `data/raw/` dizinindedir. Tüm 78 yerel dosyanın boyutu ve MD5 değeri katalogla karşılaştırıldı; yerel dosya kümesinde eksik veya fazladan dosya bulunmadı. Sıkıştırılmış dosyaların tamamı açılabilir. [Veri kümesi ve sürüm kaydı](https://doi.org/10.7910/DVN/QJA1ZW)
+
+| Arşiv bölgesi | Yerel dosya etiketi |
+|---|---|
+| Türkiye | `Turkey` |
+| Adana, Ankara, Antalya, Bursa | `Adana`, `Ankara`, `Antalya`, `Bursa` |
+| Diyarbakır, Eskişehir, Gaziantep, İstanbul | `Diyarbakır`, `Eskişehir`, `Gaziantep`, `Istanbul` |
+| İzmir, Kayseri, Konya, Mersin | `Izmir`, `Kayseri`, `Konya`, `Mersin` |
+
+Fikstür defteri `data/fixtures_2023_h1.csv` 28 aday karşılaşma içerir. Bunun 26’sı sahada oynanmış resmî A takım maçıdır: 19 Süper Lig, 5 Türkiye Kupası ve 2 UEFA Avrupa Ligi. İki hükmen sonuçlanan lig maçı oynanmadığı için maç günü gündemi olarak analize girmez. Her satırın resmî maç kartı veya UEFA karşılaşma kaynağı bulunur.
+
+**Mayıs ayrımı:** 3, 7, 18, 24 ve 30 Mayıs’ta oynanan beş maç, dört ildeki keşif pilotunda zaten kullanıldı. Etiket ve zaman eşleme kuralları bu pilot sırasında geliştirildi. Bu beş maçı ana hipotez sınamasına katmak, kuralı gördüğümüz veride sınamak olur. Bu nedenle ana, doğrulayıcı örneklem Ocak–Nisan ve Haziran’daki 21 oynanmış maçtır. Mayıs pilotu ayrı gösterilir; ana sonuçlarla birleştirilmez. Mayıs’ın diğer sekiz il dosyası sırf kapsamı büyütmek için doğrulayıcı analize eklenmez.
+
+## 3. Sabit analiz birimleri ve hipotez
+
+- **Olay:** resmî fikstürdeki tek bir Fenerbahçe A takım maçı.
+- **Eşlenmiş gözlem:** maç öncesi ve maç başlangıcından sonraki üçer saatlik pencerelerin her birinde altı adet 30 dakikalık aralıktan biri, Türkiye listesi ve 12 il listesinden biri.
+- **Görünme:** önceden kaynaklandırılmış o maça özgü başlık veya etiketin ilgili listede bulunması. Aynı listede iki eşanlamlı yazım bulunması tek görünmedir.
+- **Birincil sonuç:** geçerli aralıklarda Türkiye ve bir ilin ilk 10 listesinin maça özgü görünürlük bakımından farklı olduğu aralıkların oranı.
+
+Her aralık şu dört hücreden tam birine girer: ikisinde de var, yalnız şehirde var, yalnız Türkiye’de var, ikisinde de yok. “İkisi de yok” gözlenmiş sıfırdır; eksik aralık değildir. Yönlü iki uyuşmazlık hücresi ayrıca raporlanır.
+
+**Birincil H0:** ilk 10 listelerindeki maç başına Türkiye–şehir uyuşmazlık oranı, maç öncesi ve maç başlangıcından sonraki üç saat arasında sistematik olarak değişmez. **Birincil H1:** eşlenmiş maçlardaki faz farkı sistematik olarak sıfırdan farklıdır; yön iki taraflıdır. Arşivdeki tam listenin ilk 10’a göre farkı ikincil sıra-derinliği analizidir. Birincil betimleme iki fazdaki oranları, aralarındaki yüzde puan farkını ve kapsama sayılarını gösterir; tek bir p-değeriyle sonuç verilmeyecek.
+
+## 4. Maça özgü etiket sözlüğü
+
+Etiket sözlüğü ana arşivdeki trend adları açılmadan oluşturulup tarihlenir. Her satırda ifade, normalleştirilmiş biçim, etiket türü, kaynak URL’si, kaynağın/duyurunun tarihi, kaynak türü, gerekçe ve durum tutulur.
+
+1. Birincil etiket için önce tarihli, maça özgü bir hashtag aranır. Resmî kulüp, organizasyon veya yayıncı hesabının paylaşımı; bu paylaşımı ve tarihini açıkça aktaran doğrulanabilir maç haberiyle desteklenebilir.
+2. Bir maç için böyle bir hashtag bulunamazsa, tahminî kısaltma üretmek yerine fikstür CSV’sindeki resmî ev sahibi ve deplasman adlarından sabit biçimde `ev sahibi - deplasman` kanonik eşleşme adı oluşturulur. Bu satır `canonical_fixture_pair` türüyle işaretlenir; TFF/UEFA fikstür kartı kaynak gösterilir.
+3. Her maç için yalnızca birincil sözlük etiketi kullanılır. `label_type` alanı `official_match_hashtag` veya `canonical_fixture_pair` olur. Ana tahmin bu önceden belirlenmiş hiyerarşiyle bütün uygun maçları kapsar; etiket türüne göre ayrı özet ve kanonik yedekli maçları dışarıda bırakan duyarlılık analizi de raporlanır. Sekizden az maç içeren tür grupları çıkarımsal değil betimleyici sonuç olarak sunulur; sekiz ve üstü grup özeti de ikincil/keşifsel karşılaştırmadır, birincil hipotezin yerine geçmez.
+4. İki takımın maç eşleşmesine özgü kısaltmaları ancak tarihli, doğrulanabilir bir kaynakla bu maça bağlandığında kabul edilir. Sözlükte kaynağı bulunmayan varyant, sonuçta görüldükten sonra eklenmez.
+5. Tek başına `Fenerbahçe`, tek takım kısaltması, oyuncu adı, genel tezahürat ve tekrar eden genel maç günü etiketi yeterli kanıt değildir. Bir etiketin futbol yerine basketbol/voleybol gibi başka branşı anlatma ihtimali varsa “belirsiz” sınıfında kalır.
+6. Unicode normalleştirme, Türkçe `I/İ/ı/i`, büyük-küçük harf, boşluk, noktalama, `#` ve ayraç eşlemesi açıkça tanımlanır. Yazım birleştirmeleri, kelime/etiket sınırlarını korur; gelişigüzel alt dize eşleşmesi yapılmaz.
+7. Selim, otomatik sınıflandırma ve ulusal/şehir sonucu gösterilmeden, farklı maçlardan isabet ve isabet olmayan örnekleri “bu maç”, “başka olay/branş” veya “belirsiz” diye gerekçelendirir. Örnekleme tohumu ve seçilme olasılığı saklanır. Bu denetim tüm sözlüğü hatasız ilan etmek için değil, hata türlerini ve yanlış sınıflandırma riskini görünür kılmak içindir.
+
+Ders yönergesi #Seçim2023 veri kümesini başka çevrimiçi kaynaklarla birleştirmeye izin verir; hashtag dışında tek bir zorunlu etiket biçimi koymaz. Bu yüzden TFF/UEFA fikstür adını iki kaynaklanmış yedek etiket olarak kullanmak ders kuralı açısından ek onay gerektirmiyor; yöntemsel riskini `label_type` ile açıkça ayırıp hashtag bulunan maçlardaki duyarlılık sonucuyla göstereceğiz. Bu nokta için hocaya e-posta atmak gerekmiyor. Yine de sözlü teyit istenirse ders/ofis saatinde sorulabilir; 24 Kasım duyurusu proje önerileri için e-posta göndermemeyi söylüyor.
+
+Ana sözlük hazırlanırken Mayıs pilotu yöntem geliştirme amacıyla kullanılabilir. Ocak–Nisan ve Haziran ana sonuçları, sözlük ve analiz kuralı dondurulana kadar açılmaz. Sözlükte sonradan hata bulunursa önceki sürüm saklanır; düzeltme tarihi, nedeni ve ana sonuca etkisi raporlanır.
+
+## 5. Eşleme ve sayım algoritması
+
+1. Fikstürdeki başlama anını saat dilimi bilgisiyle oku; arşiv `as_of` zamanlarını UTC’ye çevir. Sunumda TSİ göster.
+2. Her maç için iki pencere oluştur: maç öncesi `[başlama − 3 saat, başlama)` ve maç başlangıcından sonraki `[başlama, başlama + 3 saat)`. Her pencereyi kendi başlangıcından itibaren altı eşit, örtüşmeyen 30 dakika aralığa böl. Başlama anı ikinci pencereye dahildir; her pencerenin son sınırı hariçtir.
+3. Her aralıkta önce orta noktaya zaman bakımından en yakın Türkiye kaydını seç. Eşitlikte erken kayıt kazanır. Ardından her il için aynı aralıkta bu Türkiye kaydına en yakın il kaydını seç; eşitlikte erken kayıt kazanır. Şehirler aynı Türkiye kaydıyla karşılaştırılır.
+4. En yakın kayıt seçimini liste içeriğine bakmadan yap. İki kayıttan biri yoksa, zaman farkı 10 dakikayı aşıyorsa veya seçilen iki listeden biri 10 başlıktan kısaysa aralık ilk-10 analizinde geçersizdir. Dışlama nedenini ve dakika farkını sakla. 10 dakika ana toleranstır.
+5. Aynı bölge ve `as_of` için tamamen aynı yinelenen satırları tekilleştirip say. Aynı bölge/zamanda içerik çelişiyorsa bu zaman damgasını kullanma; sessizce birini seçme.
+6. Seçilen iki listede doğrulanmış maç sözlüğünü ara. İlk 10 ve aynı gözlemlerin arşivde dönen bütün başlıkları üzerinde ayrı görünürlük bayrağı oluştur. Ham sıralamayı veya tweet hacmini yeniden hesaplama.
+7. Her maç–il–faz için altı aralığın dört hücre toplamı geçerli aralık sayısıdır. Uyuşmazlık oranı `(yalnız şehir + yalnız Türkiye) / geçerli aralık`; iki yönün oranı aynı paydayla ayrı verilir. En az bir tarafta görünür olan aralıklardaki koşullu uyuşmazlık oranı, paydayı ve tanımsız durumunu belirterek ikincil olarak verilir.
+8. Bir maç–il–faz özeti için en az 4/6 geçerli aralık gerekir. Bir maçın birincil faz karşılaştırmasına girmesi için aynı en az 8/12 ilin hem öncesi hem sonrası bu koşulu karşılamalıdır. Her il için iki fazın oran farkını hesapla. Önce eşleşen illeri eşit ağırlıkla ortala, sonra uygun maçları eşit ağırlıkla ortala. Tüm 12 ili, her fazın kapsamasını ve iki fazda eşleşen il sayısını tabloda göster. Eşikler sonuçlara bakılmadan belirlenir.
+
+## 6. İstatistik, belirsizlik ve sağlamlık
+
+- Ana grafik her uygun maç için ilk-10 uyuşmazlık oranını maç öncesi ve maç başlangıcından sonraki iki fazda bağlar. Tam liste için aynı eşlenmiş gözlemlerle ikinci panel eklenir; yalnız şehir/yalnız Türkiye yönleri ve kapsama sayıları da gösterilir.
+- Birincil faz karşılaştırması yalnız ilk-10 listelerinde yapılır. Belirsizlik aralığı maçları küme olarak yeniden örnekleyen sabit tohumlu bootstrap ile tahmin edilir; zaman aralıklarını veya illeri bağımsız maç gibi sayma. Sıfır olmayan maç faz farklarının yönü için iki taraflı tam işaret testi yardımcı ölçüdür. Teste giren maç ve sıfır fark sayısı raporlanır. Az maç varsa çözünürlük ve gücün sınırlı olduğu açıkça yazılır.
+- Sıra derinliği analizinde ilk 10 ile tam yayımlanan liste aynı eşlenmiş kayıt çiftlerinde karşılaştırılır; her iki listede de en az 10 başlık bulunması gerekir. Böylece tam liste ölçümü, ilk-10 analizinden daha kısa listeleri ekleyerek paydasını değiştirmez. Ek derinlik duyarlılığında ilk 5/10/20, iki listenin de en az 20 başlığa ulaştığı ortak gözlem altkümesinde hesaplanır. Her derinlik ve faz için payda ayrıca yazılır.
+- Önceden belirlenmiş sağlamlık kontrolleri: zaman toleransı 5/10/15 dakika; derinlik 5/10/20/tam liste ve her biri için ortak gözlem altkümesi; uygun il eşiği 6/8/10; her maçı sırayla dışarıda bırakma; maç öncesi ve sonrası fazları ayrı gösterme; Mayıs pilotunu ana analizden ayrı tutma. Bu karşılaştırmalar yeni birincil sonuç seçmek için kullanılmaz.
+- Aynı gün ve maç penceresindeki başka önemli spor olayları resmî takvimden işaretlenir; gözlemlenmiş sonuçlara bakarak maç çıkarılmaz. Seçim ve kayıt zamanlamasında yalnız arşivin `as_of` alanı kullanılır. `created_at` alanı kaynak belgesiyle anlamı doğrulanmadan analizde kullanılmaz veya trend başlangıcı, veri yaşı ya da taraftar davranışı olarak yorumlanmaz.
+
+## 7. Veri kalitesi ve kabul kontrolleri
+
+1. Manifestte 78 benzersiz dosya vardır: 13 bölge × 6 ay. Dosya adı, bayt sayısı, katalog MD5’i ve sıkıştırılmış akışın okunabilirliği kontrol edilir. 30 Kasım kontrolü: **78/78 sağlam; eksik, fazla veya katalog sağlama toplamı uyuşmayan dosya yok.**
+2. Başlık adlarını okumadan, yalnızca fikstür saatleri, arşiv zaman damgaları ve liste uzunluklarıyla yapılan ilk kapsama denetiminde 21 ana maçın her biri 12 ilde de hem maç öncesi hem maç başlangıcından sonraki fazda 4/6 eşiğini aşar. 1.512 olası il–aralık çiftinin maç öncesinde 1.447’si, sonrasında 1.456’sı ana 10 dakika ve 10 başlık koşulunu sağlar. Bu metadata sonucu ana betikte bağımsız olarak yeniden üretilecek; trend eşleşmeleri hâlâ incelenmedi.
+3. Fikstür CSV’si 28 satırdır: 26 `played`, 2 `not_played_awarded`. Oynanmamış karşılaşmalar eşleme penceresi alamaz. Maç saati ve kaynak alanları boş olmamalıdır.
+4. Her aralık en çok bir ülke kaydı ve bir il kaydı kullanır; en çok 6 aralık vardır. Her seçilmiş çift aynı aralıktadır ve ana tolerans içindedir.
+5. Dört hücre toplamı geçerli aralığa eşittir; eksik aralık “ikisinde de yok” sayılmaz. Bir listedeki ilk-10 eşleşmesi aynı listenin tam listesinde de bulunur.
+6. Birim örnekleri yarım saat sınırı, eşit uzaklıkta erken kayıt, kısa liste, boş liste, çelişkili tekrar, zaman farkı eşiği, Türkçe karakterler, birden çok eşanlamlı etiket, belirsiz branş, “ikisinde de yok” ve sıfır koşullu payda durumlarını kapsar.
+7. Mayıs pilotundaki 111/120 eşlenmiş aralık çıktısı yeniden üretilir. Ana analizden en az bir maç satırı ham JSONL satırlarına dönerek bağımsız elle hesaplanır. Temiz bir kopyada tüm tablolar ve grafikler aynı komutla yeniden üretilir.
+
+## 8. Yenilik ve yorum için durdurma koşulları
+
+Yukarıdaki hedefli karşılaştırma (a) kaynak veri makalesinin kendi analizini, (b) yerel–ulusal trend dolaşımını, (c) Türk futbolunda maç çevresi tweet ölçümlerini, (d) futbol olaylarında Twitter etkinlik sıçramalarını, (e) maça özgü hashtag analizini ve (f) kulüplerin kurumsal hashtag kullanımını kapsar. Bu altı kaynak arasında bu projenin tam olay-etiketi + eşlenmiş şehir/ülke + ilk-10/tam-arşiv tasarımının aynısı bulunmadı; bu sonuç yalnızca hedefli tarama için geçerlidir ve eksiksiz literatür taraması anlamına gelmez. Aynı sorunun daha yakın örneği bulunursa yenilik cümlesi sonuçlara bakılmadan yeniden daraltılır. Fikir veya yöntem kapsamı ders yönergesinde belirsiz kalırsa hocaya e-posta göndermek yerine derste/ofis saatinde sorulur.
+
+Şu durumlardan biri çıkarsa yüksek puan vaadi veya sonuç iddiası kurulmaz: etiketlerin birden çok branşla sistematik karışması; ana eşlemelerin çok az maç bırakması; bir maç çıkarılınca ana farkın yön değiştirmesi; kaynak literatürde aynı event-level sorunun bulunması. Etkiyi ve sınırı raporlayıp yöntem alternatifini Selim’le değerlendireceğiz. Kaynak ve yönergede çözülmeyen ders kapsamı sorusu kalırsa hocaya e-posta atmak yerine ders/ofis saatinde sorulur; hocanın duyurusu proje önerisi için e-posta göndermemeyi söylüyor.
+
+## 9. Teslim ürünü, AI ve öğrencinin rolü
+
+Proje sonunda GitHub deposu teslim edilir. Ders yönergesi sunum boyutunu puanlama ölçütlerinden biri sayıyor ve sunum materyallerinin depoda kolayca incelenebilir olmasını istiyor; README, slayt, etkileşimli site ve kayıtlı video seçeneklerini açıkça kabul ediyor. Yönergede sınıfta sözlü sunum zorunluluğu belirtilmiyor. Biz araştırma sorusu, kısa yanıt, ana grafik, yöntem, kaynaklar, sınırlamalar ve yeniden çalıştırmayı tek, okunabilir İngilizce README’de sunacağız; README yönergede kabul edilen biçimlerden biridir. Ham arşiv yeniden dağıtılmayacak. Depo değerlendirme başında public olmalı, depo adı teslimden sonra değişmemeli. Düzenli, gerçek ilerlemeyi gösteren Git commit geçmişi korunmalı. [Proje yönergesi](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf) · [Ders duyurusu, 24 Kasım](https://sucourse.sabanciuniv.edu/plus/mod/forum/discuss.php?d=95161)
+
+AI, kodlama, yöntem seçenekleri, literatür keşfi ve taslak metin üretimine yardım eder. Kaynak doğrulaması, her etiketin gerekçesi, Python çıktısı ve sayıların tablolarla tutarlılığı denetlenir. Selim nihai yorumları anlayıp onaylar ve çalışmanın sorumluluğunu taşır. Üniversitenin GenAI kılavuzuna göre kullanılan araçların katkısı çıktı içinde açıklanır. [Öğrenci GenAI kılavuzu](https://apps.sabanciuniv.edu/courses/syllabus/files/GenAIGuidelinesForStudents.html?term=202601&sc=DSA&cn=210&section=A&inline=1)
+
+Ders yönergesi akran değerlendirmesine katılımı da notlandırma kapsamına alıyor. GitHub projesini 20 Aralık’ta bitirme hedefi bu ayrı ders-platformu adımını kaldırmıyor; SUCourse’ta açılacak değerlendirmeleri duyurulan aralıkta tamamlamak gerekiyor.
+
+Selim’den beklenen esas katılım: sözlükteki branş/maç belirsizliğini örneklerle gerekçelendirmek; etiket denetimi örneklerini kör biçimde sınıflandırmak; ana grafikteki bir maç hesabını kontrol etmek; finalde bulguyu ve sınırlarını kendi cümleleriyle açıklayabilmek. Bunlar için tahmin edilen öğrenci süresi 1,5–2,5 saattir; gerçek ihtiyaç değişirse yeniden planlanır.
+
+## 10. Takvim ve çalışma tahmini
+
+İç hedef teslim edilebilir sürüm: **20 Aralık 2026**. Resmî duyuruda proje tarihi 10 Ocak 2027 olarak verilmiş; duyuruda kesin saat yok. 30 Kasım’daki GitHub URL formu ayrı idari adımdır; çalışma kodu ve fikir teslimi değildir. Bu plan 20 Aralık’a kadar yaklaşık **48–65 saat etkin proje emeği** öngörür. Bu, kalite veya nota dair garanti değildir.
+
+| Dönem | Çıktı / tamamlanma ölçütü | Tahmin |
+|---|---|---:|
+| 30 Kasım–2 Aralık | Depo erişimi, yönerge kontrolü, yenilik/literatür karşılaştırması, veri doğrulama raporu, yöntem sürümü | 6–9 saat |
+| 3–6 Aralık | 21 ana maç için kaynaklı etiket sözlüğü ve branş denetimi planı; fikstür çapraz kontrolü | 9–12 saat |
+| 7–10 Aralık | Python JSONL okuma, eşleme, dört hücreler, kapsam çıktısı, birim ve kabul testleri | 10–14 saat |
+| 11–13 Aralık | Dondurulmuş kural ile ana örneklem çıktıları; bağımsız ham kayıt hesabı | 6–8 saat |
+| 14–16 Aralık | Sağlamlık analizi, maç kümeli belirsizlik, hata incelemesi ve bulgu cümlesi | 7–9 saat |
+| 17–18 Aralık | README, yöntem ekleri, kaynaklar ve grafik; kör örnek denetimini kapatma | 5–7 saat |
+| 19–20 Aralık | Temiz ortamda tekrar çalıştırma, depo/public erişim ve teslim kontrolü | 5–6 saat |
+
+Luna ile kaynak taraması, kodlama, veri kontrolleri ve taslakları sürdüreceğiz. Ana hipotezin veya sınıflandırma/örneklem kararının değişmesi gibi yüksek etkili karar öncesinde, Luna’nın yeterliliği sınırlı görünürse model yükseltmenin nedenini sana önceden söyleyeceğim; rutin adımlarda model değiştirmeyeceğiz. Model değişse de kaynak ve hesap doğrulamasının yerini tutmaz.
+
+## 11. Bugünkü durum ve sıradaki işler
+
+**Tamamlandı:** proje yönergesinin iki sayfasının tarayıcı oturumundan okunması; Mayıs pilotunun yeniden üretilebilir iki eşleme çıktısı; 28 satırlık fikstür envanteri; 78 arşiv dosyasının indirilmesi ve katalog MD5/boyut/gzip kontrolünden geçmesi; altı yakın çalışmayı kapsayan hedefli related-work karşılaştırması ve sınırlı novelty çerçevesi; 21 maçın tamamı için kaynak türü belirtilmiş başlangıç etiketi sözlüğü; aynı kayıt çiftinde ilk-10/tam-liste paydasını koruyan düzeltme; 23 birim testinin geçmesi. Sözlükte 19 resmî maç hashtagi ve iki kanonik fikstür eşleşmesi var. Yönerge, sunum materyalinin GitHub’da olmasını istiyor; biçim serbest ve README kabul ediliyor.
+
+**Henüz yapılmadı:** Selim’in kör belirsiz etiket denetimi ve sözlük onayı; sözlük/protokol sürümünü dondurma; sonuçlara kapalı ana analiz; bağımsız ham kayıt hesabı; spor takvimi çakışmalarının kaydı; İngilizce final README ve grafik; GitHub deposuna kod gönderimi. Bu protokol tarihli değişikliklerle güncellenecek. Ana sonuçlar, Selim’in kör etiket denetimi ve sözlük/protokol dondurması tamamlanmadan hesaplanmayacak.
