@@ -670,7 +670,8 @@ def make_slope_svg(fixture_rows: Sequence[Mapping], output_path: Path) -> None:
     left, right = 150, 850
     panel_tops = (112, 410)
     panel_height = 220
-    y_for = lambda value, top: top + panel_height * (1 - float(value))
+    y_axis_max = 0.4
+    y_for = lambda value, top: top + panel_height * (1 - float(value) / y_axis_max)
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
@@ -686,7 +687,7 @@ def make_slope_svg(fixture_rows: Sequence[Mapping], output_path: Path) -> None:
         top = panel_tops[panel_index]
         bottom = top + panel_height
         parts.append(f'<text x="{left}" y="{top - 22}" font-size="18" font-weight="700">{html.escape(title)}</text>')
-        for tick in range(0, 101, 20):
+        for tick in range(0, 41, 10):
             value = tick / 100
             y = y_for(value, top)
             parts.append(f'<line class="grid" x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}"/>')

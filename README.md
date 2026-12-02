@@ -11,7 +11,7 @@ Across 21 competitive fixtures, a Fenerbahçe match label appeared in just one o
 
 Each percentage averages valid half-hour comparisons within a city, cities within a match, and then the 21 matches equally. Changes use unrounded values. For the primary change, a 95% interval from resampling matches was **−0.77 to +8.06 percentage points**. Thirteen matches showed an increase, four a decrease, and four a tie. The auxiliary two-sided sign test on the 17 non-ties gave p = 0.049. It measures the balance of directions, while the interval describes uncertainty in the **mean size** of the difference. This observational comparison covers the fixtures in the study period.
 
-![Two panels connect the before- and after-kickoff disagreement rates for each match. The mean rises for the first ten entries and falls for the full lists.](outputs/phase_disagreement.svg)
+![Two panels connect the before- and after-kickoff disagreement rates for each match on a 0–40 percent vertical scale. The mean rises for the first ten entries and falls for the full lists.](outputs/phase_disagreement.svg)
 
 ## What counted as disagreement?
 
@@ -25,11 +25,11 @@ Imagine a snapshot in which the match label appears in Turkey’s first 10 entri
 | Neither list contained it | 1,176 | 334 |
 | Valid pairs out of 1,512 possible in each phase | 1,447 | 1,456 |
 
-A match label became visible on both lists much more frequently after kickoff. All 100 post-kickoff disagreements at depth 10 had the label in the national list only. A national snapshot can contribute to several city comparisons. These counts describe the archived lists and should not be interpreted as independent fans, tweet counts, or a causal effect of kickoff. [Four-cell breakdown and depth checks](outputs/visibility_by_depth_phase.csv)
+A match label became visible on both lists much more frequently after kickoff. All 100 post-kickoff disagreements at depth 10 had the label in the national list only. A national snapshot can contribute to several city comparisons. These pooled counts are descriptive. Dividing the pooled mismatch counts by the pooled valid pairs will not reproduce the table’s equally weighted fixture average. The counts describe archived lists and should not be interpreted as independent fans, tweet counts, or a causal effect of kickoff. [Four-cell breakdown and depth checks](outputs/visibility_by_depth_phase.csv)
 
 ## Why this question?
 
-Selim’s football background motivated the choice of Fenerbahçe. The question builds on two strands of prior work. Ferrara and colleagues tracked the geographic spread of topics from cities to the national agenda. Najafi and colleagues described Turkish city and national trends in the election archive used here. We start from the football calendar, retain fixtures whose labels never appear, pair city and national records around the scheduled kickoff, and measure how the choice of list depth changes the comparison. This design makes the result interpretable even for a quiet match. [Traveling Trends](https://doi.org/10.1145/2512938.2512956) · [Archive paper](https://doi.org/10.1038/s41598-024-58006-w) · [Related studies and pre-analysis protocol, in Turkish](PROJE_PROTOKOLU.md)
+Selim’s football background motivated the choice of Fenerbahçe. Prior research tracked trends between city and national lists, studied the geographic reach of football-match tweets, and measured changing spatial coverage of online topics. For example, TweetPos mapped geotagged posts around two Belgian World Cup qualifiers. Our narrower question follows fixtures chosen in advance and compares the same source-backed match label in paired Turkey and city trend lists before and after kickoff. We also show that the result changes when we read the first 10 entries versus the full archived list. We do not claim that geographic trends or football-related social media are new research topics. [Traveling Trends](https://doi.org/10.1145/2512938.2512956) · [TweetPos](https://doi.org/10.5220/0004943502570266) · [Spatial coverage of trending topics](https://doi.org/10.1145/2949689.2949716) · [#Secim2023 archive paper](https://doi.org/10.1038/s41598-024-58006-w) · [Related studies and pre-analysis protocol, in Turkish](PROJE_PROTOKOLU.md)
 
 ## Fixtures, pilot and analysis
 
@@ -62,4 +62,4 @@ The independent audit reconstructs the primary estimate directly from the raw sn
 
 ## Research record
 
-The repository URL was submitted in November. The dated Turkish protocol preserves decisions recorded before the first main analysis. It includes historical progress notes. This README presents the current results. AI assisted with literature searches, code, analysis checks and writing. Selim selected the football case and supplied the pilot judgments. [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)
+The [frozen pre-analysis protocol](outputs/protocol_pre_analysis.md) preserves decisions recorded before the main results were calculated. The [current Turkish protocol](PROJE_PROTOKOLU.md) records what changed after that point. AI assisted with literature searches, code, analysis checks and writing. Selim selected the football case and supplied the pilot judgments. [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)

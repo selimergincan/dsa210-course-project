@@ -1,18 +1,18 @@
 [
   {
     "Hash": "6F11D4C1FFF58B6F3C1D39AA1D9A802A840B53FD0C2820EE329D84FC497C6ED6",
-    "File": "PROJE_PROTOKOLU.md"
+    "File": "outputs/protocol_pre_analysis.md"
   },
   {
     "Hash": "B2DB8B9D14B5CD37B87FF2F0398BA23F7B486096780104E2675646FDA80D7EFE",
-    "File": "match_labels.csv"
+    "File": "data/match_labels.csv"
   },
   {
     "Hash": "58C34F5E71F1345F9104AF496A8A3A15E6F044A9880F431A2899C3500C5B4C93",
-    "File": "fixtures_2023_h1.csv"
+    "File": "data/fixtures_2023_h1.csv"
   },
   {
     "Hash": "7E6ED2B8B00AE6FFC069D07E898BD68B054741CE8D4B115A53354462E0C1A0FB",
-    "File": "run_analysis.py"
+    "File": "outputs/run_analysis_pre_analysis.py"
   }
 ]

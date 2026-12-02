@@ -3,3 +3,5 @@ data/match_labels.csv text eol=lf
 data/fixtures_2023_h1.csv text eol=lf
 # Preserve the exact bytes identified in the pre-analysis protocol fingerprint.
 PROJE_PROTOKOLU.md -text whitespace=trailing-space,cr-at-eol
+outputs/protocol_pre_analysis.md -text whitespace=cr-at-eol
+outputs/run_analysis_pre_analysis.py -text whitespace=cr-at-eol
