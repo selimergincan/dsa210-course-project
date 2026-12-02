@@ -1,0 +1,13 @@
+﻿"case_id","trend_label","selim_class","fixture_if_A","reason"
+"P01","#fenerinmacivar","",,"Hariç: kalibrasyonda görülen ifadenin yazım çeşidi"
+"P02","Sivas","C",,"Tek başına anlam çıkarmadı"
+"P03","Fenerbahçe - Sivasspor","A","2023-05-24",
+"P04","Tebrikler Fenerbahçem","C",,"Belirli bir maçı göstermiyor"
+"P05","#FBvSVS","A","2023-05-24","SVS ifadesini Sivas olarak yorumladı (herhalde)"
+"P06","Trabzon","C",,"Ayırt edemedi"
+"P07","Fenerbahçe Beko","B",,"Başka bir branş"
+"P08","#Fenerbahce","C",,"Tek başına karar vermeye yetmiyor"
+"P09","Giresunspor - Fenerbahçe","A","2023-05-07",
+"P10","Fenerbahçe Opet","C",,
+"P11","Sivasspor","C",,
+"P12","#Trabzonspor","C",,

@@ -1,0 +1,4 @@
+measure,n_fixtures,pre_mean_mismatch_rate,post_mean_mismatch_rate,mean_difference,bootstrap_95_low,bootstrap_95_high,sign_test_n_nonzero,sign_test_positive,sign_test_negative,sign_test_p_two_sided
+primary_phase_change_top10_post_minus_pre,21,0.03373015873015873,0.06765873015873015,0.033928571428571426,-0.007671957671957668,0.08055720899470896,17,13,4,0.049041748046875
+secondary_full_list_pre_minus_top10,21,0.06865079365079364,,0.03492063492063492,,,,,,
+secondary_full_list_post_minus_top10,21,,0.03597883597883598,-0.031679894179894176,,,,,,

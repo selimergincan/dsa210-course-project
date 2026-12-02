@@ -1,0 +1,5 @@
+analysis/*.py text eol=lf
+data/match_labels.csv text eol=lf
+data/fixtures_2023_h1.csv text eol=lf
+# Preserve the exact bytes identified in the pre-analysis protocol fingerprint.
+PROJE_PROTOKOLU.md -text whitespace=trailing-space,cr-at-eol

@@ -1,0 +1,29 @@
+{
+  "source": "May 2023 discovery pilot only",
+  "regions_read": [
+    "Turkey",
+    "Istanbul",
+    "Ankara",
+    "Adana",
+    "Antalya"
+  ],
+  "pilot_fixtures": 5,
+  "candidate_filter": "pilot fixture tags, Fenerbahce/team-name, or common abbreviation strings",
+  "unique_candidate_pool": 29,
+  "prior_calibration_names_excluded": 3,
+  "eligible_unseen_candidate_pool": 26,
+  "selected_unique_names": 12,
+  "selection_probability_per_eligible_unique_name": 0.46153846153846156,
+  "pilot_fixture_tags_in_candidate_pool": 4,
+  "pilot_fixture_tags_in_sample": 1,
+  "seed": 2105,
+  "names_sha256": "062b82121d1af7e0ef51d0cb6421a0b4a7898d645cf41c8a6d4a31e8086c2c4e",
+  "hidden_fields": [
+    "region",
+    "timestamp",
+    "phase",
+    "visibility outcome"
+  ],
+  "interpretation": "targeted semantic review only; not an accuracy or prevalence estimate",
+  "held_out_main_archives_read": false
+}

@@ -1,0 +1,126 @@
+{
+  "scope": "Primary top-10 estimate, read from raw archive records",
+  "window_timestamp_pairs_checked": 3024,
+  "fixtures": 21,
+  "cities": 12,
+  "valid_city_bins_pre_post": [
+    1447,
+    1456
+  ],
+  "overall_exact_fractions_pre_post_difference": [
+    "17/504",
+    "341/5040",
+    "19/560"
+  ],
+  "example_selection": "Earliest held-out kickoff",
+  "example_id": "234850",
+  "example_label": "antvfb",
+  "example_fixture_rates_pre_post": [
+    "1/36",
+    "11/72"
+  ],
+  "example_city_counts": {
+    "Adana": [
+      {
+        "neither": 6
+      },
+      {
+        "both": 6
+      }
+    ],
+    "Ankara": [
+      {
+        "neither": 6
+      },
+      {
+        "both": 6
+      }
+    ],
+    "Antalya": [
+      {
+        "neither": 6
+      },
+      {
+        "both": 6
+      }
+    ],
+    "Bursa": [
+      {
+        "neither": 6
+      },
+      {
+        "both": 6
+      }
+    ],
+    "Diyarbakır": [
+      {
+        "neither": 6
+      },
+      {
+        "both": 6
+      }
+    ],
+    "Eskişehir": [
+      {
+        "neither": 6
+      },
+      {
+        "country_only": 1,
+        "both": 5
+      }
+    ],
+    "Gaziantep": [
+      {
+        "neither": 6
+      },
+      {
+        "country_only": 1,
+        "both": 5
+      }
+    ],
+    "Istanbul": [
+      {
+        "neither": 4,
+        "city_only": 2
+      },
+      {
+        "country_only": 6
+      }
+    ],
+    "Izmir": [
+      {
+        "neither": 6
+      },
+      {
+        "country_only": 1,
+        "both": 5
+      }
+    ],
+    "Kayseri": [
+      {
+        "neither": 6
+      },
+      {
+        "country_only": 1,
+        "both": 5
+      }
+    ],
+    "Konya": [
+      {
+        "neither": 6
+      },
+      {
+        "country_only": 1,
+        "both": 5
+      }
+    ],
+    "Mersin": [
+      {
+        "neither": 6
+      },
+      {
+        "both": 6
+      }
+    ]
+  }
+}

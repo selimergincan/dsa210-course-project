@@ -1,0 +1,22 @@
+{
+  "main_played_fixtures": 21,
+  "may_development_fixtures_excluded_from_primary": 5,
+  "cities": 12,
+  "expected_window_rows": 3024,
+  "actual_window_rows": 3024,
+  "fixtures_meeting_paired_city_coverage": 21,
+  "primary_label_type_counts": {
+    "canonical_fixture_pair": 2,
+    "official_match_hashtag": 19
+  },
+  "fixture_coverage_threshold_sensitivity": [
+    6,
+    8,
+    10
+  ],
+  "identical_duplicate_rows_in_event_windows": 0,
+  "conflicting_timestamps_excluded": 0,
+  "bootstrap_seed": 20261130,
+  "bootstrap_replicates": 10000,
+  "main_outcome_is_top10_pre_post_phase_difference": true
+}
