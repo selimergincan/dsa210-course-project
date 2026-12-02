@@ -11,7 +11,7 @@ SOURCE = "https://api-live.euroleague.net/v2/competitions/E/seasons/E2022/games"
 
 
 def main():
-    with urlopen(Request(SOURCE + "?limit=500", headers={"Accept": "application/json"}),
+    with urlopen(Request(SOURCE, headers={"Accept": "application/json", "User-Agent": "DSA210-calendar-audit/1.0"}),
                  timeout=30) as response:
         schedule = json.load(response)
     games = schedule["data"]
@@ -24,8 +24,10 @@ def main():
         fixtures = list(csv.DictReader(stream))
     rows = []
     for fixture in fixtures:
+        if fixture["status"] != "played":
+            continue
         kickoff = datetime.fromisoformat(fixture["kickoff_tsi"])
-        if fixture["status"] != "played" or kickoff.month == 5:
+        if kickoff.month == 5:
             continue
         same_day = []
         for game in club:

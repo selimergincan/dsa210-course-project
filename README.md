@@ -39,6 +39,10 @@ In the May pilot, Selim reviewed 11 distinct trend names with city, time and lis
 
 For each of the 12 half-hour intervals per match, we selected the national snapshot nearest the midpoint and the nearest city snapshot in the same interval. The primary comparison required a gap of at most ten minutes and at least ten entries on each list. An eligible city needed four of six intervals in each phase. All 12 cities met this rule for all 21 matches. Some national snapshots are shared across cities, so uncertainty is estimated at match level. Local and national lists represent the same platform, during one team’s fixtures in one season. Other events may coincide with a match. [Fixture-level results](outputs/fixture_phase_summary.csv) · [Timing sensitivity](outputs/tolerance_sensitivity.csv) · [Omit one fixture at a time](outputs/leave_one_fixture_out.csv)
 
+## How much does one match matter?
+
+Omitting each match in turn gave a first-10 change between +1.83 and +4.53 percentage points. The largest individual rise occurred on 19 January. Fenerbahçe Beko also began a EuroLeague game against Monaco 15 minutes after the football kickoff that evening. A screen of the official men's EuroLeague schedule found two other tipoffs inside our football windows, on 16 March and 6 April. All three fixtures remain in the estimate. The screen covers EuroLeague start times only. Concurrent events and other match-related topics can compete for space on each list. [Fixture-by-fixture screen](outputs/euroleague_calendar_screen.csv) · [EuroLeague schedule](https://api-live.euroleague.net/v2/competitions/E/seasons/E2022/games)
+
 ## Reproduce the results
 
 From the repository root, use Python 3.13 (the audit ran with 3.13.16). The scripts below use the standard library. Downloaded archives stay in the ignored data/raw directory. The downloader checks each file against its catalogue size and MD5.
@@ -51,6 +55,8 @@ python analysis/run_analysis.py
 python analysis/summarize_visibility.py
 python analysis/audit_primary.py
 ```
+
+To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. A clean export of the committed analysis reproduced the contents of all 14 main, sensitivity and independent-audit output files, including the figure. The four pre-analysis file fingerprints also matched.
 
 The independent audit reconstructs the primary estimate directly from the raw snapshots. For the earliest fixture, Antalyaspor–Fenerbahçe on 3 January, disagreement occurred in 2 of 72 valid city–time pairs before kickoff and 11 of 72 afterwards. Each city contributed six pairs in each phase for this match. [Raw-record audit](outputs/primary_audit.json) · [Pre-analysis file fingerprints](outputs/pre_analysis_versions.json) · [Separate May pilot](pilot/README.md)
 
