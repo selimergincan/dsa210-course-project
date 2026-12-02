@@ -2,7 +2,9 @@
 
 Selim Ergincan · DSA 210 · Sabancı University
 
-Across 21 competitive fixtures, a Fenerbahçe match label appeared in just one of the paired city and Turkey lists more often after kickoff when looking at the **first 10 entries**. Including **every archived entry** reversed the direction of that change. Both comparisons use the same observations.
+Consider one paired snapshot. If a match label is 8th in Turkey’s list and 15th in Ankara’s, it appears in only one list’s first 10 entries, so that pair counts as a top-10 mismatch. In the full returned lists, the same label appears in both, so the pair counts as agreement. If a label appears in neither list, the pair also counts as agreement. We make these city–Turkey comparisons in the same half-hour windows before and after kickoff.
+
+Across 21 competitive fixtures, the share of pairs with the label in exactly one **first-10 list** rose after kickoff. Looking at **every archived entry** reversed the direction. Both comparisons use the same observations.
 
 | List examined | Three hours before kickoff | Kickoff to three hours later | Change, percentage points |
 |---|---:|---:|---:|
@@ -13,9 +15,9 @@ Each percentage averages valid half-hour comparisons within a city, cities withi
 
 ![Two panels connect the before- and after-kickoff disagreement rates for each match on a 0–40 percent vertical scale. The mean rises for the first ten entries and falls for the full lists.](outputs/phase_disagreement.svg)
 
-## What counted as disagreement?
+## How the counts are built
 
-Imagine a snapshot in which the match label appears in Turkey’s first 10 entries but sits at position 15 in a city. The two lists disagree at depth 10 and agree when read in full. A missing snapshot is excluded. When the label is absent from both observed lists, the pair counts as agreement.
+Each valid city–time pair falls into one of four cells depending on whether the label appears in both lists, only the city list, only the Turkey list, or neither. A pair with a missing snapshot is excluded. The first-10 and full-list results use the same paired observations. A Turkey snapshot can be paired with multiple cities, so pooled cell counts are descriptive and do not reproduce the equally weighted fixture average.
 
 | First 10 entries, raw counts of city–time pairs | Before | After |
 |---|---:|---:|
@@ -25,7 +27,7 @@ Imagine a snapshot in which the match label appears in Turkey’s first 10 entri
 | Neither list contained it | 1,176 | 334 |
 | Valid pairs out of 1,512 possible in each phase | 1,447 | 1,456 |
 
-A match label became visible on both lists much more frequently after kickoff. All 100 post-kickoff disagreements at depth 10 had the label in the national list only. A national snapshot can contribute to several city comparisons. These pooled counts are descriptive. Dividing the pooled mismatch counts by the pooled valid pairs will not reproduce the table’s equally weighted fixture average. The counts describe archived lists and should not be interpreted as independent fans, tweet counts, or a causal effect of kickoff. [Four-cell breakdown and depth checks](outputs/visibility_by_depth_phase.csv)
+A match label became visible on both lists much more frequently after kickoff. All 100 post-kickoff disagreements at depth 10 had the label in the national list only. The counts describe archived lists and should not be interpreted as independent fans, tweet counts, or a causal effect of kickoff. [Four-cell breakdown and depth checks](outputs/visibility_by_depth_phase.csv)
 
 ## Why this question?
 
