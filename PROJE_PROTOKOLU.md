@@ -10,7 +10,7 @@ Burada “görünürlük”, arşivdeki bir trend başlığının listede yer al
 
 ## 1. Yenilik iddiamız ve sınırı
 
-Yenilik iddiasını 13 doğrudan veya yakın birincil çalışmayla karşılaştırdık. Bu, hedefli bir taramadır; sistematik literatür taraması değildir.
+Yenilik iddiasını 13 doğrudan veya yakın birincil çalışmayla karşılaştırdık. 2 Aralık 2026’da “local/national Twitter trends”, “city/country trending topics football/sports”, “geotagged football event detection” ve “spatial coverage of trending topics” kavramlarıyla hedefli web/literatür araması yaptık; yayınevi, DOI veya yazar arşivindeki birincil metinleri açıp yöntem ve veri kapsamını kontrol ettik. Bu sistematik bir veri tabanı taraması değildir; tüm veri tabanları, diller ve eşanlamlı terimler tüketilmedi. Bu nedenle tarama “ilk çalışma” iddiasını destekleyemez.
 
 | Çalışma | Veri ve soru | Bizim konumuzla örtüşen taraf | Bu projeden ayrıldığı nokta |
 |---|---|---|---|
