@@ -1,4 +1,4 @@
-# Where did Fenerbahçe match labels trend around kickoff?
+# Did Fenerbahçe match labels appear differently across Turkey and city trend lists around kickoff?
 
 Selim Ergincan · DSA 210 · Sabancı University
 
