@@ -1,6 +1,6 @@
 # Selim Ergincan • DSA 210 proje protokolü
 
-**Sürüm 4 · 2 Aralık 2026 · Sonuç sonrası güncel çalışma belgesi**
+**Sürüm 5 · 3 Aralık 2026 · Sonuç sonrası güncel çalışma belgesi**
 
 ## Araştırma sorusu
 
@@ -118,7 +118,7 @@ Ana sözlük hazırlanırken Mayıs pilotu yöntem geliştirme amacıyla kullan�
 
 ## 9. Teslim ürünü, AI ve öğrencinin rolü
 
-Proje sonunda GitHub deposu teslim edilir. Ders yönergesi sunum boyutunu puanlama ölçütlerinden biri sayıyor ve sunum materyallerinin depoda kolayca incelenebilir olmasını istiyor; README, slayt, etkileşimli site ve kayıtlı video seçeneklerini açıkça kabul ediyor. Yönergede sınıfta sözlü sunum zorunluluğu belirtilmiyor. Biz araştırma sorusu, kısa yanıt, ana grafik, yöntem, kaynaklar, sınırlamalar ve yeniden çalıştırmayı tek, okunabilir İngilizce README’de sunacağız; README yönergede kabul edilen biçimlerden biridir. Ham arşiv yeniden dağıtılmayacak. Depo değerlendirme başında public olmalı, depo adı teslimden sonra değişmemeli. Düzenli, gerçek ilerlemeyi gösteren Git commit geçmişi korunmalı. [Proje yönergesi](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf) · [Ders duyurusu, 24 Kasım](https://sucourse.sabanciuniv.edu/plus/mod/forum/discuss.php?d=95161)
+Proje sonunda GitHub deposu teslim edilir. Sunum puanlama ölçütlerinden biridir. Yönerge README, slayt destesi, etkileşimli site ve kayıtlı videoyu kabul eder; sunum materyali GitHub üzerinden ek indirme gerektirmeden incelenebilmelidir. Bu proje araştırma sorusunu, kısa yanıtı, ana grafiği, yöntemi, kaynakları, sınırlamaları ve yeniden çalıştırma adımlarını GitHub'da doğrudan görüntülenen İngilizce README’de sunar; ana SVG grafik de README içinde görünür. Yönergede sınıfta sözlü sunum zorunluluğu belirtilmiyor. Ham arşiv yeniden dağıtılmayacak. Depo değerlendirme başladığında public olmalı, depo adı URL tesliminden sonra değişmemeli. GitHub API commit geçmişini toplayacağı için gerçek ilerleme düzenli olarak commit edilip gönderilmeli. [Proje yönergesi](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf) · [Ders duyurusu, 24 Kasım](https://sucourse.sabanciuniv.edu/plus/mod/forum/discuss.php?d=95161)
 
 AI, kodlama, yöntem seçenekleri, literatür keşfi ve taslak metin üretimine yardım eder. Kaynak doğrulaması, her etiketin gerekçesi, Python çıktısı ve sayıların tablolarla tutarlılığı denetlenir. Selim nihai yorumları anlayıp onaylar ve çalışmanın sorumluluğunu taşır. Üniversitenin GenAI kılavuzuna göre kullanılan araçların katkısı çıktı içinde açıklanır. [Öğrenci GenAI kılavuzu](https://apps.sabanciuniv.edu/courses/syllabus/files/GenAIGuidelinesForStudents.html?term=202601&sc=DSA&cn=210&section=A&inline=1)
 
@@ -182,4 +182,10 @@ Ham arşivde yalnız seçilmiş 288 eşleşmeyi yeniden okuyarak yapılan duyarl
 
 Kullanıcının iç bitirme hedefi 20 Aralık 2026'dır. DSA 210 duyurusundaki resmî final tarihi 10 Ocak 2027'dir. 8 ve 22 Aralık tarihleri IE305 Simulation dersine aittir. GitHub URL teslimi 27 Kasım Forms makbuzuyla doğrulanmıştır. Depo gizli kalır; değerlendirme başladığında görünürlük yeniden kontrol edilir.
 
-Kalan işler, ilgili literatür aramasını daha geniş anahtar sözcüklerle yinelemek, README ve grafiği projeyi ilk kez gören öğrenci açısından son kez gözden geçirmek, akademik kaynakların her iddiasını doğrudan kaynaktan denetlemek, temiz yeniden üretim komutlarını doğrulamak ve son teslim görünürlüğünü kontrol etmektir. Kaynak ve literatür taraması hedeflidir, sistematik derleme değildir. Nota ilişkin garanti verilemez.
+### 3 Aralık 2026 — tekrar üretim ve rapor güncellemesi
+
+README’deki örnek, 3 Ocak 2023 #ANTvFB maçının ham arşiv kayıtlarıyla doğrulanmış eş zamanlı listelerine dayandırıldı. Grafik başlığı liste derinliğini açıkça belirtecek şekilde güncellendi; kaynak tablosundaki bozuk bir URL düzeltildi. Yöntem, örneklem, etiket sözlüğü ve önceden belirlenmiş ana ölçüm değiştirilmedi. Değişiklikler `24c7a41` commit’iyle GitHub’a gönderildi.
+
+Temiz bir kopyada 78 ham dosyanın sağlama toplamları ve gzip biçimi doğrulandı; 27 test, ön kapsama kontrolü, ana analiz, görünürlük özetleri, bağımsız ham kayıt denetimi ve etiket-kaynak zamanı duyarlılığı yeniden çalıştırıldı. Sonuç tabloları ve grafik dahil 17 üretilen dosya mevcut çıktılarla bayt düzeyinde eşleşti.
+
+Kalan işler, yenilik taramasını daha geniş terimlerle yinelemek, akademik kaynakların iddiaları doğrudan desteklediğini kontrol etmek, README ve protokolün son anlatım denetimini yapmak ve değerlendirme öncesi GitHub görünürlüğünü doğrulamaktır. Kaynak ve literatür taraması hedeflidir, sistematik derleme değildir. Nota ilişkin garanti verilemez.

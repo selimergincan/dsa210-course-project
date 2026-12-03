@@ -78,7 +78,7 @@ python analysis/summarize_visibility.py
 python analysis/audit_primary.py
 ```
 
-To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. A clean export of the committed analysis reproduced the contents of all 14 main, sensitivity and independent-audit output files, including the figure. The four pre-analysis file fingerprints also matched. The supplementary, post hoc label-source timing audit uses Node.js's standard library and can be reproduced after the Python analysis with `node analysis/audit_label_source_timing.cjs`.
+To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. A fresh repository copy verified all 78 archive checksums, passed 27 tests, reran the Python and Node.js analysis audits, and reproduced 17 generated outputs byte for byte, including the figure. The four pre-analysis file fingerprints also matched. The supplementary, post hoc label-source timing audit uses Node.js's standard library and can be reproduced after the Python analysis with `node analysis/audit_label_source_timing.cjs`.
 
 The independent audit reconstructs the primary estimate directly from the raw snapshots. For the earliest fixture, Antalyaspor–Fenerbahçe on 3 January, disagreement occurred in 2 of 72 valid city–time pairs before kickoff and 11 of 72 afterwards. Each city contributed six pairs in each phase for this match. [Raw-record audit](outputs/primary_audit.json) · [Pre-analysis file fingerprints](outputs/pre_analysis_versions.json) · [Separate May pilot](pilot/README.md)
 
