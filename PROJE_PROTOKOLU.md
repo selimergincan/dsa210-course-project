@@ -1,6 +1,6 @@
 # Selim Ergincan • DSA 210 proje protokolü
 
-**Sürüm 7 · 3 Aralık 2026 · Sonuç sonrası güncel çalışma belgesi**
+**Sürüm 8 · 3 Aralık 2026 · Sonuç sonrası güncel çalışma belgesi**
 
 ## Araştırma sorusu
 
@@ -158,6 +158,8 @@ Birincil ölçüm, eşleşmiş ilk-10 listelerinde maç etiketinin yalnızca şe
 
 İlk-10 havuz sayımları maç öncesinde sırasıyla ikisi birden 221, yalnız şehir 2, yalnız Türkiye 48 ve ikisi de yok 1.176; maç başlangıcı sonrasında 1.022, 0, 100 ve 334'tür. Bu havuz sayımları tek başına eşit ağırlıklı ana ortalamayı vermez. Aynı Türkiye anlık kaydı birden çok şehir eşleşmesinde yeniden kullanılabilir.
 
+Ön analiz protokolünde tanımlanan ikincil koşullu görünürlük ölçümünde, etiketin ilk 10 listelerinden en az birinde bulunduğu ham il–zaman çiftleri arasındaki uyuşmazlık maç öncesi 50/271 = yüzde 18,5, maç başlangıcından sonra 100/1.122 = yüzde 8,9'dur. Bu, eşit ağırlıklı ana ölçüm yerine geçmez; paydada ham çiftler kullanıldığı ve Türkiye kayıtları birden fazla ile eşlenebildiği için betimleyici olarak yorumlanır. Etiketin hiçbir listede görünmediği ve koşullu oranın tanımsız kaldığı maç–il grubu sayısı öncesi 133, sonrası 36'dır.
+
 ### Sağlamlık, bağlam ve doğrulama
 
 Resmî erkekler EuroLeague 2022–23 sezon fikstürü, ana örneklemdeki üç maç tarihi için futbol penceresine yakın bir Fenerbahçe Beko başlama saati buldu. 19 Ocak'ta Fenerbahçe–Monaco maçı futbol başlama saatinden 15 dakika sonra, 16 Mart'ta Valencia maçı 105 dakika sonra ve 6 Nisan'da Anadolu Efes maçı 15 dakika sonra başladı. Bu üç futbol maçı örneklemde tutuldu. Bu tarama diğer basketbol veya voleybol liglerini, aynı anda oynanan karşılaşmaları ya da diğer gündem konularını kapsamaz. Olay çakışmaları nedeniyle nedensel çıkarım yapılmaz.
@@ -195,3 +197,5 @@ Temiz bir kopyada 78 ham dosyanın sağlama toplamları ve gzip biçimi doğrula
 README’deki sayılar `overall_summary.csv`, `visibility_by_depth_phase.csv` ve `source_timing_sensitivity.csv` ile yeniden karşılaştırıldı: 21 maç için ilk-10 oranları yüzde 3,37 ve yüzde 6,77, fark +3,39 puan; tam-liste oranları yüzde 6,87 ve yüzde 3,60, fark −3,27 puan; ana yüzde 95 aralığı −0,77 ile +8,06; sıkı kaynak-zamanı duyarlılığı +3,33 puan. Dört hücre sayımları ilgili fazlarda 1.447 ve 1.456 geçerli eşleşmeye tam olarak toplandı. Bu kontrollerde raporlanan sayılarla çıktı dosyaları arasında uyuşmazlık bulunmadı.
 
 3 Aralık'ta README ve protokolün son anlatım denetimi tamamlandı; sonuç cümleleri, yöntem açıklamaları ve atıflar mevcut çıktılarla tutarlı. `1f0b8ec` commit'i GitHub'a gönderildi. Şu an açık araştırma/hesap düzeltmesi yok. 20 Aralık iç hedefinden önce Selim'in yöntemi ve bulguları kendi cümleleriyle açıklayabildiğini kontrol edeceğiz; teslim öncesinde temiz kopyada tekrar üretimi ve kayıtlı GitHub URL'sinin erişimini son kez doğrulayacağız. Değerlendirme açıldığında repo görünürlüğü public yapılmalı ve SUCourse'taki akran değerlendirmesi tamamlanmalıdır. Nota ilişkin garanti verilemez.
+
+3 Aralık'ta önceden tanımlı koşullu uyuşmazlık göstergesi README ve bu protokole eklendi. Ham çiftlerde görünür etiketler arasındaki uyuşmazlık yüzde 18,5'ten yüzde 8,9'a düşüyor; bu betimleyici oran ana eşit ağırlıklı +3,39 puan tahmininden ayrı sunuluyor. Depodaki yeni kopyada 78 arşiv doğrulandı, 27 test geçti ve 18 üretilen dosya mevcut çıktılarla bayt düzeyinde eşleşti.
