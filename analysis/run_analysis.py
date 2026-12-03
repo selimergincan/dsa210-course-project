@@ -676,11 +676,11 @@ def make_slope_svg(fixture_rows: Sequence[Mapping], output_path: Path) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         '<style>text{font-family:Arial,sans-serif;fill:#172033}.grid{stroke:#d9dee8;stroke-width:1}.game{stroke:#52749e;stroke-opacity:.38;stroke-width:1.8}.point{fill:#315f91;fill-opacity:.65}.mean{stroke:#122b45;stroke-width:4}.meanpoint{fill:#122b45}</style>',
-        '<text x="48" y="42" font-size="25" font-weight="700">National–city disagreement around Fenerbahçe fixtures</text>',
-        '<text x="48" y="69" font-size="14">Each thin line is one held-out fixture; the thick line is the equally weighted mean across fixtures.</text>',
+        '<text x="48" y="42" font-size="25" font-weight="700">When did a match label appear on only one list?</text>',
+        '<text x="48" y="69" font-size="14">Each thin line shows one Fenerbahçe match. The thick line shows the mean across matches.</text>',
     ]
     panels = (
-        ("Top 10 topics", "pre_top10_mismatch_rate", "post_top10_mismatch_rate"),
+        ("First 10 archived entries", "pre_top10_mismatch_rate", "post_top10_mismatch_rate"),
         ("Full returned lists", "pre_full_list_mismatch_rate", "post_full_list_mismatch_rate"),
     )
     for panel_index, (title, pre_key, post_key) in enumerate(panels):
@@ -700,13 +700,17 @@ def make_slope_svg(fixture_rows: Sequence[Mapping], output_path: Path) -> None:
             parts.append(f'<circle class="point" cx="{left}" cy="{y1:.1f}" r="3.5"/>')
             parts.append(f'<circle class="point" cx="{right}" cy="{y2:.1f}" r="3.5"/>')
         pre_mean, post_mean = mean(points_pre), mean(points_post)
+        change = 100 * (post_mean - pre_mean)
+        parts.append(f'<text x="{right}" y="{top - 22}" text-anchor="end" font-size="15">'
+                     f'Mean {pre_mean:.2%} → {post_mean:.2%} ({change:+.2f} pp)</text>')
         y1, y2 = y_for(pre_mean, top), y_for(post_mean, top)
         parts.append(f'<line class="mean" x1="{left}" y1="{y1:.1f}" x2="{right}" y2="{y2:.1f}"/>')
         parts.append(f'<circle class="meanpoint" cx="{left}" cy="{y1:.1f}" r="6"/>')
         parts.append(f'<circle class="meanpoint" cx="{right}" cy="{y2:.1f}" r="6"/>')
         parts.append(f'<text x="{left}" y="{bottom + 25}" text-anchor="middle" font-size="13">3 hours before kickoff</text>')
         parts.append(f'<text x="{right}" y="{bottom + 25}" text-anchor="middle" font-size="13">Kickoff to +3 hours</text>')
-    parts.append('<text x="32" y="365" transform="rotate(-90 32 365)" text-anchor="middle" font-size="14">Mismatched visibility windows / valid windows</text>')
+    parts.append('<text x="32" y="365" transform="rotate(-90 32 365)" text-anchor="middle" font-size="14">Share of pairs with the label on only one list</text>')
+    parts.append('<text x="48" y="693" font-size="13">Each pair compares a city with Turkey in the same half hour. pp = percentage points.</text>')
     parts.append("</svg>")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(parts), encoding="utf-8")
