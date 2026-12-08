@@ -13,6 +13,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
+from run_analysis import BIN_LENGTH, WINDOW_LENGTH
+
 
 CELLS = ("both", "city_only", "country_only", "neither")
 PHASES = ("pre", "post")
@@ -105,6 +107,39 @@ def summarize(rows, minimum_length, depths):
     return detail, summary
 
 
+def missing_pair_bounds(detail):
+    """Bound post minus pre for the planned grid of the eligible cities and matches."""
+    slots = WINDOW_LENGTH // BIN_LENGTH
+    groups = defaultdict(dict)
+    for row in detail:
+        key = (row["depth"], row["fixture_id"], row["city"])
+        phase = row["phase"]
+        observed, valid = row["mismatch_bins"], row["valid_bins"]
+        if phase in groups[key] or phase not in PHASES or not 0 <= observed <= valid <= slots:
+            raise ValueError(f"Invalid coverage for {key}, {phase}")
+        groups[key][phase] = (observed, slots - valid)
+
+    fixture_bounds = defaultdict(list)
+    totals = defaultdict(Counter)
+    for (depth, fixture, _), phases in groups.items():
+        pre, missing_pre = phases["pre"]
+        post, missing_post = phases["post"]
+        fixture_bounds[depth, fixture].append((
+            (post - pre - missing_pre) / slots,
+            (post + missing_post - pre) / slots,
+        ))
+        totals[depth].update(planned_per_phase=slots, missing_pre=missing_pre, missing_post=missing_post)
+    results = []
+    for depth, counts in totals.items():
+        by_fixture = [cities for (level, _), cities in fixture_bounds.items() if level == depth]
+        results.append({
+            "depth": depth, "fixtures": len(by_fixture), **counts,
+            "lower_change_pp": 100 * mean(mean(low for low, _ in cities) for cities in by_fixture),
+            "upper_change_pp": 100 * mean(mean(high for _, high in cities) for cities in by_fixture),
+        })
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
@@ -115,6 +150,7 @@ def main():
     _, secondary = summarize(rows, 20, ("5", "10", "20", "full"))
     write_rows(output / "visibility_by_city_fixture_phase.csv", primary_detail)
     write_rows(output / "visibility_by_depth_phase.csv", primary + secondary)
+    write_rows(output / "missing_pair_bounds.csv", missing_pair_bounds(primary_detail))
 
 
 if __name__ == "__main__":

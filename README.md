@@ -1,10 +1,10 @@
-# Did Fenerbahçe match labels appear differently across Turkey and city trend lists around kickoff?
+# Fenerbahçe on Twitter: what changes when you look beyond the top ten?
 
 Selim Ergincan · DSA 210 · Sabancı University
 
-On 3 January 2023, #ANTvFB appeared second in the Turkey snapshot at 20:42:53 and twelfth in the Istanbul snapshot at 20:39:47 (local time). Each archive returned 50 entries. Counting the first 10 gives a mismatch. Counting all 50 gives agreement. A pair also counts as agreement when the label appears in neither list. We apply the same rule to paired snapshots before and after kickoff.
+About 40 minutes into Antalyaspor–Fenerbahçe on 3 January 2023, `#ANTvFB` ranked second on Turkey’s Twitter trend list and twelfth on Istanbul’s. The two snapshots were taken three minutes apart. A reader scanning the first ten entries would see the match only on the national list. A reader scanning all 50 would see it on both.
 
-Across 21 competitive fixtures, the share of pairs with the label in exactly one **first-10 list** rose after kickoff. Looking at **every archived entry** reversed the direction. Both comparisons use the same observations.
+We compared the national list with 12 city lists around 21 Fenerbahçe matches. **After kickoff, the match label appeared on just one of the two lists more often in the first ten entries and less often in the full lists.** A mismatch means that exactly one list contains the selected label. The two comparisons use the same archived observations.
 
 | List examined | Three hours before kickoff | Kickoff to three hours later | Change, percentage points |
 |---|---:|---:|---:|
@@ -14,6 +14,12 @@ Across 21 competitive fixtures, the share of pairs with the label in exactly one
 The first-10 estimate is uncertain. Its 95% interval spans **−0.77 to +8.06 percentage points**, so the data are compatible with a small decrease as well as an increase. Each percentage averages the half-hour comparisons within each city, then gives cities equal weight within a match and gives all 21 matches equal weight. Changes use unrounded values.
 
 ![Two panels connect the before- and after-kickoff disagreement rates for each match on a 0–40 percent vertical scale. The mean rises for the first ten entries and falls for the full lists.](outputs/phase_disagreement.svg)
+
+## Why track one label per match?
+
+Selim plays football and chose Fenerbahçe for this study. Given only *Sivas*, he could not tell which match it referred to. He marked *Fenerbahçe - Sivasspor* as match-specific. With city, time and list position hidden, the 11 distinct pilot labels yielded three match-specific judgments, one reference to another sporting branch and seven ambiguous cases. The dates in the response table come from matching the team names to the fixture calendar. The pilot illustrates why the main analysis tracks one documented phrase per match. [Pilot responses](outputs/selim_pilot_responses.csv)
+
+During the Gezi Park protests, Varol and colleagues recorded the national top ten and those of 12 Turkish cities every ten minutes. They compared cities by the frequency of their trending topics. The #Secim2023 team later compared national and city trends in the archive we use here. We follow a single match label across the two lists around kickoff. Checking the **same pair of lists** at two depths distinguishes a label below tenth place from one absent from the archived list. [Gezi study, Table 3 and Fig. 3](https://varollab.com/data/publications/files/2014-websci-gezi.pdf) · [#Secim2023 study, Fig. 6](https://doi.org/10.1038/s41598-024-58006-w) · [Comparison with 18 studies](PROJE_PROTOKOLU.md)
 
 ## How the counts are built
 
@@ -31,27 +37,17 @@ The pre-analysis protocol also specified a descriptive rate among pairs where ei
 
 **Why does the direction reverse?** Before kickoff, 85 pairs had the label below tenth place on one list and absent from the other. Scanning the full lists therefore added 85 mismatches and resolved 34 others, taking the raw count from 50 to 101. After kickoff, all 100 first-10 mismatches had the label in Turkey's first ten only. In 56 of those pairs the city list also carried the label further down. Scanning the full lists resolved those 56 and added just 9, taking the count from 100 to 53. [Paired observations](outputs/paired_windows.csv) · [Counts by depth](outputs/visibility_by_depth_phase.csv)
 
-## Why this question?
-
-Selim plays football and chose Fenerbahçe for this study. In the May pilot he could identify a match from *Fenerbahçe - Sivasspor*. Given just *Sivas*, he marked it ambiguous. With the city, time and list position hidden, he identified a specific match in three of 11 labels, another sporting branch in one, and marked seven ambiguous. A spelling variant of a previously discussed example was excluded. This was one reader's judgment. It illustrates why the main analysis tracks one documented label per fixture. [Pilot responses](outputs/selim_pilot_responses.csv)
-
-The team behind **#Secim2023** already measured how closely each city's overall trends resembled Turkey's. We follow one match label through the three hours on either side of kickoff. Comparing the same snapshots at two depths shows when the city and national lists carry the same label at different positions. [Original dataset paper, Fig. 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC11021468/) · [Targeted review of 17 studies](PROJE_PROTOKOLU.md)
-
 <details>
-<summary>How this question compares with earlier studies</summary>
+<summary>Could the excluded observations change the direction?</summary>
 
-| Study | What it examines | How this project differs |
-|---|---|---|
-| [Najafi et al. (2024), #Secim2023](https://doi.org/10.1038/s41598-024-58006-w) | The same archive: temporal trends, top-10 topics, and similarity between city and Turkey lists. | We isolate one source-backed label per scheduled match and compare paired city–Turkey windows before and after kickoff. |
-| [Ferrara et al. (2013), *Traveling Trends*](https://doi.org/10.1145/2512938.2512956) and [Van Horn et al. (2016), *Attention Ecology*](https://dhq-static.digitalhumanities.org/pdf/000271.pdf) | Top-10 trends in 63 US locations and nationally, plus five-minute top-10 lists from nine US cities and the national list. | We examine fixture-linked labels in paired pre/post-match windows and compare first-10 with full returned lists. |
-| [Annamoradnejad & Habibi (2019), *A Comprehensive Analysis of Twitter Trending Topics*](https://doi.org/10.1109/ICWR.2019.8765252) | Worldwide Trends API data analyzed at first-rank, top-10, and top-50 depth, including rank dynamics over time. | It studies general trend dynamics, not a scheduled match label across paired city and Turkey lists before and after kickoff. |
-| [Hu & Kejriwal (2022), *Measuring Spatio-Textual Affinities in Twitter between Two Urban Metropolises*](https://doi.org/10.1007/s42001-021-00129-5) | Geographic and textual similarity among geotagged tweets from New York and Los Angeles. | It compares tweet content across cities rather than platform-ranked trend lists tied to match windows. |
-| [Naaman et al. (2011), *Hip and Trendy*](https://doi.org/10.1002/asi.21489) | New York local trends and associated tweets, including event and non-event topics. | It does not compare the same match label across paired city and national trend lists. |
-| [Wijnants et al. (2014), *TweetPos*](https://doi.org/10.5220/0004943502570266) | The hourly geographic distribution of hashtagged tweets around two Belgian national-team matches. | It measures geolocated tweets, not ranked platform trend lists or list-depth sensitivity. |
-| [Bruns & Moon (2019), *One Day in the Life of a National Twittersphere*](https://doi.org/10.2478/nor-2019-0011) | A 24-hour Australian Twitter interaction network; it discusses match hashtags as a way temporary sports publics form. | It studies account interactions and event hashtags, not ranked city–national trend lists or the same label across paired match windows. |
-| [Abdelhaq et al. (2013), *EvenTweet*](https://doi.org/10.14778/2536274.2536307) | Real-time detection of Euro 2012 match locations and start times from geotagged tweets. | It detects events in tweet streams; it does not compare match-label visibility across ranked city and national lists. |
-| [Ozturkcan et al. (2019)](https://doi.org/10.1080/0144929X.2019.1583284) and [Wunderlich & Memmert (2022)](https://doi.org/10.1007/s13278-021-00842-z) | Turkish league tweet volume before, during, and after matches; Premier League tweet sentiment and activity around matches and goals. | They analyze tweet streams and content, not a match label’s presence or mismatch in paired city–Turkey trend lists. |
-| [Lemoine-Rodríguez et al. (2026)](https://doi.org/10.1016/j.cities.2026.107696) | Topic diversity, geographic diffusion, language diversity, and user behavior in a six-day New Year sample from 29 cities. | It models topics in city tweet samples rather than platform-ranked lists linked to scheduled match windows. |
+Each phase had 1,512 planned city–time comparisons. Before kickoff, 19 had a missing snapshot and 46 exceeded the ten-minute pairing limit. After kickoff those counts were 18 and 38. We kept the observed outcomes and assigned each unavailable comparison both possible outcomes in turn. The most negative change puts all unavailable pre-kickoff pairs in the mismatch group and all unavailable post-kickoff pairs in the agreement group. Reversing these assignments gives the upper bound.
+
+| List | Lowest possible change across all planned pairs | Highest possible change |
+|---|---:|---:|
+| First 10 | −0.99 percentage points | +7.01 percentage points |
+| Full lists | −7.47 percentage points | +0.53 percentage points |
+
+Either direction is possible for the complete schedule under these extreme assumptions. This post hoc calculation measures uncertainty about missing pairs. The 95% interval above measures variation across matches. [Reproducible bounds](outputs/missing_pair_bounds.csv)
 
 </details>
 
@@ -63,11 +59,15 @@ For three fixtures, the chosen label appeared on neither list in any valid pair,
 
 For each of the 12 half-hour intervals per match, we chose the national snapshot nearest the midpoint, then the city snapshot nearest that national observation within the same interval. A pair needed a gap of at most ten minutes and at least ten entries on each list. An eligible city needed four of six intervals in each phase. All 12 cities qualified for all 21 matches. Because cities can share a national snapshot, we resampled whole matches to estimate uncertainty. [Fixture-level results](outputs/fixture_phase_summary.csv) · [Timing sensitivity](outputs/tolerance_sensitivity.csv)
 
-### Label-source timing audit
+<details>
+<summary>What changes if a match label must have a pre-kickoff source?</summary>
+
 
 The frozen label rule required a dated source but did not require that the source itself predate kickoff. A post hoc audit found that the cited sources for `#FBvKON` and `#KYSvFB` document an official result post and an in-play goal post, respectively. A pre-match beIN post used the alternate `#FBvKNY` for Fenerbahçe–Konyaspor; for Kayserispor–Fenerbahçe, no exact pre-kickoff hashtag was verified in the targeted search, so the strict sensitivity uses the canonical fixture pair. The same exact `#GSvFB` and `#FBvİBFK` labels were independently verified in pre-match sources, so those labels stay the same. The original dictionary and primary estimate remain frozen.
 
 Rechecking the selected raw snapshots with those stricter source choices gives a descriptive point estimate of **+3.33 percentage points** across 21 fixtures. Excluding the two fixtures under their original labels gives **+2.86 points** across 19 fixtures. These are post hoc sensitivity estimates; the pre-specified primary 95% match-clustered interval remains −0.77 to +8.06 points and includes zero. The result is not evidence of a reliable increase and is not causal. The source-level record and reproducible calculation are in [the timing audit](outputs/label_source_timing_audit.csv) and [the sensitivity table](outputs/source_timing_sensitivity.csv). Evidence: [post-match Fenerbahçe–Konyaspor result source](https://www.republika.rs/sport/fudbal/416729/nastavlja-se-raspadanje-konje-stanojevic-i-dalje-bez-gola-i-pobede-na-kormilu-orlova), [pre-match #FBvKNY beIN source](https://www.sporekrani.com/haberler/82311/bedava-canli-mac-izle-fenerbahce-konyaspor-25-subat-bein-link), [KYSvFB goal source](https://www.fcupdate.nl/voetbalnieuws/2023/03/absolute-wereldgoal-kadioglu-helpt-fenerbahce-aan-overwinning), [pre-match #GSvFB source](https://www.sporekrani.com/haberler/82509/bein-link-galatasaray-fenerbahce-4-haziran-canli-mac-izle), and [pre-match #FBvİBFK source](https://www.yenisafak.com/spor/kupada-final-gunu-4537569).
+
+</details>
 
 ## How much does one match matter?
 
@@ -83,15 +83,19 @@ From the repository root, use Python 3.13 (the audit ran with 3.13.16). The scri
 python analysis/download_data.py
 python analysis/verify_data.py
 python -m unittest discover -s analysis
+python analysis/preflight_coverage.py
 python analysis/run_analysis.py
 python analysis/summarize_visibility.py
 python analysis/audit_primary.py
+python analysis/prepare_pilot_blind_audit.py
 ```
 
-To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. A fresh repository copy verified all 78 archive checksums, passed 27 tests, reran the Python and Node.js analysis audits, and reproduced 18 generated outputs byte for byte, including the figure. The four pre-analysis file fingerprints also matched. The supplementary, post hoc label-source timing audit uses Node.js's standard library and can be reproduced after the Python analysis with `node analysis/audit_label_source_timing.cjs`.
+To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. The supplementary, post hoc label-source timing audit uses Node.js's standard library and can be reproduced after the Python analysis with `node analysis/audit_label_source_timing.cjs`.
 
 The independent audit reconstructs the primary estimate directly from the raw snapshots. For the earliest fixture, Antalyaspor–Fenerbahçe on 3 January, disagreement occurred in 2 of 72 valid city–time pairs before kickoff and 11 of 72 afterwards. Each city contributed six pairs in each phase for this match. [Raw-record audit](outputs/primary_audit.json) · [Pre-analysis file fingerprints](outputs/pre_analysis_versions.json) · [Separate May pilot](pilot/README.md)
 
 ## Research record
+
+On 8 December 2026 we checked all 78 local source archives against their catalogue checksums and ran 28 tests. The raw-record audit recovered the primary change of 19/560 (3.39 percentage points). Using a copy exported from Git, we reproduced the contents of 18 earlier analysis outputs after normalizing line endings and verified the four saved SHA-256 fingerprints. We also checked both new missing-pair bounds directly against the paired observations.
 
 The [frozen pre-analysis protocol](outputs/protocol_pre_analysis.md) preserves decisions recorded before the main results were calculated. The [current Turkish protocol](PROJE_PROTOKOLU.md) records what changed after that point, including this post hoc source-timing audit. AI assisted with literature searches, code, analysis checks and writing. Selim selected the football case and supplied the pilot judgments. [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)
