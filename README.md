@@ -2,7 +2,13 @@
 
 Selim Ergincan · DSA 210 · Sabancı University
 
-About 40 minutes into Antalyaspor–Fenerbahçe on 3 January 2023, `#ANTvFB` ranked second on Turkey’s Twitter trend list and twelfth on Istanbul’s. The two snapshots were taken three minutes apart. A reader scanning the first ten entries would see the match only on the national list. A reader scanning all 50 would see it on both.
+**Fourth in Türkiye, eleventh in İstanbul.** About 40 minutes into Fenerbahçe–Ankaragücü on 15 April 2023, `#FBvANK` appeared on both Twitter trend lists. A reader scanning just the top ten would see the match only on the national list.
+
+![Fenerbahçe–Ankaragücü on 15 April. Blue circles show national rank and gold squares show İstanbul rank. In the highlighted half hour the label ranked 4th nationally and 11th locally.](outputs/matchday.png)
+
+The shaded band covers the top ten. Each point represents a half-hour interval. In this match alone, İstanbul and the national list disagreed in two of six intervals before kickoff and four of six afterwards. They agreed in all twelve when we included the full lists.
+
+### Does the pattern hold across all 21 matches?
 
 We compared Turkey’s national list with 12 city lists around 21 Fenerbahçe matches. A **mismatch** means that only one list contains the selected match label. After kickoff, mismatches became more common in the top ten and less common in the full lists. **Most of the apparent drop disappears when we compare the same number of entries on both sides.**
 
@@ -89,6 +95,15 @@ At depth 10, disagreement rose in 13 fixtures, fell in four and stayed the same 
 
 Omitting each match in turn gave a first-10 change between +1.83 and +4.53 percentage points. The largest individual rise occurred on 19 January. Fenerbahçe Beko also began a EuroLeague game against Monaco 15 minutes after the football kickoff that evening. A screen of the official men's EuroLeague schedule found two other tipoffs inside our football windows, on 16 March and 6 April. All three fixtures remain in the estimate. The screen covers EuroLeague start times only. Concurrent events and other match-related topics can compete for space on each list. [Fixture-by-fixture screen](outputs/euroleague_calendar_screen.csv) · [EuroLeague schedule](https://api-live.euroleague.net/v2/competitions/E/seasons/E2022/games)
 
+## Explore the matches in English or Turkish
+
+The opening figure comes from **Matchday**, our bilingual explorer. The study and figures are readable here on GitHub. To run the interactive version offline, open `docs/index.html` in a browser from a local copy of the repository. The [site files](docs/) include the ranks, artwork, fonts and scripts. No build or sign-in is required to use the local copy.
+
+1. On **15 April**, switch from **Top 10** to **Top 20** to bring İstanbul’s 11th-place label into view. Select a point to see both timestamps.
+2. Try **#GFKvFB**. Switching from **Full lists** to **Equal length** removes a mismatch because the national label was 50th and Adana returned only 49 entries.
+3. Open **Compare all 12 cities** to select a city and half hour. Hatched intervals were excluded. Open points beneath rank 50 indicate an observed list without the label.
+4. In **Findings**, switch the spelling rule to see how the İstanbulspor case affects the three estimates. This check applies only to the aggregate bars. The explorer always uses the original dictionary.
+
 ## Reproduce the results
 
 From the repository root, use Python 3.13 (the audit ran with 3.13.16). The scripts below use the standard library. Downloaded archives stay in the ignored data/raw directory. The downloader checks each file against its catalogue size and MD5.
@@ -101,11 +116,14 @@ python analysis/preflight_coverage.py
 python analysis/run_analysis.py
 python analysis/summarize_visibility.py
 python analysis/audit_equal_depth.py
+python analysis/build_explorer_data.py
 python analysis/audit_primary.py
 python analysis/prepare_pilot_blind_audit.py
 ```
 
 To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. The supplementary, post hoc label-source timing audit uses Node.js's standard library and can be reproduced after the Python analysis with `node analysis/audit_label_source_timing.cjs`.
+
+The [explorer export](analysis/build_explorer_data.py) reads ranks from the paired archive timestamps and checks the outcomes and weighted rates against the analysis CSVs. The optional [browser checks](analysis/check_explorer.cjs) use Node.js, Playwright and Chrome. Run `node analysis/check_explorer.cjs` to exercise the offline interface or append `--preview` to regenerate the GitHub figure. Set `BROWSER_CHANNEL=msedge` to use Edge instead. [Artwork and font credits](docs/assets/credits.md)
 
 The independent audit reconstructs the primary estimate directly from the raw snapshots. For the earliest fixture, Antalyaspor–Fenerbahçe on 3 January, disagreement occurred in 2 of 72 valid city–time pairs before kickoff and 11 of 72 afterwards. Each city contributed six pairs in each phase for this match. [Raw-record audit](outputs/primary_audit.json) · [Pre-analysis file fingerprints](outputs/pre_analysis_versions.json) · [Separate May pilot](pilot/README.md)
 
@@ -113,4 +131,6 @@ The independent audit reconstructs the primary estimate directly from the raw sn
 
 On 23–24 December 2026 we verified 78 local archives against the catalogue and checked all four saved pre-analysis fingerprints. In a clean copy, all 29 tests passed and we reproduced 21 outputs, including the depth and spelling checks, after normalizing line endings. The raw-record audit recovered a primary change of 19/560 (3.39 percentage points). We separately verified the EuroLeague table against the live schedule.
 
-The [frozen pre-analysis protocol](outputs/protocol_pre_analysis.md) preserves decisions recorded before the main results were calculated. The [current Turkish protocol](PROJE_PROTOKOLU.md) records subsequent checks. AI assisted with literature searches, code, analysis checks and writing. Selim selected the football case and supplied the pilot judgments. [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)
+On 24 December we added the bilingual explorer. The expanded Python suite passed 31 tests. In both Chrome and Edge we checked 12,096 displayed city–interval classifications (21 matches × 12 cities × 12 intervals × 4 depth settings), including excluded intervals. The browser checks also cover keyboard controls, both languages and nine screen widths.
+
+The [frozen pre-analysis protocol](outputs/protocol_pre_analysis.md) preserves decisions recorded before the main results were calculated. The [current Turkish protocol](PROJE_PROTOKOLU.md) records subsequent checks. AI assisted with literature searches, code, analysis checks, writing, the web interface and cover illustration. Selim selected the football case and supplied the pilot judgments. [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)

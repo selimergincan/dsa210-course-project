@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06152b">
+  <meta name="description" content="Explore how a Fenerbahçe match label ranked in national and local Twitter trends across 21 matchdays and 12 cities in Türkiye.">
+  <title>Beyond the top ten · Matchday</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+      <symbol id="pitch" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 5v14M2 10h3v4H2m20-4h-3v4h3"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.8-.25.8-.56v-2.2c-3.24.7-3.92-1.36-3.92-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.58-.29-5.3-1.29-5.3-5.73 0-1.27.46-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19 1.86-.52 3.86-.52 5.8 0 2.22-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08a4.46 4.46 0 0 1 1.19 3.12c0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.2c0 .32.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#explorer" data-tr="Grafiğe geç">Skip to chart</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="35" height="32">Matchday</a>
+      <nav id="nav" aria-label="Sections">
+        <a href="#overview" aria-current="location" data-tr="Genel bakış">Overview</a>
+        <a href="#explorer" data-tr="Maç incelemesi">Match explorer</a>
+        <a href="#findings" data-tr="Bulgular">Findings</a>
+        <a href="#method" data-tr="Yöntem">Method</a>
+      </nav>
+      <div class="tools">
+        <div class="language"><button lang="en" id="en" aria-pressed="true" aria-label="English">EN</button><span>/</span><button id="tr" lang="tr" aria-pressed="false" aria-label="Türkçe">TR</button></div>
+        <a class="repo" href="https://github.com/selimergincan/dsa210-course-project" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#external"/></svg></a>
+        <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview">
+      <div class="wrap">
+        <div class="eyebrow"><i></i><span data-tr="Fenerbahçe · Twitter gündemi · 2023">Fenerbahçe · Twitter trends · 2023</span></div>
+        <h1><span data-tr="İLK 10’UN">BEYOND THE</span><br><em data-tr="ÖTESİNDE">TOP TEN</em></h1>
+        <p data-tr="Aynı maç etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. İki listenin de ilk 10’una baksaydın ne görürdün?">The same match hashtag ranked 4th in Türkiye and 11th in İstanbul. Would you see it on both lists?</p>
+        <div class="actions">
+          <a class="primary" href="#explorer"><span data-tr="Maçları incele">Explore matches</span><svg><use href="#down"/></svg></a>
+          <a class="ghost" href="#findings"><span data-tr="Bulgulara git">View findings</span><svg><use href="#next"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="wrap">Enable JavaScript for the explorer or <a href="https://github.com/selimergincan/dsa210-course-project#readme">read the full study on GitHub</a>.</p></noscript>
+    <section id="explorer" class="wrap chapter">
+      <div class="chapter-head">
+        <h2 data-tr="Maç incelemesi">Match explorer</h2>
+        <div class="facts">
+          <span><svg><use href="#pitch"/></svg><b>21</b> <span data-tr="maç">matches</span></span>
+          <span><svg><use href="#pin"/></svg><b>12</b> <span data-tr="şehir">cities</span></span>
+          <span><svg><use href="#layers"/></svg><b data-tr="2.903">2,903</b> <span data-tr="karşılaştırma">comparisons</span></span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="controls">
+          <label class="fixture"><span data-tr="Maç">Match</span>
+            <span class="select"><svg><use href="#calendar"/></svg><select id="fixture"></select><svg><use href="#chevron"/></svg></span>
+          </label>
+          <label><span data-tr="Şehir">City</span>
+            <span class="select"><svg><use href="#pin"/></svg><select id="city"></select><svg><use href="#chevron"/></svg></span>
+          </label>
+          <fieldset><legend data-tr="Liste sınırı">List depth</legend>
+            <div id="depth" class="segments">
+              <button data-depth="10" aria-pressed="true" data-tr="İlk 10">Top 10</button>
+              <button data-depth="20" aria-pressed="false" data-tr="İlk 20">Top 20</button>
+              <button data-depth="full" aria-pressed="false" data-tr="Tam liste">Full lists</button>
+              <button data-depth="pair_min" aria-pressed="false" data-tr="Eşit uzunluk">Equal length</button>
+            </div>
+          </fieldset>
+        </div>
+        <div class="plot-layout">
+          <div class="plot-content">
+            <div class="plot-head">
+              <h3 id="chart-title"></h3>
+              <div class="legend"><span class="national">Türkiye</span><span class="local" id="city-label"></span></div>
+            </div>
+            <div id="chart" role="group" aria-labelledby="chart-title"></div>
+            <div id="selection"></div>
+            <div class="axis-note" id="plot-help"></div>
+            <div id="phase-counts"></div>
+          </div>
+          <aside id="readout" aria-live="polite" aria-atomic="true"></aside>
+        </div>
+        <details id="compare">
+          <summary><span data-tr="12 şehri karşılaştır">Compare all 12 cities</span><svg><use href="#plus"/></svg></summary>
+          <div class="matrix-body"><p id="matrix-help"></p><div id="matrix"></div><div class="key" id="key"></div></div>
+        </details>
+      </div>
+      <div class="examples"><span data-tr="Örnekler">Try an example</span>
+        <button data-example="0">#ANTvFB <span data-tr=" · 2. ve 12."> · 2nd vs 12th</span> <svg><use href="#next"/></svg></button>
+        <button data-example="1">#GFKvFB <span data-tr=" · 50. sıra"> · Rank 50</span> <svg><use href="#next"/></svg></button>
+        <button data-example="2">#FBvANK <span data-tr=" · 10 sınırı"> · The cutoff</span> <svg><use href="#next"/></svg></button>
+      </div>
+      <details class="rank-table">
+        <summary><span data-tr="Saatleri ve sıraları tablo olarak göster">Show snapshot times and ranks as a table</span><svg><use href="#plus"/></svg></summary>
+        <div id="times"></div>
+      </details>
+    </section>
+    <section id="findings" class="dark chapter">
+      <div class="wrap">
+        <div class="eyebrow"><i></i><span data-tr="Bulgular · 21 maçın tamamı">Findings · All 21 matches</span></div>
+        <h2 data-tr="Liste uzunluğu sonucu değiştiriyor.">The cutoff changes the story.</h2>
+        <p class="intro" data-tr="Etiket yalnızca bir listede yer alıyorsa iki listeyi uyumsuz saydık. Maç başladıktan sonra bu oran ilk 10’da arttı, tam listelerde düştü. İki listeyi aynı sırada kestiğimizde düşüşün büyük bölümü kayboldu.">We counted a mismatch when just one list contained the match label. After kickoff the rate rose in the top ten and fell in the full lists. Most of that drop disappeared when we stopped both lists at the same rank.</p>
+        <div class="results">
+          <div class="results-header"><h3 data-tr="Ortalama uyuşmazlık oranı">Mean mismatch rate</h3>
+            <div class="segments" id="spelling"><button aria-pressed="true" data-tr="Özgün yazım">Original spelling</button><button aria-pressed="false" data-tr="I ve İ eşdeğer">Merge I and İ</button></div>
+          </div>
+          <div class="bar-legend"><span data-tr="Önceki 3 saat">3 hours before</span><span data-tr="Sonraki 3 saat">3 hours from kickoff</span></div>
+          <div id="rates" aria-live="polite"></div>
+          <p class="rate-note" id="rate-note"></p>
+        </div>
+        <div class="takeaways">
+          <article><strong>56<span>/100</span></strong><p data-tr="Maç başladıktan sonra ilk 10’da yalnızca Türkiye listesinde görünen 100 etiket eşleşmesinin 56’sında, aynı etiket şehrin listesinde daha aşağıda yer aldı.">Of 100 post-kickoff pairs with the label only in Türkiye’s top ten, 56 had the same label further down the city list.</p></article>
+          <article><strong data-tr="%67,6">67.6%</strong><p data-tr="2.903 çiftin 1.962’sinde listeler farklı uzunluktaydı. Bir liste 49’da biterse 50. sırada hangi başlığın olacağını bilemeyiz.">The lists had different lengths in 1,962 of 2,903 pairs. If one ends at 49, we can’t see what would have occupied rank 50.</p></article>
+          <article><strong data-tr="−0,77 … +8,06">−0.77 … +8.06</strong><p data-tr="İlk 10’daki ortalama değişimin %95 güven aralığı (yüzde puanı) sıfırı içeriyor. Bu örneklemde artışın yönü kesin değil.">The 95% interval for the mean top-ten change, in percentage points, includes zero. The data also allow for a small decrease.</p></article>
+        </div>
+        <p class="scope" data-tr="Bu üç bulgu özgün yazım kuralına aittir. Sıralamalar taraftar sayısını ölçmez. Karşılaştırmadan nedensel sonuç çıkarmıyoruz.">These three figures use the original spelling rule. Rankings do not measure the size of a fan base or establish a causal effect.</p>
+      </div>
+    </section>
+    <section class="wrap chapter method" id="method">
+      <div>
+        <div class="eyebrow"><i></i><span data-tr="Yöntem">Method</span></div>
+        <h2 data-tr="Nasıl ölçtük?">How we measured it</h2>
+        <p data-tr="Futbol oynuyorum ve Fenerbahçe’yi seçtim. Sadece “Sivas” yazan bir başlıktan hangi maçın konuşulduğunu anlayabilir miydim? Bu soruyu 11 başlıkla denedim.">I play football and chose Fenerbahçe for this study. Could I identify a match from a trend as short as “Sivas”? I tried it with 11 labels.</p>
+        <a href="https://github.com/selimergincan/dsa210-course-project#readme" class="text-link" target="_blank" rel="noopener"><span data-tr="Araştırma raporunu oku">Read the full study</span><svg><use href="#external"/></svg></a>
+      </div>
+      <div id="methods"></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Selim Ergincan <b>·</b> DSA 210 <b>·</b> <span data-tr="Sabancı Üniversitesi">Sabancı University</span></span>
+    <a href="#overview"><span data-tr="Başa dön">Back to top</span> ↑</a></div></footer>
+</body>
+</html>
