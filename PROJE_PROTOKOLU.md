@@ -1,6 +1,6 @@
 # Selim Ergincan • DSA 210 proje protokolü
 
-**Sürüm 10 · 8 Aralık 2026 · Sonuç sonrası güncel çalışma belgesi**
+**Sürüm 11 · 24 Aralık 2026 · Sonuç sonrası güncel çalışma belgesi**
 
 ## Araştırma sorusu
 
@@ -216,3 +216,25 @@ Bu ek hesap, planlanan her yarım saatte kullanılabilir bir çift gözlem olsay
 Alt sınırda, eksik çiftlerin tamamı maç öncesinde uyuşmazlık ve maç başladıktan sonra uyum olarak sayıldı. Üst sınırda bu atamalar tersine çevrildi. Tam takvimde her maç ve şehir aynı sayıda yarım saatle temsil edilir. Her iki aralık da sıfırı içerir. Ana tahminler gözlenebilen çiftleri özetler. Buradaki sonuç sonrası aritmetik sınırlar, eksik gözlemler için uç varsayımların etkisini gösterir. Ana tahminin maçları yeniden örnekleyerek hesaplanan %95 güven aralığı ayrı bir belirsizlik kaynağını ölçer. [Eşlenmiş kayıtlar](outputs/paired_windows.csv) · [Görünürlük sayımları](outputs/visibility_by_depth_phase.csv)
 
 Aynı gün Varol ve arkadaşlarının Gezi çalışması taramaya eklendi. Tablo 3 ve Şekil 3’ün kapsamı Bölüm 1’de kaydedildi.
+
+### 23–24 Aralık 2026 — liste uzunluğu ve İstanbulspor etiketinin yazımı
+
+Ana analizde eşleşen 2.903 şehir–Türkiye çiftinin 1.962’sinde (%67,6) listelerin uzunlukları farklıydı. Bu durum maç öncesinde 1.447 çiftin 1.024’ünde, maç başladıktan sonra 1.456 çiftin 938’inde görüldü. Örneğin 15 Ocak’ta Gaziantep–Fenerbahçe maçı öncesinde `#GFKvFB`, Türkiye listesinde saat 17.18’de 50. sıradaydı. Adana’nın saat 17.20’deki kaydı 49. sırada bitiyordu. Arşiv, Adana’da bir sonraki sırada hangi ifadenin bulunacağını göstermiyor.
+
+Sonuçları gördükten sonra iki ek kontrol yaptık. İlkinde her listeyi aynı sabit sırada kestik. İkincisinde her çift için iki listenin de ulaşabildiği son sırayı kullandık (`pair_min`). Her iki kontrolde de aynı maçları, şehirleri, zamanları, eşleşmeleri ve ağırlıkları koruduk. 33, bütün listelerde bulunan en yüksek sıra numarasıydı.
+
+| Kapsam | Maç öncesi uyuşmazlık | Maç başladıktan sonra | Değişim (yüzde puanı) |
+|---|---:|---:|---:|
+| İlk 10, ana analiz | %3,37 | %6,77 | +3,39 |
+| İlk 20 | %3,31 | %6,14 | +2,83 |
+| İlk 33 | %2,37 | %5,60 | +3,23 |
+| Her çiftte kısa listenin son sırasına kadar | %4,01 | %3,66 | −0,34 |
+| Arşivdeki tam listeler | %6,87 | %3,60 | −3,27 |
+
+Tam listelerden her çiftin ortak sınırına geçince maç öncesindeki 101 uyuşmazlığın 55’i kayboldu ve 13 yeni uyuşmazlık oluştu. Böylece 59 uyuşmazlık kaldı. Kaybolan 55 uyuşmazlık yedi maçtaki 13 ayrı Türkiye kaydından geliyor. Bir Türkiye kaydı farklı şehirlerle eşleşebildiği için bu sayı bağımsız olay sayısını göstermez. Maç başladıktan sonra 53 uyuşmazlığa yalnızca bir tane eklendi. Tablodaki değişimler yuvarlamadan önce şehirler ve maçlar eşit ağırlıklandırılarak hesaplandı.
+
+24 Nisan’daki İstanbulspor maçı için [yayıncı paylaşımında](https://www.sporekrani.com/haberler/82436/bedava-canli-mac-izle-fenerbahce-istanbulspor-24-nisan-bein-link) `#FBvİST`, seçilen 65 ayrı arşiv listesinde ise `#FBvIST` yazıyor. Türkçe küçük harfe çevirme kuralımız bu ifadeleri ayrı tutuyor. Yazım duyarlılığını ölçmek için 21 maçın tüm başlık ve etiketlerine özgün normalleştirmeden sonra aynı ek dönüşümü uyguladık (`ı → i`, çıktıda `fold_i`). Yalnızca İstanbulspor maçında, başlama saatinden sonraki 68 çiftin sınıfı değişti. Bu çiftlerin 59’unda iki listede de, dokuzunda yalnız Türkiye listesinde etiket bulundu. Özgün sözlük ve ana hesap korundu.
+
+Bu ek yazım kuralıyla ilk 10’daki değişim +4,03, tam listelerdeki değişim −2,63, her çiftin ortak sınırındaki değişim +0,30 yüzde puanı oldu. **Tam listedeki düşüşün büyüklüğü liste uzunluğuna duyarlı. Ortak sınırdaki fark her iki yazım kuralında da sıfıra yakın ve işareti değişiyor.** Ana tahminin %95 aralığı da sıfırı içeriyor. Bu örneklemden taraftar ilgisi ya da maçın nedensel etkisi hakkında hüküm vermiyoruz.
+
+[Ek kontrol kodu](analysis/audit_equal_depth.py) · [Sekiz karşılaştırma ve ham sayımlar](outputs/equal_depth_audit.csv) · [Maç düzeyindeki sonuçlar](outputs/fixture_phase_summary.csv)

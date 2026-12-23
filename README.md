@@ -4,14 +4,17 @@ Selim Ergincan · DSA 210 · Sabancı University
 
 About 40 minutes into Antalyaspor–Fenerbahçe on 3 January 2023, `#ANTvFB` ranked second on Turkey’s Twitter trend list and twelfth on Istanbul’s. The two snapshots were taken three minutes apart. A reader scanning the first ten entries would see the match only on the national list. A reader scanning all 50 would see it on both.
 
-We compared the national list with 12 city lists around 21 Fenerbahçe matches. **After kickoff, the match label appeared on just one of the two lists more often in the first ten entries and less often in the full lists.** A mismatch means that exactly one list contains the selected label. The two comparisons use the same archived observations.
+We compared Turkey’s national list with 12 city lists around 21 Fenerbahçe matches. A **mismatch** means that only one list contains the selected match label. After kickoff, mismatches became more common in the top ten and less common in the full lists. **Most of the apparent drop disappears when we compare the same number of entries on both sides.**
 
 | List examined | Three hours before kickoff | Kickoff to three hours later | Change, percentage points |
 |---|---:|---:|---:|
 | First 10 entries (primary) | 3.37% | 6.77% | +3.39 |
 | Full returned lists (sensitivity) | 6.87% | 3.60% | −3.27 |
+| Stop at the shorter list in each pair (post hoc) | 4.01% | 3.66% | −0.34 |
 
-The first-10 estimate is uncertain. Its 95% interval spans **−0.77 to +8.06 percentage points**, so the data are compatible with a small decrease as well as an increase. Each percentage averages the half-hour comparisons within each city, then gives cities equal weight within a match and gives all 21 matches equal weight. Changes use unrounded values.
+Why does length matter? Before the Gaziantep match on 15 January, `#GFKvFB` ranked 50th in Turkey. Adana’s list ended at 49. That pair counted as a mismatch on the full lists. At 49 entries each, neither list contained the label. In **1,962 of 2,903** pairs the lists differed in length. [Depth and spelling checks](outputs/equal_depth_audit.csv)
+
+The top-ten estimate is uncertain. Its 95% interval spans **−0.77 to +8.06 percentage points**, so the data are compatible with a small decrease as well as an increase. All three rows use the same half-hour comparisons, giving equal weight to cities within each match and to all 21 matches. Changes use unrounded values. The chart shows the two comparisons planned before analysis.
 
 ![Two panels connect the before- and after-kickoff disagreement rates for each match on a 0–40 percent vertical scale. The mean rises for the first ten entries and falls for the full lists.](outputs/phase_disagreement.svg)
 
@@ -35,7 +38,16 @@ Each valid city–time pair falls into one of four cells depending on whether th
 
 The pre-analysis protocol also specified a descriptive rate among pairs where either first-10 list contained the label. Of 271 label-visible pairs before kickoff, 50 were mismatches (18.5%). After kickoff, 100 of 1,122 label-visible pairs were mismatches (8.9%). This pooled calculation counts raw city–time pairs, so some Turkey snapshots recur across cities. It complements the equal-weight main result but does not replace it.
 
-**Why does the direction reverse?** Before kickoff, 85 pairs had the label below tenth place on one list and absent from the other. Scanning the full lists therefore added 85 mismatches and resolved 34 others, taking the raw count from 50 to 101. After kickoff, all 100 first-10 mismatches had the label in Turkey's first ten only. In 56 of those pairs the city list also carried the label further down. Scanning the full lists resolved those 56 and added just 9, taking the count from 100 to 53. [Paired observations](outputs/paired_windows.csv) · [Counts by depth](outputs/visibility_by_depth_phase.csv)
+**What changes below rank ten?** Before kickoff, scanning the full lists added 85 mismatches and resolved 34 others, taking the count from 50 to 101. After kickoff, all 100 top-ten mismatches had the label in Turkey's first ten only. **In 56 of those pairs the city list also carried the label further down.** Scanning the full lists resolved those 56 and added just 9, taking the count from 100 to 53. [Paired observations](outputs/paired_windows.csv) · [Counts by depth](outputs/visibility_by_depth_phase.csv)
+
+<details>
+<summary>What if both lists stop at the same rank?</summary>
+
+We checked two ways of matching the lengths after seeing the original results. With a single cutoff across all observations, the top 20 gave a change of +2.83 points. At 33, the deepest rank available on every list, the change was +3.23 points.
+
+We then let the cutoff vary by pair, stopping at the last rank available on both sides. Before kickoff this removed 55 mismatches where the label appeared only in the longer national list and introduced 13 others (101 − 55 + 13 = 59). After kickoff it introduced just one (53 + 1 = 54). The weighted change was −0.34 points. A label beyond the end of a shorter list cannot be observed there. [Audit code](analysis/audit_equal_depth.py) · [Counts and weighted rates](outputs/equal_depth_audit.csv)
+
+</details>
 
 <details>
 <summary>Could the excluded observations change the direction?</summary>
@@ -55,7 +67,9 @@ Either direction is possible for the complete schedule under these extreme assum
 
 The source is the lab-provided **#Secim2023** archive, Harvard Dataverse v8. Its 78 monthly files cover Turkey and 12 cities from January through June 2023. We joined it to official fixture records and dated match-label sources. Of the 28 fixtures listed, 26 were played. Five May matches were used to develop the method, leaving 21 for the main analysis. The dictionary uses a sourced match hashtag for 19 fixtures and a canonical home–away pairing for two. The hashtag-only estimate was +3.60 points across 19 fixtures. A label can miss other ways fans discussed a match. [Pinned archive](https://doi.org/10.7910/DVN/QJA1ZW) · [Fixtures](data/fixtures_2023_h1.csv) · [Label sources](data/match_labels.csv) · [Label sensitivity](outputs/label_type_sensitivity.csv)
 
-For three fixtures, the chosen label appeared on neither list in any valid pair, even at full depth. These were Sevilla away, Fatih Karagümrük away and İstanbulspor at home. Fans could have discussed any of these matches using different words. The archive measures the visibility of the selected phrase. [Paired observations](outputs/paired_windows.csv)
+Under the original spelling rule, three fixtures had no matches for the chosen label at any rank. These were Sevilla away, Fatih Karagümrük away and İstanbulspor at home. A spelling difference explains the İstanbulspor case. The [broadcast source](https://www.sporekrani.com/haberler/82436/bedava-canli-mac-izle-fenerbahce-istanbulspor-24-nisan-bein-link) used `#FBvİST`, while the archive contained `#FBvIST`.
+
+As a post hoc check we treated dotted and dotless i as equivalent across **all 21 fixtures**. Only İstanbulspor changed. The top-ten estimate became +4.03 points, the full-list estimate −2.63, and the shorter-list estimate +0.30. The last estimate is close to zero under either spelling rule, and even its direction depends on that choice. We retained the original dictionary for the main analysis. [Spelling check, rows marked `fold_i`](outputs/equal_depth_audit.csv)
 
 For each of the 12 half-hour intervals per match, we chose the national snapshot nearest the midpoint, then the city snapshot nearest that national observation within the same interval. A pair needed a gap of at most ten minutes and at least ten entries on each list. An eligible city needed four of six intervals in each phase. All 12 cities qualified for all 21 matches. Because cities can share a national snapshot, we resampled whole matches to estimate uncertainty. [Fixture-level results](outputs/fixture_phase_summary.csv) · [Timing sensitivity](outputs/tolerance_sensitivity.csv)
 
@@ -71,7 +85,7 @@ Rechecking the selected raw snapshots with those stricter source choices gives a
 
 ## How much does one match matter?
 
-At depth 10, disagreement rose in 13 fixtures, fell in four and stayed the same in four. A two-sided sign test on the 17 non-ties gave p = 0.049. It tests whether increases and decreases are equally likely. The interval above describes uncertainty in the mean change. [Statistical summary](outputs/overall_summary.csv) · [Omit one fixture at a time](outputs/leave_one_fixture_out.csv)
+At depth 10, disagreement rose in 13 fixtures, fell in four and stayed the same in four. Only [six of the 21 matches](outputs/fixture_phase_summary.csv) showed both a top-ten rise and a full-list decline. A two-sided sign test on the 17 non-ties gave p = 0.049. It tests whether increases and decreases are equally likely. The interval above describes uncertainty in the mean change. [Statistical summary](outputs/overall_summary.csv) · [Omit one fixture at a time](outputs/leave_one_fixture_out.csv)
 
 Omitting each match in turn gave a first-10 change between +1.83 and +4.53 percentage points. The largest individual rise occurred on 19 January. Fenerbahçe Beko also began a EuroLeague game against Monaco 15 minutes after the football kickoff that evening. A screen of the official men's EuroLeague schedule found two other tipoffs inside our football windows, on 16 March and 6 April. All three fixtures remain in the estimate. The screen covers EuroLeague start times only. Concurrent events and other match-related topics can compete for space on each list. [Fixture-by-fixture screen](outputs/euroleague_calendar_screen.csv) · [EuroLeague schedule](https://api-live.euroleague.net/v2/competitions/E/seasons/E2022/games)
 
@@ -86,6 +100,7 @@ python -m unittest discover -s analysis
 python analysis/preflight_coverage.py
 python analysis/run_analysis.py
 python analysis/summarize_visibility.py
+python analysis/audit_equal_depth.py
 python analysis/audit_primary.py
 python analysis/prepare_pilot_blind_audit.py
 ```
@@ -96,6 +111,6 @@ The independent audit reconstructs the primary estimate directly from the raw sn
 
 ## Research record
 
-On 8 December 2026 we checked all 78 local source archives against their catalogue checksums and ran 28 tests. The raw-record audit recovered the primary change of 19/560 (3.39 percentage points). Using a copy exported from Git, we reproduced the contents of 18 earlier analysis outputs after normalizing line endings and verified the four saved SHA-256 fingerprints. We also checked both new missing-pair bounds directly against the paired observations.
+On 23–24 December 2026 we verified 78 local archives against the catalogue and checked all four saved pre-analysis fingerprints. In a clean copy, all 29 tests passed and we reproduced 21 outputs, including the depth and spelling checks, after normalizing line endings. The raw-record audit recovered a primary change of 19/560 (3.39 percentage points). We separately verified the EuroLeague table against the live schedule.
 
-The [frozen pre-analysis protocol](outputs/protocol_pre_analysis.md) preserves decisions recorded before the main results were calculated. The [current Turkish protocol](PROJE_PROTOKOLU.md) records what changed after that point, including this post hoc source-timing audit. AI assisted with literature searches, code, analysis checks and writing. Selim selected the football case and supplied the pilot judgments. [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)
+The [frozen pre-analysis protocol](outputs/protocol_pre_analysis.md) preserves decisions recorded before the main results were calculated. The [current Turkish protocol](PROJE_PROTOKOLU.md) records subsequent checks. AI assisted with literature searches, code, analysis checks and writing. Selim selected the football case and supplied the pilot judgments. [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)
