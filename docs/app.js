@@ -38,13 +38,13 @@
   }
 
   // Ranks are 1-based. A zero is observed absence. A string is an unusable pair.
-  function cutoff(s, side) {
-    if (depth === "pair_min") return Math.min(s[2], s[3]);
-    return depth === "full" ? s[2+side] : Number(depth);
+  function cutoff(s, side, limit=depth) {
+    if (limit === "pair_min") return Math.min(s[2], s[3]);
+    return limit === "full" ? s[2+side] : Number(limit);
   }
-  function outcome(s) {
+  function outcome(s,limit=depth) {
     if (!Array.isArray(s)) return "excluded";
-    const seen = side => s[side] > 0 && s[side] <= cutoff(s,side);
+    const seen = side => s[side] > 0 && s[side] <= cutoff(s,side,limit);
     return seen(0) ? (seen(1) ? "both" : "country_only") : (seen(1) ? "city_only" : "neither");
   }
   function reason(s) {
@@ -62,6 +62,14 @@
   }
   function detail(s) {
     if (!Array.isArray(s)) return reason(s);
+    if (outcome(s)==="country_only" && s[1]) {
+      return t("The city listed it at #" + s[1] + ", outside the first " + cutoff(s,1) + ".",
+        "Şehirde " + s[1] + ". sırada olduğu için ilk " + cutoff(s,1) + " dışında kalıyor.");
+    }
+    if (depth==="pair_min" && outcome(s)!==outcome(s,"full")) {
+      return t("Both lists stop at #" + cutoff(s,0) + ". A deeper entry on the longer list changes the result at full depth.",
+        "İki listeyi " + cutoff(s,0) + ". sırada kestik. Uzun listenin devamındaki bir başlık tam listede sonucu değiştiriyor.");
+    }
     const range = depth === "pair_min" ? t("First " + cutoff(s,0) + " ranks on each list.","İki listede de ilk " + cutoff(s,0) + " sıra.")
       : depth === "full" ? t("All available ranks.","Mevcut tüm sıralar.")
       : t("First " + depth + " ranks.","İlk " + depth + " sıra.");
@@ -176,14 +184,26 @@
     $("plot-help").textContent = hint;
   }
 
+  function phaseStats(slots, start, limit) {
+    const valid = slots.slice(start,start+6).filter(Array.isArray);
+    const mismatches = valid.filter(s=>outcome(s,limit).endsWith("_only"));
+    return {hits:mismatches.length, n:valid.length, pct:100*mismatches.length/valid.length};
+  }
+  const average = values => values.reduce((a,b)=>a+b,0) / values.length;
   function phaseCounts() {
-    const counts = [0,6].map(k=>{
-      const valid = series().slice(k,k+6).filter(Array.isArray);
-      const hits = valid.filter(s=>outcome(s).endsWith("_only")).length;
-      return '<b>'+hits+' / '+valid.length+'</b>';
-    });
-    $("phase-counts").innerHTML = '<strong>'+t("Mismatches in valid pairs","Geçerli çiftlerde uyuşmazlık")+'</strong>' +
-      '<span>'+t("Before","Önce")+' '+counts[0]+'</span><span>'+t("From kickoff","Sonra")+' '+counts[1]+'</span>';
+    const pairs = cities.map(key=>[0,6].map(k=>phaseStats(fixture().series[key],k,depth)));
+    const selected = pairs[cities.indexOf(city)];
+    const mean = [0,1].map(k=>average(pairs.map(row=>row[k].pct)));
+    const higher = pairs.filter(([a,b])=>a.pct<b.pct).length;
+    const lower = pairs.filter(([a,b])=>a.pct>b.pct).length;
+    const tied = pairs.length-higher-lower;
+    const local = selected.map(v=>'<b>'+v.hits+' / '+v.n+'</b>');
+    $("phase-counts").innerHTML =
+      '<strong>'+t("Mismatches","Uyuşmazlık")+'</strong><span>'+t("Before","Önce")+'</span><span>'+t("From kickoff","Sonra")+'</span>'+
+      '<span>'+cityName(city)+'</span>'+local.join("")+
+      '<span>'+t("12-city mean","12 şehir ortalaması")+'</span><strong>'+percent(mean[0])+'</strong><strong>'+percent(mean[1])+'</strong>'+
+      '<small>'+t("Across 12 cities · "+higher+" up · "+lower+" down · "+tied+" unchanged",
+        "Bu maçta "+higher+" şehirde oran arttı, "+lower+" şehirde azaldı, "+tied+" şehirde değişmedi.")+'</small>';
   }
 
   function readout() {
@@ -198,11 +218,12 @@
     let extra = "";
     if (valid && (!s[0] || !s[1])) extra = t("A dash means the label was absent.","Çizgi, etiketin listede olmadığını gösterir.");
     if (id==="234982") extra = t("The archive spells this label #FBvIST. This view preserves the original İ.","Arşivde #FBvIST yazıyor. Bu grafik sözlükteki İ harfini koruyor.");
-    $("selection").textContent = interval(slot) + " · " + result(s);
+    const scope = depth==="10" || depth==="20" ? t("Top ","İlk ")+depth : t("At this depth","Seçili sınırda");
+    $("selection").textContent = interval(slot) + " · " + scope + " · " + result(s);
     $("readout").innerHTML = `<div><div class="snap-title">${dayNote(slot) || t("Selected interval","Seçili aralık")}</div>
       <div class="interval">${interval(slot)} <small>${t("TRT","TSİ")}</small></div></div>
       ${valid ? rank(0) + rank(1) : ""}
-      <div class="status"><strong>${result(s)}</strong><p>${detail(s)}</p><small>${extra}</small></div>
+      <div class="status">${valid ? '<span class="kicker">'+scope+'</span>' : ""}<strong>${result(s)}</strong><p>${detail(s)}</p><small>${extra}</small></div>
       ${urlLink(fixture().source,t("Match label source","Etiket kaynağı"))}`;
   }
 
@@ -286,6 +307,66 @@
     all("#spelling button").forEach((b,i)=>b.setAttribute("aria-pressed",!!i===fold));
   }
 
+  function renderIntervals() {
+    const chart = window.MATCH_INTERVALS;
+    const levels = [["10",t("Top 10","İlk 10")],["full",t("Full lists","Tam listeler")],
+      ["pair_min",t("Equal length","Eşit uzunluk")]];
+    const scale = n => (n+10)*5;
+    $("intervals").innerHTML = levels.map(([key,title])=>{
+      const [delta,low,high] = chart[key];
+      return `<div class="ci-row" data-ci="${key}"><b>${title}</b>
+        <div class="ci-range" aria-hidden="true"><i style="left:${scale(low)}%;width:${scale(high)-scale(low)}%"></i>
+        <em style="left:${scale(delta)}%"></em></div>
+        <span><strong>${signed(delta)}</strong> [${signed(low)}, ${signed(high)}]</span></div>`;
+    }).join("")+'<div class="ci-row ci-axis"><div class="ci-ticks"><span>−10</span><span>0</span><span>+10</span></div><span>'+
+      t("Percentage points","Yüzde puanı")+'</span></div>';
+    const [d,l,h] = chart["10_minus_full"].map(signed);
+    $("contrast").textContent = t(
+      "Changing the cutoff mattered. Within each match we subtracted the full-list change from the top-ten change. The mean difference was "+d+" points (95% interval "+l+" to "+h+"). We resampled whole matches 10,000 times. The extra intervals are exploratory, with no adjustment for multiple comparisons.",
+      "Her maçta ilk 10’daki değişimden tam listedeki değişimi çıkardık. Bu farkın ortalaması "+d+" puan (%95 aralık "+l+" ile "+h+"). Maçları bütün halinde 10.000 kez yeniden örnekledik. Ek aralıklar keşif amaçlıdır. Çoklu karşılaştırma düzeltmesi uygulanmadı.");
+  }
+
+  // Exploratory omission check. Always use the original top ten, irrespective of the other controls.
+  let omitted = "Istanbul";
+  const cityStats = cities.map(key=>{
+    const post = fixtures.flatMap(f=>f.series[key].slice(6)).filter(Array.isArray);
+    const mismatches = post.filter(s=>outcome(s,"10").endsWith("_only"));
+    const below = mismatches.filter(s=>s[1]>10).length;
+    const delta = average(fixtures.map(f=>phaseStats(f.series[key],6,"10").pct-phaseStats(f.series[key],0,"10").pct));
+    return {key,delta,n:post.length,hits:mismatches.length,below};
+  }).sort((a,b)=>b.hits-a.hits);
+
+  function selectOmission(key) {
+    omitted = key;
+    const estimate = average(cityStats.filter(c=>c.key!==key).map(c=>c.delta));
+    const caption = t("Without "+cityName(key),cityName(key)+" hariç");
+    $("omission-result").innerHTML =
+      '<div><span>'+t("All 12 cities","12 şehrin tümü")+'</span><strong>'+signed(study.frozen[0][2])+'</strong></div>'+
+      icon("next")+'<div><span>'+caption+'</span><strong>'+signed(estimate)+'</strong></div>';
+    all("#cities button").forEach(button=>{
+      const active=button.dataset.omit===key;
+      button.setAttribute("aria-pressed",active);
+      button.querySelector("small").textContent = active ? caption + " · " + signed(estimate) + t(" pp"," puan") : "";
+    });
+  }
+
+  function renderCities() {
+    const scale = 100 / cityStats[0].hits;
+    $("cities").innerHTML = cityStats.map(({key,n,hits,below})=>{
+      const name = cityName(key);
+      const label = t("Leave out "+name+". "+hits+" mismatches in "+n+" pairs. "+below+" below the local top ten.",
+        name+" hariç hesapla. "+n+" çiftte "+hits+" uyuşmazlık. Bunların "+below+" tanesi şehirde 10. sıranın altında.");
+      return `<button data-omit="${key}" aria-label="${label}"><span>${name}</span>
+        <span class="track"><i style="width:${below*scale}%"></i><i style="width:${(hits-below)*scale}%"></i></span>
+        <span><b>${hits}</b> / ${n}</span><small></small></button>`;
+    }).join("");
+    selectOmission(omitted);
+  }
+  $("cities").onclick=e=>{
+    const target=e.target.closest("[data-omit]");
+    if(target) selectOmission(target.dataset.omit);
+  };
+
   function renderMethod() {
     const sections = [
       [t("Why one label per match?","Neden maç başına tek etiket?"),
@@ -297,8 +378,8 @@
          "#Secim2023 araştırma arşivi, Türkiye ve 12 şehrin Twitter gündem listelerini içeriyor. Bu verileri Ocak–Haziran 2023 maç takvimiyle eşleştirdik. 28 maçtan ikisi hükmen sonuçlandı. Mayıstaki beş maçı yöntemi geliştirmek için ayırdık. Kalan 21 maçı analiz ettik. Stadyum görseli yapay zekâyla üretilmiş bir illüstrasyondur."),
        "https://doi.org/10.7910/DVN/QJA1ZW",t("Harvard Dataverse · v8","Harvard Dataverse · v8")],
       [t("How were snapshots paired?","Kayıtlar nasıl eşleştirildi?"),
-       t("In each half hour we took the national snapshot nearest its midpoint, then the nearest city snapshot in the same interval. Of 3,024 planned pairs, 37 lacked a snapshot and 84 were over ten minutes apart. The remaining 2,903 pairs covered all 12 cities in every match. The chart positions each pair at its interval midpoint. The table gives the actual times.",
-         "Her yarım saatin ortasına en yakın Türkiye kaydını ve aynı aralıkta bu kayda en yakın şehir kaydını aldık. Planlanan 3.024 çiftin 37’sinde eksik kayıt, 84’ünde 10 dakikadan fazla fark vardı. Kalan 2.903 çift her maçta 12 şehri kapsadı. Grafikte her çift aralığın ortasında yer alıyor. Tabloda gerçek saatler var."),
+       t("Rank is the position in the archived list. In each half hour we took the national snapshot nearest its midpoint, then the nearest city snapshot in that interval. Of 3,024 planned pairs, 37 lacked a snapshot and 84 were over ten minutes apart. The 2,903 valid pairs used 250 national snapshots. The median gap was 2 minutes 20 seconds. A trend can move within that gap. Points sit at interval midpoints. The table gives actual times.",
+         "Sıra, arşivdeki listenin başından itibaren sayılır. Her yarım saatin ortasına en yakın Türkiye kaydını ve aynı aralıkta bu kayda en yakın şehir kaydını aldık. Planlanan 3.024 çiftin 37’sinde eksik kayıt, 84’ünde 10 dakikadan fazla fark vardı. 2.903 geçerli çiftte 250 farklı Türkiye kaydı kullanıldı. Ortanca zaman farkı 2 dakika 20 saniyeydi. Bu sırada gündem değişebilir. Noktalar aralıkların ortasına yerleştirildi. Tabloda gerçek saatler var."),
        "/blob/main/outputs/paired_windows.csv",t("See the paired records","Eşleşen kayıtlar")],
       [t("How certain is the result?","Sonuç ne kadar kesin?"),
        t("Cities can share a national snapshot. We resampled whole matches 10,000 times for the 95% interval. Only six matches showed both a top-ten rise and a full-list fall. Missing pairs could also change the overall direction. The equal-length and spelling checks came after the main analysis. AI assisted with research, code, validation and editing.",
@@ -322,6 +403,8 @@
     staticCopy.forEach(([el,en,trText])=>el.textContent=t(en,trText));
     renderMatch();
     renderFindings();
+    renderIntervals();
+    renderCities();
     renderMethod();
   }
 

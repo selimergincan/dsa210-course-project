@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
+  <script defer src="intervals.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -35,6 +36,7 @@
         <a href="#overview" aria-current="location" data-tr="Genel bakış">Overview</a>
         <a href="#explorer" data-tr="Maç incelemesi">Match explorer</a>
         <a href="#findings" data-tr="Bulgular">Findings</a>
+        <a href="#city-check" data-tr="Şehirler">Cities</a>
         <a href="#method" data-tr="Yöntem">Method</a>
       </nav>
       <div class="tools">
@@ -49,7 +51,7 @@
       <div class="wrap">
         <div class="eyebrow"><i></i><span data-tr="Fenerbahçe · Twitter gündemi · 2023">Fenerbahçe · Twitter trends · 2023</span></div>
         <h1><span data-tr="İLK 10’UN">BEYOND THE</span><br><em data-tr="ÖTESİNDE">TOP TEN</em></h1>
-        <p data-tr="Aynı maç etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. İki listenin de ilk 10’una baksaydın ne görürdün?">The same match hashtag ranked 4th in Türkiye and 11th in İstanbul. Would you see it on both lists?</p>
+        <p data-tr="Aynı maç etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. Yalnızca ilk 10’a baksaydın hangi şehirde maçı kaçırırdın?">The same match hashtag ranked 4th in Türkiye and 11th in İstanbul. Would a top-ten reader see it in both places?</p>
         <div class="actions">
           <a class="primary" href="#explorer"><span data-tr="Maçları incele">Explore matches</span><svg><use href="#down"/></svg></a>
           <a class="ghost" href="#findings"><span data-tr="Bulgulara git">View findings</span><svg><use href="#next"/></svg></a>
@@ -92,7 +94,7 @@
             <div id="chart" role="group" aria-labelledby="chart-title"></div>
             <div id="selection"></div>
             <div class="axis-note" id="plot-help"></div>
-            <div id="phase-counts"></div>
+            <div id="phase-counts" aria-live="polite"></div>
           </div>
           <aside id="readout" aria-live="polite" aria-atomic="true"></aside>
         </div>
@@ -114,8 +116,8 @@
     <section id="findings" class="dark chapter">
       <div class="wrap">
         <div class="eyebrow"><i></i><span data-tr="Bulgular · 21 maçın tamamı">Findings · All 21 matches</span></div>
-        <h2 data-tr="Liste uzunluğu sonucu değiştiriyor.">The cutoff changes the story.</h2>
-        <p class="intro" data-tr="Etiket yalnızca bir listede yer alıyorsa iki listeyi uyumsuz saydık. Maç başladıktan sonra bu oran ilk 10’da arttı, tam listelerde düştü. İki listeyi aynı sırada kestiğimizde düşüşün büyük bölümü kayboldu.">We counted a mismatch when just one list contained the match label. After kickoff the rate rose in the top ten and fell in the full lists. Most of that drop disappeared when we stopped both lists at the same rank.</p>
+        <h2 data-tr="İlk 10’da artış, tam listede düşüş">Up in the top ten, down on the full lists</h2>
+        <p class="intro" data-tr="Etiket yalnız bir listede yer alıyorsa o çifti uyumsuz saydık. Maç başladıktan sonra ilk 10’daki ortalama uyuşmazlık 3,39 yüzde puanı arttı. Bu tahmin küçük bir düşüşle de uyumlu. Her çifti aynı uzunlukta okuyunca tam listelerdeki düşüş sıfıra yaklaştı.">A mismatch means that only one list contained the match label. The average top-ten rate rose by 3.39 percentage points after kickoff, though a small decrease is also plausible. When we compared equally long lists, the full-list decline nearly disappeared.</p>
         <div class="results">
           <div class="results-header"><h3 data-tr="Ortalama uyuşmazlık oranı">Mean mismatch rate</h3>
             <div class="segments" id="spelling"><button aria-pressed="true" data-tr="Özgün yazım">Original spelling</button><button aria-pressed="false" data-tr="I ve İ eşdeğer">Merge I and İ</button></div>
@@ -130,13 +132,44 @@
           <article><strong data-tr="−0,77 … +8,06">−0.77 … +8.06</strong><p data-tr="İlk 10’daki ortalama değişimin %95 güven aralığı (yüzde puanı) sıfırı içeriyor. Bu örneklemde artışın yönü kesin değil.">The 95% interval for the mean top-ten change, in percentage points, includes zero. The data also allow for a small decrease.</p></article>
         </div>
         <p class="scope" data-tr="Bu üç bulgu özgün yazım kuralına aittir. Sıralamalar taraftar sayısını ölçmez. Karşılaştırmadan nedensel sonuç çıkarmıyoruz.">These three figures use the original spelling rule. Rankings do not measure the size of a fan base or establish a causal effect.</p>
+        <details class="conditional" id="uncertainty">
+          <summary><span data-tr="Değişimin yönünden ne kadar eminiz?">How certain is the direction of change?</span><svg><use href="#plus"/></svg></summary>
+          <p data-tr="Özgün yazım kuralıyla her nokta ortalama değişimi, her çizgi %95 güven aralığını gösteriyor. Sol taraf azalış, sağ taraf artış demek. Üç aralığın da içinde sıfır var.">With the original spelling, each dot shows a mean change and each line its 95% interval. Left of zero means a decrease. Right means an increase. All three intervals cross zero.</p>
+          <div id="intervals"></div>
+          <p class="interval-note" id="contrast"></p>
+        </details>
+        <details class="conditional">
+          <summary><span data-tr="Etiketin göründüğü çiftlerde uyuşmazlık neden azaldı?">Why did disagreement fall among pairs with a visible label?</span><svg><use href="#plus"/></svg></summary>
+          <p data-tr="Maçtan önce çiftlerin 271’inde etiket ilk 10 listelerinden en az birinde görünüyordu. Başlama saatinden sonra bu sayı 1.122’ye çıktı. Uyuşmazlık sayısı 50’den 100’e yükselirken görünür çiftlerdeki payı %18,5’ten %8,9’a düştü. Bu ham sayımın paydasında, iki listede de etiketin görünmediği aralıklar yer almıyor. Ana hesap tüm geçerli aralıkları kullanıyor ve şehirlerle maçlara eşit ağırlık veriyor.">The number of pairs with the label in at least one top ten grew from 271 to 1,122. Mismatches doubled from 50 to 100, but their share of those visible pairs fell from 18.5% to 8.9%. This pooled count excludes pairs where both lists lacked the label. The main analysis includes all valid pairs and weights cities and matches equally.</p>
+        </details>
+      </div>
+    </section>
+    <section class="city-check" id="city-check" aria-labelledby="city-title">
+      <div class="wrap chapter city-grid">
+        <div>
+          <div class="eyebrow"><i></i><span data-tr="Ek analiz · İlk 10 · 21 maç">Exploratory · Top ten · All 21 matches</span></div>
+          <h2 id="city-title" data-tr="100 uyuşmazlığın 53’ü İstanbul’da">İstanbul accounted for 53 of 100 mismatches</h2>
+          <p data-tr="Başlama saatinden sonraki 100 uyuşmazlığın hepsinde etiket yalnızca Türkiye’nin ilk 10’undaydı. İstanbul’daki 53 örneğin 25’inde aynı etiket şehir listesinde daha aşağıdaydı.">In all 100 mismatches after kickoff, only the national top ten carried the label. In 25 of İstanbul’s 53 cases the tag was further down the city list.</p>
+          <div class="omission">
+            <h3 data-tr="Bir şehri çıkarırsak ne olur?">What if we leave one city out?</h3>
+            <p class="city-prompt" data-tr="Listeden bir şehir seç. Maç öncesinden sonrasına değişimi kalan 11 şehirle yeniden hesaplayalım.">Pick a city to recalculate the before-to-after change across the other 11 cities.</p>
+            <div id="omission-result" aria-live="polite"></div>
+            <p class="units" data-tr="Yüzde puanı · Özgün yazım · Her şehre ve maça eşit ağırlık">Percentage points · Original spelling · Equal city and match weights</p>
+          </div>
+        </div>
+        <div class="city-chart">
+          <h3 data-tr="Maç başladıktan sonraki uyuşmazlık sayısı">Mismatches after kickoff</h3>
+          <div class="bar-legend"><span data-tr="Şehirde 10. sıranın altında">Below the local top ten</span><span data-tr="Şehir listesinde yok">Absent from the city list</span></div>
+          <div id="cities"></div>
+          <p class="units" data-tr="Her satırda uyuşmazlık sayısı / geçerli çift sayısı. Bu farkın nedenini tek başına şehirden çıkaramayız.">Counts show mismatches / valid pairs. The data cannot tell us why cities differ.</p>
+        </div>
       </div>
     </section>
     <section class="wrap chapter method" id="method">
       <div>
         <div class="eyebrow"><i></i><span data-tr="Yöntem">Method</span></div>
         <h2 data-tr="Nasıl ölçtük?">How we measured it</h2>
-        <p data-tr="Futbol oynuyorum ve Fenerbahçe’yi seçtim. Sadece “Sivas” yazan bir başlıktan hangi maçın konuşulduğunu anlayabilir miydim? Bu soruyu 11 başlıkla denedim.">I play football and chose Fenerbahçe for this study. Could I identify a match from a trend as short as “Sivas”? I tried it with 11 labels.</p>
+        <p data-tr="Futbol oynuyorum ve Fenerbahçe’yi seçtim. Türkiye ve şehir gündemleri daha önce de karşılaştırıldı. Ben fikstürdeki her maçı tek bir ifadeyle izledim ve aynı listeleri farklı sıralarda kestim. Peki “Sivas” tek başına hangi maçı anlatıyor? Bunu 11 başlıkla denedim.">I play football and chose Fenerbahçe for this study. Earlier work compared national and city trends. I followed one label per fixture across kickoff, then read the same lists at different depths. But could I identify a match from a trend as short as “Sivas”? I tried it with 11 labels.</p>
         <a href="https://github.com/selimergincan/dsa210-course-project#readme" class="text-link" target="_blank" rel="noopener"><span data-tr="Araştırma raporunu oku">Read the full study</span><svg><use href="#external"/></svg></a>
       </div>
       <div id="methods"></div>

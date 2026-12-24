@@ -10,6 +10,7 @@ import os
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Callable, Mapping
@@ -117,6 +118,14 @@ def download_file(
             digest = hashlib.new(algorithm)
             byte_count = 0
             with opener(request, timeout=timeout) as response, temporary_path.open("wb") as target:
+                # Maintenance redirects can return an HTML page with HTTP 200.
+                media_type = getattr(response, "headers", {}).get("Content-Type", "")
+                if media_type.partition(";")[0].strip().lower() in {"text/html", "application/xhtml+xml"}:
+                    page = urllib.parse.urlsplit(getattr(response, "url", url))
+                    raise urllib.error.URLError(
+                        f"Expected an archive but received HTML from {page.hostname}{page.path}. "
+                        "Check repository availability and retry later."
+                    )
                 while True:
                     chunk = response.read(CHUNK_SIZE)
                     if not chunk:

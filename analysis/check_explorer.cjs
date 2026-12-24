@@ -1,8 +1,19 @@
 // Optional offline UI regression checks. Requires Playwright and a local Chromium browser.
 const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
+// The audited files have no embedded commas, quoted fields or multiline values.
+function report(file) {
+  const csv=readFileSync(path.resolve(__dirname,"../outputs",file),"utf8").trim().split(/\r?\n/);
+  const header=csv.shift().split(",");
+  return csv.map(line=>{
+    const row=line.split(",");
+    assert.equal(row.length,header.length);
+    return Object.fromEntries(header.map((key,index)=>[key,row[index]]));
+  });
+}
 
 async function check(page) {
   const errors = [];
@@ -22,6 +33,10 @@ async function check(page) {
   assert.deepEqual(await ranks(), ["#4","#11"]);
   assert.deepEqual(await deltas(), ["+3.39","−3.27","−0.34"]);
   assert.deepEqual(await page.locator("#phase-counts b").allTextContents(), ["2 / 6","4 / 6"]);
+  assert.match(await text("#phase-counts"), /22.50%[\s\S]+9.72%/);
+  assert.equal(await text("#phase-counts small"), "Across 12 cities · 1 up · 7 down · 4 unchanged");
+  assert.equal(await page.locator("#cities button").count(),12);
+  assert.deepEqual(await page.locator("#omission-result strong").allTextContents(),["+3.39","+0.32"]);
   if (process.argv.includes("--preview")) {
     await page.setViewportSize({width:1120,height:900});
     await page.emulateMedia({media:"print"});
@@ -30,8 +45,34 @@ async function check(page) {
     const {y} = await page.locator("#findings").boundingBox();
     await page.screenshot({path:path.resolve(__dirname,"../outputs/matchday.png"),
       clip:{x:0,y:0,width:1120,height:Math.floor(y)}});
+    await page.locator("#city-check").screenshot({path:path.resolve(__dirname,"../outputs/city-check.png")});
     await page.emulateMedia({media:"screen"});
   }
+  const cityReport = report("city_influence.csv");
+  assert.equal(cityReport.length,12);
+  for(const row of cityReport) {
+    const btn = '[data-omit="'+row.city+'"]';
+    await click(btn);
+    const change=(+row.without_city_change_pp).toFixed(2);
+    assert.equal(await text("#omission-result div:last-child strong"),"+"+change);
+    assert.equal(await text(btn+" b"),row.post_mismatches);
+    const parts = await page.locator(btn+" i").evaluateAll(nodes=>nodes.map(n=>Math.round(parseFloat(n.style.width)*53/100)));
+    assert.deepEqual(parts,[+row.post_city_below_10,row.post_mismatches-row.post_city_below_10]);
+  }
+  await click('[data-omit="Istanbul"]');
+  await click("#uncertainty summary");
+  const intervals = report("depth_contrasts.csv");
+  for(const key of ["10","full","pair_min"]) {
+    const row=intervals.find(r=>r.measure===key);
+    const sel='[data-ci="'+key+'"]';
+    const p = n=> (+n<0?"−":"+")+Math.abs(+n).toFixed(2);
+    assert.equal(await text(sel+" span"),p(row.mean_change_pp)+" ["+p(row.ci95_low_pp)+", "+p(row.ci95_high_pp)+"]");
+    const plotted=await page.locator(sel+" .ci-range").evaluate(el=>[el.querySelector("em").style.left,
+      el.querySelector("i").style.left,el.querySelector("i").style.width].map(parseFloat));
+    const expected=[(+row.mean_change_pp+10)*5,(+row.ci95_low_pp+10)*5,(row.ci95_high_pp-row.ci95_low_pp)*5];
+    assert.ok(plotted.every((v,i)=>Math.abs(v-expected[i])<0.001));
+  }
+  assert.match(await text("#contrast"),/\+6\.66.*\+0\.58.*\+13\.66/);
   await click('[data-depth="20"]');
   assert.equal(await text(".status strong"), "Both lists");
   await click('[data-example="0"]');
@@ -54,7 +95,7 @@ async function check(page) {
   assert.equal(await page.locator("tbody tr").count(),12);
 
   // Independently decode every displayed outcome from ranks in the export.
-  const checked = await page.evaluate(() => {
+  const checked = await page.evaluate(expectedRates => {
     const data = window.MATCH_DATA;
     let count = 0;
     const fixture = document.querySelector("#fixture");
@@ -63,6 +104,10 @@ async function check(page) {
       fixture.dispatchEvent(new Event("change"));
       for (const depth of ["10","20","full","pair_min"]) {
         document.querySelector('[data-depth="'+depth+'"]').click();
+        const expectedPair=expectedRates[f.id+"-"+depth];
+        const shown=[...document.querySelectorAll("#phase-counts strong")].slice(1).map(n=>parseFloat(n.textContent));
+        if(shown.length!==2 || shown.some((value,i)=>Math.abs(value-expectedPair[i])>0.00501))
+          throw Error("12-city mismatch for "+f.id+" at "+depth);
         const cells = document.querySelectorAll("#matrix button");
         if (cells.length !== 144) throw Error("Matrix size");
         for (const node of cells) {
@@ -79,7 +124,7 @@ async function check(page) {
       }
     }
     return count;
-  });
+  }, Object.fromEntries(report("depth_by_fixture.csv").map(row=>[row.fixture_id+"-"+row.measure,[+row.pre_pp,+row.post_pp]])));
   assert.equal(checked,12096);
   await page.selectOption("#fixture","234982");
   assert.equal(await page.locator(".empty-plot").isVisible(),true);
@@ -87,13 +132,18 @@ async function check(page) {
   assert.match(await text("#times"),/Next day/);
   await click("#spelling button:last-child");
   assert.deepEqual(await deltas(),["+4.03","−2.63","+0.30"]);
+  assert.deepEqual(await page.locator("#omission-result strong").allTextContents(),["+3.39","+0.32"]);
   await click("#tr");
+  assert.match(await text("#contrast"),/\+6,66.*\+0,58.*\+13,66/);
   assert.deepEqual(await deltas(),["+4,03","−2,63","+0,30"]);
+  assert.deepEqual(await page.locator("#omission-result strong").allTextContents(),["+3,39","+0,32"]);
   assert.match(await text("#times"),/Ertesi gün/);
   await click('[data-example="2"]');
   assert.equal(await text(".status strong"), "Yalnız Türkiye");
 
-  for (const width of [320,375,430,620,768,820,1024,1366,1920]) {
+  // Test either side of each main layout breakpoint, especially the longer Turkish labels.
+  const widths=[320,355,360,375,410,411,430,620,621,768,800,801,820,980,981,1024,1150,1151,1366,1920];
+  for (const width of widths) {
     await page.setViewportSize({width,height:840});
     for (const language of ["en","tr"]) {
       await click("#"+language);
@@ -103,6 +153,12 @@ async function check(page) {
         return document.documentElement.scrollWidth-window.innerWidth;
       });
       assert.equal(overflow,0,language+" at "+width);
+      const wrapped=await page.locator("nav a:visible").evaluateAll(links=>links.filter(link=>{
+        const range=document.createRange();
+        range.selectNodeContents(link);
+        return range.getClientRects().length>1;
+      }).map(link=>link.textContent));
+      assert.deepEqual(wrapped,[],language+" nav wrapped at "+width);
     }
     if (width===375) {
       await click(".menu");
@@ -112,7 +168,7 @@ async function check(page) {
     }
   }
   assert.deepEqual(errors,[]);
-  console.log(checked+" matrix cells verified. Both languages, nine widths, keyboard navigation and offline assets passed.");
+  console.log(checked+" matrix cells verified. Both languages, "+widths.length+" widths, keyboard navigation and offline assets passed.");
 }
 
 (async()=>{

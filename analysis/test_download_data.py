@@ -52,6 +52,37 @@ class DownloadDataTests(unittest.TestCase):
             )
             opener.assert_not_called()
 
+    def test_html_redirect_retries_and_preserves_existing_file(self):
+        row = manifest_row("Turkey_2023-01.jsons.gz", b"expected")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / row["file_name"]
+            destination.write_bytes(b"previous copy")
+            responses = [io.BytesIO(b"<html>Maintenance</html>") for _ in range(2)]
+            for response in responses:
+                response.headers = {"Content-Type": "text/html; charset=utf-8"}
+                response.url = "https://support.example.org/status?token=private"
+            delay = Mock()
+            with self.assertRaisesRegex(RuntimeError, "HTML from support.example.org/status") as error:
+                download_file(row, Path(directory), retries=2,
+                              urlopen_fn=Mock(side_effect=responses), sleep_fn=delay)
+            delay.assert_called_once_with(1)
+            self.assertNotIn("private", str(error.exception))
+            self.assertEqual(destination.read_bytes(), b"previous copy")
+            self.assertEqual(list(Path(directory).glob("*.part")), [])
+
+    def test_retry_after_temporary_html_page_accepts_verified_archive(self):
+        body = b"expected archive"
+        row = manifest_row("Turkey_2023-01.jsons.gz", body)
+        page = io.BytesIO(b"<html>Try again shortly</html>")
+        page.headers = {"Content-Type": "TEXT/HTML"}
+        archive = io.BytesIO(body)
+        archive.headers = {"Content-Type": "application/octet-stream"}
+        with tempfile.TemporaryDirectory() as directory:
+            result = download_file(row, Path(directory), retries=2,
+                                   urlopen_fn=Mock(side_effect=[page, archive]), sleep_fn=Mock())
+            self.assertEqual(result, "downloaded")
+            self.assertTrue(verified_file(Path(directory) / row["file_name"], row))
+
     def test_bad_download_does_not_replace_existing_file(self):
         expected = b"expected"
         row = manifest_row("Turkey_2023-01.jsons.gz", expected)
