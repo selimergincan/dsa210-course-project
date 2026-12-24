@@ -60,10 +60,11 @@ def rebuild(root, raw):
             "pilot/fixtures.json", "analysis/audit_label_source_timing.cjs"])
         for name in ("verify_data", "preflight_coverage", "run_analysis", "summarize_visibility",
                      "audit_equal_depth", "build_explorer_data", "audit_depth_contrasts",
-                     "audit_cities", "audit_timing", "audit_context", "audit_primary",
+                     "audit_cities", "audit_timing", "audit_headline", "audit_primary",
                      "prepare_pilot_blind_audit"):
             stage(name)
         run("node", "analysis/audit_label_source_timing.cjs")
+        stage("audit_context")
         excluded = {"pre_analysis_versions.json", "selim_pilot_responses.csv",
                     "euroleague_calendar_screen.csv"}
         files = {p.relative_to(ROOT) for p in OUT.iterdir()
@@ -72,16 +73,18 @@ def rebuild(root, raw):
         files.update(p.relative_to(root) for folder in ("docs", "outputs")
                      for p in (root / folder).iterdir() if p.is_file())
     else:
-        copy_inputs(root, ["docs/data.js", "outputs/paired_windows.csv",
+        copy_inputs(root, ["docs/data.js", "data/fixtures_2023_h1.csv", "data/match_labels.csv",
+                           "outputs/paired_windows.csv",
                            "outputs/visibility_by_city_fixture_phase.csv", "outputs/overall_summary.csv",
                            "outputs/fixture_phase_summary.csv", "outputs/equal_depth_audit.csv"])
         stage("audit_depth_contrasts")
         stage("audit_cities")
+        stage("audit_headline")
         pairs = valid_pairs(read_csv(OUT / "paired_windows.csv"),
                             read_csv(OUT / "visibility_by_city_fixture_phase.csv"))
         write_csv(root / "outputs/headline_by_fixture.csv", per_fixture(pairs))
         files = {Path("outputs") / f for f in ("depth_contrasts.csv", "depth_by_fixture.csv",
-                 "cutoff_profile.csv", "city_influence.csv", "headline_by_fixture.csv")}
+                 "cutoff_profile.csv", "city_influence.csv", "headline_by_fixture.csv", "headline_pairs.csv")}
         files.add(Path("docs/intervals.js"))
     compare(root, sorted(files))
 

@@ -71,13 +71,23 @@ Etiketin en az bir tarafta göründüğü çiftler 271’den 1.122’ye çıktı
 
 **56/100 hangi karşılaştırmalardan geliyor?** Maç başladıktan sonraki 1.456 geçerli çiftte 100 uyuşmazlık, 16 maç ve 54 farklı Türkiye kaydına dayanıyor. Bunların 25’i 19 Ocak’taki Rizespor maçına ait. O maçta 19 kez etiket şehirde 10. sıranın altında kaldı. [Bu maçı çıkarınca](outputs/headline_by_fixture.csv) oran 37/75’e (%49,3) iniyor. 56/100 gözlenen çiftlerin ham oranıdır. Ana sonuçta ise maçlara eşit ağırlık veriliyor.
 
+**Şehirde kaçıncı sıradaydı?** [100 karşılaştırmanın saat ve sıralarını](outputs/headline_pairs.csv) tek tek kontrol ettik. Etiket 18 kayıtta 11–20, sekizinde 21–33, 30’unda 34 veya daha sonraki bir sıradaydı. Kalan 44 şehir listesinde yoktu. Açılıştaki 11. sıra yalnızca beş kez görüldü. 33. sıradan sonra bulunan 30 kaydın 17’si Rizespor, 10’u Konyaspor maçındandı.
+
+15 Nisan’da İstanbul’da saat 21.08’de 11. sırada gördüğümüz etiket, saat 23.16’daki kayıtta 49. sıradaydı. Türkiye listesinde ise ikinci sıradaydı ve liste 48’de bitiyordu. İki listeyi de 48’de kesince İstanbul’daki etiketi kaçırıyoruz. 56 örnek arasında bu koşulda kaybolan tek kayıt buydu.
+
+**Etiketi değiştirince ne oluyor?** [Dört kuralı](outputs/headline_sensitivity.csv) aynı 1.456 çiftte denedik. Her kuralda yalnızca Türkiye’de ilk 10’a giren kayıtları yeniden seçtik. I ve İ harflerini eşdeğer sayınca şehirde daha aşağıda yer alanların oranı 56/109 oldu. Sadece Konyaspor ve Kayserispor maçlarında maç öncesi kaynaklara dayalı alternatifleri kullanınca ilk 100 çiftin 90’ı kaldı, dokuz yeni çift eklendi. Oran 45/99’a indi. Bu değişim Konyaspor etiketinden kaynaklandı. İki kural birlikte uygulandığında oran 45/108 oldu. Dolayısıyla “yarıdan fazla” ifadesi seçilen kurala bağlı. Bu kontrolleri ilk sonuçları gördükten sonra yaptık.
+
 | Kapsam | Önce | Başlama anından itibaren | Değişim (yüzde puanı) | %95 aralık |
 |---|---:|---:|---:|---:|
 | İlk 10 | %3,37 | %6,77 | +3,39 | −0,77 ile +8,06 |
 | Tam listeler | %6,87 | %3,60 | −3,27 | −7,65 ile +0,69 |
 | Her çiftte kısa listenin son sırası | %4,01 | %3,66 | −0,34 | −2,42 ile +2,10 |
 
+Maç başladıktan sonraki ilk 10 uyuşmazlıklarını doğrudan sayınca 100/1.456 = %6,87 elde ediyoruz. Tablodaki %6,77 ise maç başına şehirleri eşit ağırlıkla ortalayıp ardından 21 maçın ortalamasını alıyor.
+
 Farklar yuvarlanmamış oranlardan hesaplandı. Önceden belirlenen ilk 5, 10 ve 20 sınırlarında değişim sırasıyla +4,03, +3,39 ve +2,83 puandı. [21 maçın](outputs/fixture_phase_summary.csv) 13’ünde ilk 10’da artış, dördünde azalış, dördünde eşitlik görüldü. Hem ilk 10’da artış hem tam listede azalış altı maçta görüldü. Sıfır olmayan 17 farkın yönünü karşılaştıran [iki taraflı işaret testi](outputs/overall_summary.csv) p = 0,049 verdi. Bu test artış ve azalış sıklığını karşılaştırıyor. Ortalama farkın güven aralığı sıfırı içeriyor.
+
+İşaret testi maçlardaki değişim yönlerinin bağımsız olduğunu varsayıyor. Güven aralığını hesaplarken her maçtaki şehirleri ve saatleri birlikte tuttuk ve maçları bağımsız kabul ederek yeniden örnekledik. Aynı takımı izlediğimiz için birden çok maça yayılan olaylar bu varsayımı zayıflatabilir.
 
 **Sonradan eklenen kontroller.** 1.962 çiftte listeler farklı uzunluktaydı. Her çiftte kısa listenin son sırasında durunca maç öncesi 101 uyuşmazlığın 55’i kayboldu, 13 yeni uyuşmazlık oluştu. İkinci dönemde 53’e yalnızca bir tane eklendi. Bütün listelerde bulunan en derin ortak sıra olan 33’te sabit kesimle fark +3,23 puandı. [Eşit uzunluk hesabı](outputs/equal_depth_audit.csv)
 

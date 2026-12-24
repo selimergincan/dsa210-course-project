@@ -6,7 +6,7 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 How often did city and national trends disagree around kickoff, and how much depended on where I stopped reading? I tracked one label per game across **21 Fenerbahçe matches and 12 cities** in the [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW).
 
-In 100 of 1,456 comparisons after kickoff, the label made Türkiye’s top ten but missed the city’s. **In 56 of those 100, the city listed the label further down.** Those 100 city–time pairs shared 54 national snapshots.
+In 100 of 1,456 comparisons after kickoff, the label made Türkiye’s top ten but missed the city’s. **In 56 of those 100, the city listed the label further down.** The [100 pairs of rankings and timestamps](outputs/headline_pairs.csv) share 54 national snapshots.
 
 [Results](#results) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
 
@@ -15,6 +15,10 @@ In 100 of 1,456 comparisons after kickoff, the label made Türkiye’s top ten b
 The blue band marks the top ten. Each half hour contributes one pair of snapshots when both qualify. Nearby symbols are spaced slightly apart to keep both visible. A **mismatch** means just one list contains the label at the chosen depth.
 
 That day, İstanbul’s mismatches rose from **2 of 6** half hours to **4 of 6**. Looking at the full lists, all 12 intervals agreed. İstanbul was the only city where top-ten disagreement rose that day. The average across all cities fell from 22.50% to 9.72%.
+
+**How typical was 11th place?** Only five of the 100 missed by one spot. City ranks 11–20 account for 18 cases, deeper ranks for 38. The other 44 city lists ended without the label. [Follow the same 100 pairs](EVIDENCE.md#where-were-the-56)
+
+**Does the label matter?** Yes. Using pre-match alternatives for two fixtures changes which pairs qualify. The share falls from 56/100 to 45/99. The average change in disagreement moves much less, from +3.39 to +3.33 percentage points. [Check the four label rules](EVIDENCE.md#does-the-headline-depend-on-the-label)
 
 ## Why this study
 
@@ -32,7 +36,7 @@ Across 21 games, top-ten disagreement rose by **3.39 percentage points** on aver
 | Full returned lists | 6.87% | 3.60% | −3.27 | −7.65 to +0.69 |
 | Stop both at the shorter length · exploratory | 4.01% | 3.66% | −0.34 | −2.42 to +2.10 |
 
-Each row uses the same **2,903 valid comparisons**. We averaged cities equally within each match, then weighted matches equally. Changes use unrounded rates. We resampled whole matches to estimate uncertainty. Each interval allows a change in either direction.
+Each row uses the same **2,903 valid comparisons**. Pooling all post-kickoff pairs gives 100/1,456 = 6.87% at the top ten. Averaging cities equally within each match, then weighting matches equally, gives **6.77%**. Changes use unrounded rates. We resampled whole matches to estimate uncertainty. Each interval allows a change in either direction.
 
 **How much does list length matter?** In 1,962 pairs, the lists differed in length. Before the Gaziantep match, `#GFKvFB` ranked 50th nationally. Adana returned 49 entries. At 49 on each side, the mismatch disappears. Across the study, most of the full-list decline disappears when we make this adjustment. [Paired depth comparisons](outputs/depth_contrasts.csv)
 
@@ -88,13 +92,14 @@ For 66 of the 100 post-kickoff mismatches, the national label was in the top ten
 The study and figures are readable here on GitHub. For the interactive version in English or Turkish, open `docs/index.html` from a local copy in a browser. All [site files](docs/) work offline.
 
 - Select **See the example**, then **Show top 20**. Both lists now contain `#FBvANK` in the highlighted interval.
+- Select **All 100 pairs** and choose **34+**. Open the 15 April example on the chart. İstanbul ranked the label 49th. Compare **Full lists** with **Equal length** to see what happens when Türkiye’s list ends at 48.
 - Under **Findings**, open **How many matches followed both patterns?** Compare all 21 games on a common scale. Select a row to inspect the ranks in the current city.
 - Try **#GFKvFB** with **Full lists** and **Equal length**. Inspect the two timestamps and list lengths.
 - In **Findings**, try the İstanbulspor spelling check. Then select any city in the bar chart to omit it. The city check always uses the original top ten.
 
 ## Reproduce
 
-From the repository root, use Python 3.13 to verify four saved files and rebuild six outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
+From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild seven outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
 
 ```bash
 python -m unittest discover -s analysis

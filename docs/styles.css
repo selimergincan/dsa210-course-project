@@ -64,6 +64,30 @@ h1 em{font-style:normal;color:var(--gold)}
 .story-key b{font:400 27px Anton,sans-serif;color:#305fae}
 .story-key>span+span b{color:#925300}
 .story-grid small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:10px}
+#trace{border-top:1px solid var(--line)}
+#trace summary{color:#1c52ad}
+#trace summary:hover{text-decoration:underline;text-underline-offset:3px}
+.trace-layout{display:grid;grid-template-columns:1.12fr 1fr;gap:7%;align-items:center}
+.trace-layout>*{min-width:0}
+.trace-layout legend{padding-left:10px}
+#rank-groups button{display:grid;align-items:center;grid-template-columns:100px 1fr 28px;gap:14px;padding:0 10px;width:100%;min-height:44px;text-align:left;font-size:15px;border-radius:5px;font-weight:600}
+#rank-groups button:is(:hover,[aria-pressed=true]){background:var(--paper)}
+#rank-groups button[aria-pressed=true]{box-shadow:inset 3px 0 var(--navy);font-weight:800}
+#rank-groups b{text-align:right;font-variant-numeric:tabular-nums}
+#rank-groups i{height:12px;background:#305fae;border-radius:2px}
+#rank-groups button:last-child i{background:#ecae16}
+.case-panel{border-left:1px solid var(--line);padding-left:26px}
+#pair{width:100%;min-height:44px;border:1px solid #b7c3d4;border-radius:6px;background:white;padding:0 7px;font-size:16px;font-weight:620}
+#pair-proof{margin:12px 0;font-variant-numeric:tabular-nums;font-size:14px}
+#pair-proof>div{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#pair-proof .series-name{font-weight:600}
+#pair-proof small{font-size:13px;color:var(--muted);margin-left:auto}
+#pair-proof strong{min-width:66px;text-align:right}
+#see-pair{min-height:40px;font-size:15px}
+#trace p{font-size:14px;color:var(--muted);max-width:790px;margin:18px 0 0}
+#trace p+p{margin:8px 0 28px}
+#trace p a{font-weight:660;color:#1c52ad;text-decoration:underline;text-underline-offset:3px}
+.story:has(#trace[open]) #story-grid .current{outline:2px solid var(--navy);outline-offset:1px;box-shadow:inset 0 0 0 2px white}
 .city-context{border-top:1px solid var(--line)}
 .city-context p{font-size:15px;color:var(--muted);line-height:1.55;margin-bottom:20px;max-width:760px}
 .city-context table{border-collapse:collapse;max-width:680px;margin-bottom:18px;font-variant-numeric:tabular-nums;width:100%;font-size:clamp(13px,1.3vw,15px);white-space:normal}
@@ -73,6 +97,10 @@ h1 em{font-style:normal;color:var(--gold)}
 .city-context tbody tr:first-child{background:#edf4ff;color:#184b99}
 @media(max-width:800px){
   .story-grid{grid-template-columns:1fr;gap:18px;padding-block:26px}
+  .trace-layout{grid-template-columns:1fr;gap:18px}
+  .case-panel{padding:16px 0 0;border:0;border-top:1px solid var(--line)}
+  #trace p{margin-top:6px}
+  #rank-groups button{font-size:14px;grid-template-columns:88px 1fr 25px;gap:10px}
   .story p{font-size:15px}
   .story .eyebrow{font-size:10px;letter-spacing:.65px}
   #story-grid{gap:3px}
@@ -104,7 +132,7 @@ h3{font-size:20px;line-height:1.35;letter-spacing:-.028em}
 .plot-head{gap:10px;flex-wrap:wrap}
 .plot-head h3{overflow-wrap:anywhere}
 .plot-head small{display:block;color:var(--muted);font-size:13px;font-weight:520;letter-spacing:0;margin-top:4px}
-.teams{display:none}
+.teams{display:block}
 .legend{gap:18px;font-size:13px;font-weight:650}
 .legend span,.bar-legend span{gap:8px}
 .legend span:before,.series-name:before,.bar-legend span:before{content:"";height:10px;width:10px;border-radius:50%;background:var(--sky);display:inline-block;flex:none}
@@ -216,7 +244,7 @@ button.game-row:hover,button.game-row:focus-visible{background:#193659}
 .game-line:before{content:"";position:absolute;left:50%;height:13px;top:-4px;background:white;width:1px}
 .game-line i{position:absolute;height:100%;background:#91baff}
 .game-cell:last-child i{background:var(--gold)}
-.game-cell .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #intervals{margin:24px 0;font-variant-numeric:tabular-nums}
 .ci-row{display:grid;grid-template-columns:18% 1fr 14rem;gap:16px;align-items:center;padding:8px 0}
 .ci-row>span{color:#dce5f2;text-align:right;font-size:15px}
@@ -371,7 +399,6 @@ footer a{white-space:nowrap}
   .segments button{font-size:12px;min-height:38px;padding:0 3px}
   .plot-layout{padding:18px 14px;gap:16px}
   .plot-head h3{font-size:18px}
-  .teams{display:block}
   .plot-head{display:grid;gap:12px}
   #chart{height:258px;margin-top:5px}
   #chart text{font-size:11px}
@@ -467,7 +494,6 @@ footer a{white-space:nowrap}
   .panel{border:0;box-shadow:none}
   .plot-layout{padding:0;gap:22px;grid-template-columns:minmax(0,1fr) 24%}
   .plot-head small{font-size:14px}
-  .teams{display:block}
   #chart{height:265px}
   .city-grid{grid-template-columns:.95fr 1.15fr;break-inside:avoid}
   .city-chart button{min-height:0}

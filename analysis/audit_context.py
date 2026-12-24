@@ -1,4 +1,4 @@
-"""Post hoc context for the top-ten result. Run after summarize_visibility.py.
+"""Post hoc context for the top-ten result. Run after the city and source timing audits.
 
 The headline pools pairs. The topic comparison instead weights the same 21
 fixtures equally within each city and uses a fixed denominator of nine.
@@ -12,7 +12,7 @@ from audit_cities import valid_pairs
 from audit_equal_depth import selected_names
 from audit_primary import DATA, OUT, check, read_csv, within_roundoff
 from run_analysis import (CITY_REGIONS, MAIN_MATCH_COUNT, MIN_VALID_BINS, PHASES,
-                          classify_presence, load_label_map, write_csv)
+                          classify_presence, load_label_map, normalize_label, write_csv)
 
 
 def first_distinct(names, count, excluded=()):
@@ -47,6 +47,46 @@ def per_fixture(pairs):
                            below_share_pct=100*hits/n if n else "",
                            pooled_pct_without_fixture=100*(below-hits)/(total-n) if total>n else ""))
     return result
+
+
+def headline_sensitivity(pairs, names, labels, alternative):
+    """Re-select the national-only cases under each rule on the same paired records.
+
+    Preserve city and fixture weights for the main change. The headline itself
+    pools post-kickoff pairs, so membership and its denominator can both move.
+    """
+    post = {i for i, r in enumerate(pairs) if r["phase"] == "post"}
+    original = {i for i in post if pairs[i]["cell_10"] == "country_only"}
+    def fold(values):
+        return [s.replace("ı", "i") for s in values]
+
+    folded = {k: fold(v) for k, v in names.items()}
+    output = []
+    for rule, dictionary in (("original", labels), ("pre_match", alternative)):
+        for merge in (False, True):
+            source = folded if merge else names
+            chosen = {f: set(fold(tags)) for f, tags in dictionary.items()} if merge else dictionary
+            groups = defaultdict(list)
+            hits, below, reverse = set(), 0, 0
+            for i, r in enumerate(pairs):
+                f = r["fixture_id"]
+                national, city = (source[r[side + "_record_id"]] for side in ("country", "city"))
+                cell = classify_presence(national, city, chosen[f])
+                groups[f, r["city"], r["phase"]].append(cell.endswith("_only"))
+                if i in post:
+                    reverse += cell == "city_only"
+                    if cell == "country_only":
+                        hits.add(i)
+                        below += bool(chosen[f].intersection(city[10:]))
+            def change(f):
+                return mean(mean(groups[f, c, "post"]) - mean(groups[f, c, "pre"]) for c in CITY_REGIONS)
+            output.append(dict(label_rule=rule, spelling="fold_i" if merge else "original",
+                               valid_post=len(post), national_only=len(hits), city_only=reverse,
+                               retained=len(hits & original), lost=len(original - hits), added=len(hits - original),
+                               city_below_10=below, city_absent=len(hits)-below,
+                               below_share_pct=100*below/len(hits) if hits else "",
+                               weighted_change_pp=100*mean(change(f) for f in labels)))
+    return output
 
 
 def city_context(pairs, names, labels):
@@ -97,6 +137,22 @@ def main():
           == (1456, 100, 54, 56, 44), "Opening figure differs from paired observations")
     labels, _ = load_label_map(DATA / "match_labels.csv", {r["fixture_id"] for r in games})
     names = selected_names(pairs)
+    alternative = {r["fixture_id"]: {normalize_label(r["strict_sensitivity_label"])}
+                   for r in read_csv(OUT / "label_source_timing_audit.csv")}
+    check(alternative.keys() == labels.keys() and
+          {f for f in labels if alternative[f] != labels[f]} == {"247199", "234919"},
+          "Unexpected source changes")
+    sensitivity = headline_sensitivity(pairs, names, labels, alternative)
+    check(sensitivity[0]["national_only"] == 100 and sensitivity[0]["city_below_10"] == 56,
+          "Original headline changed")
+    timing = {r["scenario"]: r for r in read_csv(OUT / "source_timing_sensitivity.csv")}
+    for row, scenario in zip(sensitivity[::2], ("frozen_primary", "strict_pre_match_source_labels_for_two_affected_fixtures")):
+        expected = timing[scenario]
+        within_roundoff(row["weighted_change_pp"], 100*float(expected["post_minus_pre"]),
+                        "Source check disagrees with the independent Node.js calculation")
+    folded = next(r for r in read_csv(OUT / "equal_depth_audit.csv")
+                  if r["normalization"] == "fold_i" and r["depth"] == "10")
+    within_roundoff(sensitivity[1]["weighted_change_pp"], folded["change_pp"], "Spelling check changed")
     cities, extra, repeated = city_context(pairs, names, labels)
     check(set(CITY_REGIONS) == {r["city"] for r in cities}, "Unexpected city sample")
     reference = {r["city"]: r for r in read_csv(OUT / "city_influence.csv")}
@@ -112,6 +168,7 @@ def main():
         print(phase, "Other 11 mean overlap", other, "Distinct top ten %", unique,
               "Changed cells", sum(r["changed_cells"] for r in rows))
     write_csv(OUT / "headline_by_fixture.csv", games)
+    write_csv(OUT / "headline_sensitivity.csv", sensitivity)
     write_csv(OUT / "list_context_by_city.csv", cities)
 
 

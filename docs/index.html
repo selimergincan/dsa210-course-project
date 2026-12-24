@@ -55,23 +55,40 @@
         <p data-tr="Fenerbahçe–Ankaragücü etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. İlk 10’a bakan biri İstanbul’da maçı tek sıra farkla kaçırırdı.">The Fenerbahçe–Ankaragücü hashtag ranked 4th in Türkiye and 11th in İstanbul. Scan just the top ten and you miss it in İstanbul by one place.</p>
         <div class="actions">
           <a class="primary" id="open-example" href="#explorer"><span data-tr="Örneği gör">See the example</span><svg><use href="#down"/></svg></a>
-          <a class="ghost" href="#findings"><span data-tr="Ana bulgular">Key findings</span><svg><use href="#next"/></svg></a>
+          <a class="ghost" href="#story" id="all-pairs"><span data-tr="100 karşılaştırma">All 100 pairs</span><svg><use href="#next"/></svg></a>
         </div>
       </div>
     </section>
     <div class="story" id="story">
       <div class="wrap story-grid">
         <div>
-          <div class="eyebrow"><i></i><span data-tr="21 maç · 12 şehir · Başlama anından sonraki 3 saat">21 matches · 12 cities · 3 hours from kickoff</span></div>
+          <div class="eyebrow"><i></i><span data-tr="21 maç · 12 şehir · Maçtan itibaren 3 saat">21 matches · 12 cities · 3 hours from kickoff</span></div>
           <h2 data-tr="İlk 10’un altında ne vardı?">What did the top ten hide?</h2>
-          <p data-tr="1.456 şehir ve zaman karşılaştırmasının 100’ünde maç etiketi Türkiye’de ilk 10’a girdi, şehirde giremedi. Bunların 56’sında etiket şehir listesinde daha aşağıdaydı.">In 100 of 1,456 city–time comparisons, the match label made Türkiye’s top ten but missed the city’s. In 56 of those cases, it appeared further down the city list.</p>
+          <p data-tr="1.456 karşılaştırmanın 100’ünde maç etiketi Türkiye’de ilk 10’a girdi, şehirde giremedi. Bunların 56’sında etiket şehir listesinde daha aşağıdaydı. Yalnızca 5’inde açılış örneğindeki gibi tam 11. sıradaydı.">In 100 of 1,456 comparisons, the match label made Türkiye’s top ten but missed the city’s. In 56 of those cases, it appeared further down the city list. Only 5 landed exactly at rank 11, as in the opening example.</p>
         </div>
         <div>
           <div id="story-grid" aria-hidden="true"></div>
           <div class="story-key"><span><b id="below-count"></b> <span data-tr="10. sıranın altında">below rank 10</span></span><span><b id="absent-count"></b> <span data-tr="şehir listesinde yok">absent from the city list</span></span></div>
-          <small data-tr="Her kare bir şehri bir yarım saatte gösterir. 100 kare 54 farklı Türkiye kaydına dayanıyor.">Each square represents one city in one half hour. The 100 squares share 54 national snapshots.</small>
+          <small data-tr="Her kare bir şehir ve yarım saati gösteriyor. 100 kare 54 farklı Türkiye kaydına dayanıyor.">Each square represents one city in one half hour. The 100 squares share 54 national snapshots.</small>
         </div>
       </div>
+      <details class="wrap" id="trace">
+        <summary><span data-tr="Şehirde kaçıncı sıradaydı?">Explore the 100 pairs by city rank</span><svg><use href="#plus"/></svg></summary>
+        <div class="trace-layout">
+          <fieldset>
+            <legend data-tr="Sıra aralığı seç">Choose a city rank range</legend>
+            <div id="rank-groups"></div>
+          </fieldset>
+          <div class="case-panel">
+            <label for="pair" class="kicker" data-tr="Bir kayıt seç · Şehir saati">Pick a pair · City time</label>
+            <select id="pair"></select>
+            <div id="pair-proof" aria-live="polite" aria-atomic="true"></div>
+            <button id="see-pair" class="text-link"><span data-tr="Grafikte göster">See on chart</span><svg><use href="#down"/></svg></button>
+          </div>
+        </div>
+        <p data-tr="Tüm listelerde görebildiğimiz son ortak sıra 33. Bu sıranın altındaki 30 kaydın 27’si Rizespor ve Konyaspor maçlarından geldi.">Rank 33 was the last position available on every list. The Rizespor and Konyaspor games accounted for 27 of the 30 cases below that line.</p>
+        <p><strong data-tr="Etiket seçimi önemli.">The label matters.</strong> <span data-tr="İki maçta maç öncesi kaynaklardan farklı ifadeler seçilirse karşılaştırmaya giren kayıtlar da değişiyor. Şehirde 10. sıranın altında görünenlerin oranı 56/100’den 45/99’a iniyor.">Using labels from pre-match sources for two games changes which pairs qualify. The share listed below tenth in the city falls from 56/100 to 45/99.</span> <a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#does-the-headline-depend-on-the-label" target="_blank" rel="noopener" data-tr="Dört kuralı karşılaştır">Compare all four rules</a></p>
+      </details>
     </div>
     <noscript><p class="wrap">Enable JavaScript for the explorer or <a href="https://github.com/selimergincan/dsa210-course-project#readme">read the full study on GitHub</a>.</p></noscript>
     <section id="explorer" class="wrap chapter">
@@ -106,7 +123,8 @@
               <h3 id="chart-title"></h3>
               <div class="legend"><span class="national">Türkiye</span><span class="local" id="city-label"></span></div>
             </div>
-            <div id="chart" role="group" aria-labelledby="chart-title"></div>
+            <div id="chart" role="group" aria-labelledby="chart-title" aria-describedby="chart-keys"></div>
+            <span id="chart-keys" class="sr-only" data-tr="Yarım saati değiştirmek için sağ ve sol okları, ilk ve son aralık için Home ve End tuşlarını kullan.">Use left and right arrows to change the half hour, or Home and End to jump to the first and last intervals.</span>
             <div id="selection"></div>
             <div id="quick-check" hidden><span id="quick-note" aria-live="polite"></span><button id="quick-depth"></button></div>
             <div class="axis-note" id="plot-help"></div>

@@ -15,6 +15,81 @@ function report(file) {
   });
 }
 
+async function checkHeadline(page) {
+  const pairs=report("headline_pairs.csv");
+  assert.equal(pairs.length,100);
+  const variants=report("headline_sensitivity.csv");
+  assert.deepEqual(variants.map(r=>[+r.retained,+r.added,+r.city_below_10,+r.national_only,+r.city_only]),
+    [[100,0,56,100,0],[100,9,56,109,0],[90,9,45,99,0],[90,18,45,108,0]]);
+  assert.ok(variants.every(r=>+r.valid_post===1456 && +r.retained + +r.lost===100 &&
+    +r.national_only===+r.retained + +r.added && +r.national_only===+r.city_absent + +r.city_below_10));
+  assert.equal(pairs.filter(r=>+r.city_rank===11).length,5);
+  const deep=pairs.filter(r=>+r.city_rank>33);
+  assert.equal(deep.filter(r=>["247177","247199"].includes(r.fixture_id)).length,27);
+  assert.deepEqual(pairs.filter(r=>+r.city_rank>+r.national_length).map(r=>[r.fixture_id,r.city,r.bin]),
+    [["234962","Istanbul","6"]]);
+  await page.locator("#all-pairs").click();
+  assert.ok(await page.locator("#trace[open]").count());
+  assert.ok(await page.locator("#trace summary:focus").count());
+  assert.match(await page.locator("#trace p:last-child").innerText(),/56\/100 to 45\/99/);
+  assert.deepEqual(await page.locator("#rank-groups b").allTextContents(),["18","8","30","44"]);
+  assert.equal(await page.locator("#pair-proof b").innerText(),"#FBvANK");
+  // Exercise the same interactions for each published row without 100 scroll animations.
+  const groups=["11-20","21-33","34+","absent"].map(g=>pairs.filter(r=>r.city_rank_group===g));
+  const visited=await page.evaluate(groups=>{
+    const $=sel=>document.querySelector(sel);
+    const all=sel=>Array.from(document.querySelectorAll(sel));
+    const select=$("#pair");
+    let count=0;
+    for(const [g,rows] of groups.entries()) {
+      all("#rank-groups button")[g].click();
+      if(select.options.length!==rows.length) throw Error("Wrong rank range");
+      for(const [i,r] of rows.entries()) {
+        select.selectedIndex=i;
+        select.dispatchEvent(new Event("change"));
+        const times=all("#pair-proof small").map(n=>n.textContent);
+        const ranks=all("#pair-proof strong").map(n=>n.textContent);
+        const square=all("#story-grid i")[count++];
+        if(!square.matches(".current") || square.matches(".absent")!==!r.city_rank ||
+            $("#pair-proof b").textContent!==r.label || times[0]!==r.national_time_trt ||
+            times[1]!==r.city_time_trt || ranks[0]!==r.national_rank+" / "+r.national_length ||
+            ranks[1]!== (r.city_rank||"—")+" / "+r.city_length) throw Error("Wrong pair preview "+count);
+        $("#see-pair").click();
+        if($("#fixture").value!==r.fixture_id || $("#city").value!==r.city ||
+            all("#chart button").indexOf(document.activeElement)!==+r.bin+5 ||
+            $(".status strong").textContent!=="Türkiye only") throw Error("Wrong chart "+count);
+        $("#quick-depth").click();
+        const expected=r.city_rank && +r.city_rank<=20?"20":"full";
+        if($("#depth [aria-pressed=true]").dataset.depth!==expected ||
+            $(".status strong").textContent!==(r.city_rank?"Both lists":"Türkiye only"))
+          throw Error("Wrong second depth "+count);
+        $("#quick-depth").click();
+      }
+    }
+    return count;
+  },groups);
+  assert.equal(visited,100);
+  const selected=await page.inputValue("#pair");
+  await page.locator("#tr").click();
+  assert.equal(await page.inputValue("#pair"),selected);
+  assert.equal(await page.locator("#rank-groups [aria-pressed=true] span").innerText(),"Listede yok");
+  await page.locator("#en").click();
+  await page.locator("#open-example").click();
+  assert.equal(await page.locator("#chart button[tabindex='0']").count(),1);
+  await page.keyboard.press("End");
+  assert.deepEqual(await page.locator(".series strong").allTextContents(),["#2","#49"]);
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"quick-depth");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.locator(".status strong").innerText(),"Both lists");
+  assert.match(await page.locator(".status p").innerText(),/#48.*#49/);
+  await page.locator('[data-depth="pair_min"]').click();
+  assert.equal(await page.locator(".status strong").innerText(),"Türkiye only");
+  await page.locator("#open-example").click();
+  await page.keyboard.press("Home");
+  assert.equal(await page.evaluate(()=>document.activeElement===document.querySelector("#chart button")),true);
+}
+
 async function check(page) {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -52,6 +127,7 @@ async function check(page) {
   }
   assert.equal(await page.locator("#story-grid i").count(),100);
   assert.equal(await page.locator("#story-grid i.absent").count(),44);
+  await checkHeadline(page);
   const gamesById=report("headline_by_fixture.csv");
   assert.equal(gamesById.length,21);
   const total=key=>gamesById.reduce((sum,row)=>sum+Number(row[key]),0);
@@ -266,7 +342,7 @@ async function check(page) {
     }
   }
   assert.deepEqual(errors,[]);
-  console.log(checked+" matrix cells verified. Both languages, "+widths.length+" widths, keyboard navigation and offline assets passed.");
+  console.log(checked+" matrix cells and 100 headline pairs verified. Both languages, "+widths.length+" widths, keyboard navigation and offline assets passed.");
 }
 
 (async()=>{

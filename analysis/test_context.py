@@ -1,9 +1,36 @@
 import unittest
 
-from audit_context import city_context, first_distinct, per_fixture
+from audit_context import city_context, first_distinct, headline_sensitivity, per_fixture
+from run_analysis import CITY_REGIONS
 
 
 class ListContextTests(unittest.TestCase):
+    def test_new_labels_can_replace_pairs_even_if_totals_match(self):
+        names = {"blank": ["n"]*11, "original": ["a"]+["n"]*10,
+                 "new": ["b"]+["n"]*10, "deep": ["n"]*10+["a"]}
+        pairs = [dict(fixture_id="f", city=c, phase=phase, country_record_id=n,
+                      city_record_id=local, cell_10=cell)
+                 for c in CITY_REGIONS for phase, n, local, cell in (
+                     ("pre", "blank", "blank", "neither"),
+                     ("post", "original", "deep", "country_only"),
+                     ("post", "new", "blank", "neither"))]
+        old, _, new, _ = headline_sensitivity(pairs, names, {"f": {"a"}}, {"f": {"b"}})
+        self.assertEqual(old["below_share_pct"], 100)
+        self.assertEqual(new["below_share_pct"], 0)
+        self.assertEqual((new["retained"], new["lost"], new["added"]), (0, 12, 12))
+        self.assertEqual(new["weighted_change_pp"], 50)
+
+    def test_empty_denominator_and_reverse_mismatch(self):
+        names = {"n": ["ı"]*10, "c": ["x"]*10}
+        pairs = [dict(fixture_id="f", city=c, phase=phase, country_record_id="n",
+                      city_record_id="c", cell_10="neither")
+                 for c in CITY_REGIONS for phase in ("pre", "post")]
+        old, folded, new, _ = headline_sensitivity(pairs, names, {"f": {"i"}}, {"f": {"x"}})
+        self.assertEqual(old["below_share_pct"], "")
+        self.assertEqual(folded["added"], 12)
+        self.assertEqual(new["city_only"], 12)
+        self.assertEqual(new["national_only"], 0)
+
     def test_exclusion_empty_names_and_repeats_preserve_order(self):
         names = ["", "x", "x", "target", "y", "z"]
         self.assertEqual(first_distinct(names, 2, {"target"}), ({"x", "y"}, 5))

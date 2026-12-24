@@ -62,6 +62,10 @@
   }
   function detail(s) {
     if (!Array.isArray(s)) return reason(s);
+    if (depth==="full" && outcome(s)==="both" && outcome(s,"pair_min")==="country_only") {
+      return t("The national list ends at #"+s[2]+". Stopping both there would hide the city entry at #"+s[1]+".",
+        "Türkiye listesi "+s[2]+". sırada bitiyor. İkisini de orada kesersek şehirdeki "+s[1]+". sırayı kaçırırız.");
+    }
     if (outcome(s)==="country_only" && s[1]) {
       return t("The city listed it at #" + s[1] + ", outside the first " + cutoff(s,1) + ".",
         "Şehirde " + s[1] + ". sırada olduğu için ilk " + cutoff(s,1) + " dışında kalıyor.");
@@ -185,6 +189,7 @@
     host.querySelectorAll(".slot").forEach((b,i)=>{
       b.style.left = (left+i*step) + "px";
       b.style.width = step + "px";
+      b.tabIndex = i===slot ? 0 : -1;
       b.setAttribute("aria-pressed",i===slot);
       b.setAttribute("aria-label",labelFor(rows[i],i,city));
     });
@@ -250,12 +255,14 @@
     const s = series()[slot];
     timingCheck(s);
     const valid = Array.isArray(s);
-    const canCompare=valid && ["10","20"].includes(depth) &&
-      outcome(s,"10")==="country_only" && outcome(s,"20")==="both";
+    const nextDepth=valid && outcome(s,"20")==="both" ? "20" : "full";
+    const canCompare=valid && ["10",nextDepth].includes(depth) && outcome(s,"10")==="country_only";
     $("quick-check").hidden=!canCompare;
     if(canCompare) {
-      $("quick-note").textContent="Türkiye #"+s[0]+" · "+cityName(city)+" #"+s[1];
-      $("quick-depth").textContent=depth==="10"?t("Show top 20","İlk 20’yi göster"):t("Back to top 10","İlk 10’a dön");
+      $("quick-note").textContent="Türkiye #"+s[0]+" · "+cityName(city)+" "+(s[1]?"#"+s[1]:t("absent","listesinde yok"));
+      $("quick-depth").dataset.next=depth==="10"?nextDepth:"10";
+      $("quick-depth").textContent=depth!=="10"?t("Back to top 10","İlk 10’a dön"):
+        nextDepth==="20"?t("Show top 20","İlk 20’yi göster"):t("Show full lists","Tam listeleri göster");
     }
     const rank = side => {
       const value = s[side];
@@ -350,8 +357,8 @@
     }).join("");
     $("rate-note").textContent = fold ? t("Merging dotted and dotless i changed only the İstanbulspor match. At equal length the difference stayed close to zero but switched sign. This post hoc check changes these bars only. The match explorer keeps the original spelling.",
       "21 maçta i ve ı harflerini eşdeğer sayınca yalnız İstanbulspor maçı değişti. Eşit uzunlukta fark sıfıra yakın kaldı ancak yön değiştirdi. Bu ek kontrol yalnızca bu çubukları değiştirir. Maç incelemesi özgün yazımı korur.")
-      : t("Each city has equal weight within its match. Each match has equal weight overall. We calculated changes before rounding. Equal length stops both lists at the last rank they share in each pair.",
-      "Her maçta şehirlere, genel ortalamada maçlara eşit ağırlık verdik. Farkları yuvarlamadan önce hesapladık. Eşit uzunlukta her çiftin kısa listesinin bittiği sırada durduk.");
+      : t("Counting all pairs gives 100 / 1,456 = 6.87% after kickoff. Giving cities equal weight within each match and then averaging the 21 matches gives 6.77%. Changes use unrounded rates. Equal length stops both lists at the end of the shorter one.",
+      "Başlama anından sonraki tüm çiftleri sayınca 100 / 1.456 = %6,87 buluyoruz. Her maçta şehirlere eşit ağırlık verip 21 maçın ortalamasını alınca oran %6,77 oluyor. Farkları yuvarlamadan önce hesapladık. Eşit uzunlukta iki listeyi kısa olanın bittiği sırada kestik.");
     all("#spelling button").forEach((b,i)=>b.setAttribute("aria-pressed",!!i===fold));
     $("spelling-check").querySelector("summary").textContent=fold
       ? t("I and İ merged · Change rule","I ve İ birleştirildi · Kuralı değiştir")
@@ -449,7 +456,62 @@
   const mismatchCount=cityStats.reduce((sum,c)=>sum+c.hits,0);
   $("below-count").textContent=belowCount;
   $("absent-count").textContent=mismatchCount-belowCount;
-  $("story-grid").innerHTML="<i></i>".repeat(belowCount)+"<i class='absent'></i>".repeat(mismatchCount-belowCount);
+  // Freeze membership at the original post-kickoff top ten. Exploring a pair
+  // at a different depth must never swap new mismatches into these 100.
+  const cases = fixtures.flatMap(f=>cities.flatMap(key=>f.series[key].flatMap((s,i)=>
+    i>=6 && outcome(s,"10")==="country_only" ? [{f,key,i,s}] : [])));
+  const bands = [[11,20],[21,33],[34,Infinity],[0,0]].map(([lo,hi])=>
+    cases.filter(({s})=>s[1]>=lo && s[1]<=hi).sort((a,b)=>
+      a.f.kickoff.localeCompare(b.f.kickoff) || a.i-b.i || cities.indexOf(a.key)-cities.indexOf(b.key)));
+  const displayCases=bands.flat();
+  const highlighted = [["234962",7],["234850",11],["234962",11],["234850",6]];
+  const choices = bands.map((band,k)=>Math.max(0,band.findIndex(({f,key,i})=>
+    key==="Istanbul" && f.id===highlighted[k][0] && i===highlighted[k][1])));
+  let group=0;
+  const chosen = ()=>bands[group][choices[group]];
+  $("story-grid").innerHTML=displayCases.map(({s})=>s[1]?"<i></i>":"<i class='absent'></i>").join("");
+  function renderProof() {
+    const entry=chosen(), {s,f,key}=entry;
+    const row=(name,side)=>'<div><span class="series-name '+(side?"local":"")+'">'+name+
+      '</span><small>'+s[4+side]+'</small><strong>'+(s[side]||"—")+' / '+s[2+side]+'</strong></div>';
+    $("pair-proof").innerHTML='<b>'+f.label+'</b> · '+t("Rank / list length","Sıra / liste uzunluğu")+
+      row("Türkiye",0)+row(cityName(key),1);
+    const square=displayCases.indexOf(entry);
+    all("#story-grid i").forEach((el,k)=>el.classList.toggle("current",k===square));
+  }
+  function selectGroup(k) {
+    group=k;
+    all("#rank-groups button").forEach((b,j)=>b.setAttribute("aria-pressed",j===group));
+    $("pair").replaceChildren(...bands[group].map(({f,key,s},index)=>new Option(
+      [date(f),cityName(key),s[5].slice(0,5),s[1]?"#"+s[1]:t("absent","yok")].join(" · "), index)));
+    $("pair").selectedIndex=choices[group];
+    renderProof();
+  }
+  function renderTrace() {
+    const names=["11–20","21–33","34+",t("Not listed","Listede yok")];
+    const max=Math.max(...bands.map(b=>b.length));
+    $("rank-groups").innerHTML=bands.map((band,k)=>
+      '<button aria-controls="pair"><span>'+names[k]+'</span><i style="width:'+band.length*100/max+
+      '%"></i><b>'+band.length+'</b></button>').join("");
+    all("#rank-groups button").forEach((b,k)=>b.onclick=()=>selectGroup(k));
+    selectGroup(group);
+  }
+  $("pair").onchange=e=>{
+    choices[group]=e.target.selectedIndex;
+    renderProof();
+  };
+  $("all-pairs").onclick=e=>{
+    e.preventDefault();
+    $("trace").open=true;
+    $("story").scrollIntoView({block:"start"});
+    $("trace").querySelector("summary").focus({preventScroll:true});
+  };
+  $("see-pair").onclick=()=>{
+    const {f,key,i}=chosen();
+    [id,city,slot,depth]=[f.id,key,i,"10"];
+    renderMatch();
+    showPlot();
+  };
   function selectOmission(key) {
     omitted = key;
     $("profile-city").value=key;
@@ -526,6 +588,7 @@
     $("en").setAttribute("aria-pressed",!tr);
     $("tr").setAttribute("aria-pressed",tr);
     staticCopy.forEach(([el,en,trText])=>el.textContent=t(en,trText));
+    renderTrace();
     renderMatch();
     renderFindings();
     renderGames();
@@ -565,7 +628,7 @@
     showPlot();
   };
   $("quick-depth").onclick=()=>{
-    depth=depth==="10"?"20":"10";
+    depth=$("quick-depth").dataset.next;
     renderMatch();
   };
   $("en").onclick=()=>language(false);
@@ -588,8 +651,11 @@
     }
   };
   function showPlot() {
-    const panel = document.querySelector(".plot-layout");
-    panel.scrollIntoView({block:"start"});
+    const controls = document.querySelector(".controls");
+    const plot = document.querySelector(".plot-layout");
+    const available = innerHeight-document.querySelector("header").offsetHeight;
+    const fits = $("chart").getBoundingClientRect().bottom-controls.getBoundingClientRect().top+90 <= available;
+    (fits && !compact.matches ? controls : plot).scrollIntoView({block:"start"});
     $("chart").querySelectorAll("button")[slot].focus({preventScroll:true});
   }
   $("matrix").onclick=e=>{

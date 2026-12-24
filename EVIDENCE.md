@@ -30,6 +30,21 @@ The pre-analysis protocol also specified a descriptive rate among pairs where ei
 
 **What changes below rank ten?** Before kickoff, scanning the full lists added 85 mismatches and resolved 34 others, taking the count from 50 to 101. After kickoff, all 100 top-ten mismatches had the label in Turkey's first ten only. **In 56 of those pairs the city list also carried the label further down.** Scanning the full lists resolved those 56 and added just 9, taking the count from 100 to 53. [Paired observations](outputs/paired_windows.csv) · [Counts by depth](outputs/visibility_by_depth_phase.csv)
 
+### Where were the 56?
+
+Keep the original 100 national-only top-ten pairs fixed. In the [100-row table](outputs/headline_pairs.csv), `date` is the match date and both clocks use Türkiye time (UTC+3). A blank city rank means the label was absent from the returned list. Each row joins to `paired_windows.csv` by fixture, city, phase (`post`) and half hour (`bin` 1–6).
+
+| City rank | Pairs | What another reader would see |
+|---|---:|---|
+| 11–20 | 18 | Five were exactly 11th, including the opening example. |
+| 21–33 | 8 | Reading the first 33 entries finds these eight too. |
+| 34 or deeper | 30 | Rizespor contributed 17 and Konyaspor 10. |
+| Absent | 44 | The archived city list ended without this label. |
+
+**One match shows why the boundary matters.** On 15 April at 21:08:06 in İstanbul, `#FBvANK` was 11th. Later, at 23:16:00, it was 49th of 50. The paired national list at 23:17:34 ranked it second but ended at 48. The full lists agree. Truncating both at 48 drops the city entry. This is the only one of the 56 cases lost at the shorter length.
+
+**Changing the cutoff across all 1,456 pairs** also brings new mismatches into the count. At 20, the 18 recovered labels leave 82 of the original 100 unresolved. Nine other pairs go from neither list to Türkiye only, giving 91 in total. At full depth the count is 100 − 56 + 9 = 53. [Check the totals](outputs/equal_depth_audit.csv)
+
 **Two different counts happen to equal 53.** There were 53 full-list mismatches across all cities after kickoff. Separately, İstanbul supplied 53 of the 100 top-ten mismatches. Of those 53 İstanbul observations, 25 had a local entry below tenth and 28 had no local entry for that label.
 
 The [headline ledger](outputs/headline_by_fixture.csv) traces the 100 top-ten mismatches to 16 fixtures and 54 distinct national snapshots. The remaining five fixtures had no post-kickoff mismatch, so their conditional shares are undefined. Keeping all 21 games, the raw fraction is 56/100. Omitting each game in turn gives 49.3% to 61.1%. Leaving out 19 January gives the low end, (56 − 19)/(100 − 25). This is a descriptive check on the headline count, separate from the test of the equally weighted change.
@@ -77,9 +92,24 @@ Rechecking the selected raw snapshots with those stricter source choices gives a
 
 </details>
 
+### Does the headline depend on the label?
+
+Yes. In this exploratory check we held the same 2,903 pairs fixed and changed the label rule. Each time we identified the national-only top-ten mismatches from scratch among the 1,456 post-kickoff pairs. No city-only mismatch appeared after kickoff under any of the four rules.
+
+| Label rule | Original 100 retained | New pairs | City rank below the top ten / national-only pairs | Mean change, percentage points |
+|---|---:|---:|---:|---:|
+| Original | 100 | 0 | 56/100 (56.0%) | +3.39 |
+| Merge I and İ | 100 | 9 | 56/109 (51.4%) | +4.03 |
+| Pre-match alternatives for two games | 90 | 9 | 45/99 (45.5%) | +3.33 |
+| Both alternatives together | 90 | 18 | 45/108 (41.7%) | +3.97 |
+
+The pre-match substitutions above change the count through the Konyaspor fixture. With `#FBvKON`, the city listed the label below tenth in 11 of 12 qualifying pairs. With `#FBvKNY`, none of 11 qualifying pairs had a lower local entry. The Kayserispor fixture contributed zero under either rule. This shows why the share above one half depends on the chosen labels. The last column instead averages within-city changes equally across cities and matches, keeping all 21 games. The alternatives use the same archives and provide no independent replication. [Counts and changes](outputs/headline_sensitivity.csv) · [Calculation](analysis/audit_context.py)
+
 ## How much does one match matter?
 
 At depth 10, disagreement rose in 13 fixtures, fell in four and stayed the same in four. Only [six of the 21 matches](outputs/fixture_phase_summary.csv) showed both a top-ten rise and a full-list decline. A two-sided sign test on the 17 non-ties gave p = 0.049. It tests whether increases and decreases are equally likely. The interval above describes uncertainty in the mean change. [Statistical summary](outputs/overall_summary.csv) · [Omit one fixture at a time](outputs/leave_one_fixture_out.csv)
+
+The sign test assumes independent signs across matches. The bootstrap keeps cities and times together within each match and treats matches as independent resampling units. The same team played throughout this period, and events spanning several games could link their results. The interval describes sensitivity to the mix of matches under that assumption.
 
 Omitting each match in turn gave a first-10 change between +1.83 and +4.53 percentage points. The largest individual rise occurred on 19 January. Fenerbahçe Beko also began a EuroLeague game against Monaco 15 minutes after the football kickoff that evening. A screen of the official men's EuroLeague schedule found two other tipoffs inside our football windows, on 16 March and 6 April. All three fixtures remain in the estimate. The screen covers EuroLeague start times only. Concurrent events and other match-related topics can compete for space on each list. [Fixture-by-fixture screen](outputs/euroleague_calendar_screen.csv) · [EuroLeague schedule](https://api-live.euroleague.net/v2/competitions/E/seasons/E2022/games)
 
@@ -134,7 +164,7 @@ Across all cities, changes ranged from +1.83 points at rank 15 to +7.08 at rank 
 
 ## Rebuild
 
-**Offline verification.** The [short commands](README.md#reproduce) use only Python’s standard library and the committed [paired records](outputs/paired_windows.csv), [city summaries](outputs/visibility_by_city_fixture_phase.csv), [rank export](docs/data.js) and reference tables. The [runner](analysis/reproduce.py) checks the four saved fingerprints and rebuilds six files in temporary storage. These cover the headline counts, city exclusions, 33 cutoffs, five depth estimates and two matched contrasts. Raw snapshot selection and other trend names require the full check.
+**Offline verification.** The [short commands](README.md#reproduce) use only Python’s standard library and the committed [paired records](outputs/paired_windows.csv), [city summaries](outputs/visibility_by_city_fixture_phase.csv), [rank export](docs/data.js) and reference tables. The [runner](analysis/reproduce.py) checks the four saved fingerprints and rebuilds seven files in temporary storage. The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions, and links the 100 headline pairs to timestamps and ranks. Other outputs cover counts by match, city exclusions, 33 cutoffs, five depth estimates and two matched contrasts. Checking exact ranks against the archive, alternative labels and other trend names requires the full check.
 
 **Full verification.** From the repository root, use Python 3.13 and Node.js. The downloader checks each archive against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page, check [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Skip the first command if all 78 archives are already in `data/raw/`.
 
@@ -158,11 +188,12 @@ python analysis/audit_equal_depth.py
 python analysis/build_explorer_data.py
 python analysis/audit_depth_contrasts.py
 python analysis/audit_cities.py
-python analysis/audit_context.py
+python analysis/audit_headline.py
 python analysis/audit_timing.py
 python analysis/audit_primary.py
 python analysis/prepare_pilot_blind_audit.py
 node analysis/audit_label_source_timing.cjs
+python analysis/audit_context.py
 ```
 
 </details>
@@ -175,4 +206,4 @@ The independent audit reconstructs the primary estimate directly from the raw sn
 
 The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
 
-**Reproduction record, 24 December 2026.** We verified the four saved file fingerprints, validated the 78 local archives and ran 47 Python tests. Starting with the local archives, the runner regenerated 31 files in temporary storage. All matched after normalizing line endings. The count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshot previews. The full check used previously downloaded archives.
+**Reproduction record, 24 December 2026.** We verified the four saved file fingerprints, validated the 78 local archives and ran 53 Python tests. Starting with the local archives, the runner regenerated 33 files in temporary storage. All matched after normalizing line endings. The count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshot previews. The full check used previously downloaded archives. The browser test opens each of the 100 pairs, confirms the two timestamps and ranks, then checks the same observation at a deeper cutoff.
