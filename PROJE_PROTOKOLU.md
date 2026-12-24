@@ -95,6 +95,14 @@ Her iki listede de 2.903 çiftin tamamını koruyarak ulaşabildiğimiz en derin
 
 Bu ek inceleme sonuçları gördükten sonra yapıldı. Aynı 21 maçı ve iç içe geçen sıraları tekrar kullandığımızdan 33 bağımsız sınama sayılmaz. Tam liste hesabı, her listenin kendi son sırasına kadar gider. Sabit sınırlar grafiği 33’ten sonraki sıralar hakkında bilgi vermez.
 
+## Kayıtlar arasındaki birkaç dakika ne kadar önemli?
+
+Sonradan eklediğimiz [zaman kontrolünde](outputs/timing_brackets.csv) her geçerli şehir kaydının hemen öncesindeki ve sonrasındaki Türkiye listelerine baktık. Her ikisi de aynı yarım saatte, şehir kaydına en fazla 10 dakika uzaklıkta ve en az 10 başlık uzunluğunda olmalıydı. Bunlardan biri ana analizdeki Türkiye kaydı olabilir.
+
+15 Nisan’da 21.08.06’daki İstanbul gözleminin iki yanında bu koşulları sağlayan bir çift yoktu. Aynı maçta saat 22.11.40’ta etiket İstanbul’da ilk 10’un dışındaydı. Türkiye’de hem 22.07.01 hem 22.14.46 kaydında ilk 10’daydı.
+
+Başlama anından sonraki 100 uyuşmazlığın 66’sında etiket her iki Türkiye kaydında ilk 10’daydı. 16’sında en az birinde yoktu. 18’inde iki uygun kayıt bulunamadı. İstanbul’un 53 uyuşmazlığı için aynı sayılar sırasıyla 38, 4 ve 11. Bu inceleme aradaki anlarda sıralamanın değişmediğini kanıtlamaz. Zaman kontrolü nedeniyle ana analizden hiçbir çift çıkarılmadı.
+
 ## Diğer kontroller
 
 - **Zaman ve kapsam.** [5, 10 ve 15 dakika sınırlarında](outputs/tolerance_sensitivity.csv) fark +3,58 (20 maç), +3,39 ve +3,23 puan (21 maç). [En az 6, 8 veya 10 şehir](outputs/city_coverage_sensitivity.csv) koşullarında sonuç aynı. [Birer maç çıkarılınca](outputs/leave_one_fixture_out.csv) +1,83 ile +4,53 puan arasında.

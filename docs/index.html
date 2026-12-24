@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
   <script defer src="intervals.js"></script>
+  <script defer src="timing.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -98,6 +99,14 @@
           </div>
           <aside id="readout" aria-live="polite" aria-atomic="true"></aside>
         </div>
+        <details id="timing">
+          <summary><span data-tr="Kayıt saatleri sonucu etkileyebilir mi?">Could snapshot timing matter?</span><svg><use href="#plus"/></svg></summary>
+          <div class="timing-body">
+            <p data-tr="Ek kontrol · Yalnız ilk 10. Şehir kaydının hemen öncesinde ve sonrasında Türkiye’nin ilk 10’una bakıyoruz. İki kayıt da aynı yarım saatte ve şehir kaydına en fazla 10 dakika uzaklıkta olmalı.">Exploratory check · Top ten only. We look at the nearest national snapshots before and after the city record. Both must fall in the same half hour and within ten minutes of the city record.</p>
+            <div id="timing-detail" aria-live="polite"></div>
+            <p data-tr="Maç başladıktan sonraki 100 uyuşmazlığın 66’sında etiket her iki Türkiye kaydında da ilk 10’daydı. 16’sında en az birinde yoktu. 18’inde yeterli kayıt bulunmadı. İki kayıt arasındaki sıralama bilinmiyor.">In 66 of 100 post-kickoff mismatches, the label made both national top tens. In 16 it missed at least one. In 18 we lacked a usable pair. The ranks between snapshots remain unknown.</p>
+          </div>
+        </details>
         <details id="compare">
           <summary><span data-tr="12 şehri karşılaştır">Compare all 12 cities</span><svg><use href="#plus"/></svg></summary>
           <div class="matrix-body"><p id="matrix-help"></p><div id="matrix"></div><div class="key" id="key"></div></div>

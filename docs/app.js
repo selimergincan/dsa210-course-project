@@ -206,8 +206,31 @@
         "Bu maçta "+higher+" şehirde oran arttı, "+lower+" şehirde azaldı, "+tied+" şehirde değişmedi.")+'</small>';
   }
 
+  function timingCheck(s) {
+    const panel=$("timing-detail");
+    const pair=window.MATCH_TIMING[[id,city,slot].join("|")];
+    const head=cityName(city)+" · "+interval(slot)+" · ";
+    if(!pair) {
+      panel.textContent=head+(Array.isArray(s)?
+        t("No usable national snapshot on one or both sides. The original comparison still counts.",
+          "Şehir kaydının iki yanından en az birinde uygun Türkiye kaydı yok. İlk karşılaştırma geçerli."):
+        t("Excluded interval.","Bu aralık analiz dışında."));
+      return;
+    }
+    const [left,before,right,after]=pair;
+    const offset=n=>(n<0?"−":"+")+Math.floor(Math.abs(n)/60)+":"+String(Math.abs(n)%60).padStart(2,"0");
+    const card=(name,when,visible)=>'<div><small>'+name+'</small><b>'+when+'</b>'+
+      (visible?t("In top 10","İlk 10’da"):t("Outside top 10","İlk 10’da yok"))+'</div>';
+    const ok=before===after && before===Number(s[0]>0 && s[0]<=10);
+    panel.innerHTML='<div class="timing-cards">'+card("Türkiye",offset(-left),before)+
+      card(cityName(city),s[5],s[1]>0 && s[1]<=10)+card("Türkiye",offset(right),after)+'</div>'+
+      '<small>'+t("Offsets from local snapshot (min:sec). ","Şehir kaydına göre fark (dk:sn). ")+
+      (ok?t("Both national records agree with the selected national observation.","İki Türkiye kaydı da seçilen Türkiye kaydıyla uyumlu."):
+      t("At least one national record differs from the selected national observation.","En az bir Türkiye kaydı seçilen Türkiye kaydından farklı."))+'</small>';
+  }
   function readout() {
     const s = series()[slot];
+    timingCheck(s);
     const valid = Array.isArray(s);
     const rank = side => {
       const value = s[side];

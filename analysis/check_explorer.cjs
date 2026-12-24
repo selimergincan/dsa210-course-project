@@ -50,6 +50,21 @@ async function check(page) {
     await page.locator("#profile").screenshot({path:path.resolve(__dirname,"../outputs/cutoffs.png")});
     await page.emulateMedia({media:"screen"});
   }
+  const timing = await page.evaluate(()=>window.MATCH_TIMING);
+  assert.equal(Object.keys(timing).length,2903);
+  const counts={confirmed:0, different:0, unavailable:0};
+  for(const r of report("timing_brackets.csv")){
+    const key=[r.fixture_id,r.city,+r.bin-1+(r.phase==="post"?6:0)].join("|");
+    assert.deepEqual(timing[key],r.national_check==="unavailable"?null:
+      [+r.seconds_before,+r.visible_before,+r.seconds_after,+r.visible_after]);
+    if(r.phase==="post" && r.cell_10.endsWith("_only")) counts[r.national_check]++;
+  }
+  assert.deepEqual(counts,{confirmed:66,different:16,unavailable:18});
+  await click("#timing summary");
+  assert.match(await text("#timing-detail"),/No usable national/);
+  await page.locator("#chart button").nth(9).click();
+  assert.deepEqual(await page.locator(".timing-cards b").allTextContents().then(v=>[v[0],v[2]]),["−4:39","+3:06"]);
+  await page.locator("#chart button").nth(7).click();
   const cityReport = report("city_influence.csv");
   const profile = report("cutoff_profile.csv");
   assert.equal(profile.length,33);

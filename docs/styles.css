@@ -115,8 +115,15 @@ h3{font-size:20px;line-height:1.35;letter-spacing:-.028em}
 summary{cursor:pointer;list-style:none;gap:14px;font-weight:690;font-size:16px;padding-block:19px}
 summary::-webkit-details-marker{display:none}
 details[open] summary svg{transform:rotate(45deg)}
-#compare{border-top:1px solid var(--line);padding:0 28px}
-#compare summary{font-size:15px}
+#compare,#timing{border-top:1px solid var(--line);padding:0 28px}
+#compare summary,#timing summary{font-size:15px}
+#timing summary:hover{text-decoration:underline}
+.timing-body{padding:0 0 20px;font-size:14px;line-height:1.6;color:var(--muted);max-width:840px}
+#timing-detail{background:var(--paper);border-radius:10px;color:var(--ink);padding:14px;margin:14px 0}
+.timing-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;margin-bottom:12px;overflow-wrap:anywhere;line-height:1.4;font-size:13px}
+.timing-cards b{display:block;color:#2458ad;font-size:clamp(15px,3vw,23px);font-variant-numeric:tabular-nums}
+.timing-cards div+div{border-left:1px solid var(--line)}
+.timing-cards div:nth-child(2) b{color:#925300}
 .examples{margin-top:20px;flex-wrap:wrap;gap:12px 24px;font-size:14px}
 .examples>span{font-weight:650}
 .examples button{gap:4px;min-height:28px}
@@ -353,7 +360,9 @@ footer a{white-space:nowrap}
   .series{display:block;border-top:1px solid var(--line);padding-top:10px}
   .series strong{display:block;margin-top:3px}
   #readout .text-link{grid-column:1/-1;justify-self:start;min-height:32px}
-  #compare{padding-inline:15px}
+  #compare,#timing{padding-inline:15px}
+  .timing-cards{font-size:12px}
+  #timing-detail{padding:10px 6px}
   .examples{display:grid;gap:6px;margin-top:24px}
   .examples button{min-height:34px}
   .matrix-body{margin:0 -4px}
@@ -411,7 +420,7 @@ footer a{white-space:nowrap}
   :root{--header:0px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   body{background:white}
   .wrap{width:94%}
-  header,.actions,.controls,.chapter-head,.examples,.rank-table,#compare,.hero p,.city-prompt,
+  header,.actions,.controls,.chapter-head,.examples,.rank-table,#compare,#timing,.hero p,.city-prompt,
   #readout .text-link,.axis-note,.menu,.skip,footer a,#spelling{display:none}
   .hero{background-position:center 54%;break-inside:avoid}
   .hero .wrap{padding-block:26px}

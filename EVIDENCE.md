@@ -91,6 +91,20 @@ There were 125 distinct national snapshots in each phase. The 50 pre-kickoff mis
 
 Collection order also varied by city. İstanbul came first in 108/121 post-kickoff pairs, including 45/53 mismatches. İzmir came first in 103/122 pairs and recorded four mismatches in total. This timing limits any attempt to infer geographic diffusion or fan behavior. [City and timing checks](outputs/city_influence.csv) · [Code](analysis/audit_cities.py)
 
+## Timing check
+
+The original comparison pairs the city with one national snapshot. As an exploratory diagnostic, we went back to the national archives. For **every valid city record** we took the nearest national observations strictly before and after it. Each had to be in the original half hour, within ten minutes of the city observation and at least ten entries long. One of these can be the original national observation. The two records therefore provide context rather than independent replication.
+
+| Top-ten mismatches | Both national observations agree with the original national status | At least one differs | No usable pair | Total |
+|---|---:|---:|---:|---:|
+| Before kickoff | 33 | 0 | 17 | 50 |
+| From kickoff | 66 | 16 | 18 | 100 |
+| From kickoff, İstanbul subset | 38 | 4 | 11 | 53 |
+
+The national label was in the top ten in every original post-kickoff mismatch. Seeing it on both sides of the local timestamp is consistent with a persistent difference at the sampled times. The label could have briefly left the top ten in between. Different observations cannot identify the cause of a mismatch. The check keeps the local record fixed and does not measure local transitions. We retained every original pair for the main estimate, including those without two neighbors.
+
+The [per-pair export](outputs/timing_brackets.csv) joins to [paired windows](outputs/paired_windows.csv) by fixture, city, phase and bin. Empty offsets indicate unavailable comparisons. The [script](analysis/audit_timing.py) also builds the explorer's timing display. Its status always refers to the original top ten.
+
 ## Moving the rank cutoff
 
 We added a [cutoff profile](outputs/cutoff_profile.csv) after examining the full-list and city results. At each rank from 1 through 33, both lists stop at that rank. All 2,903 pairs remain eligible. For each city we average the 21 within-match changes, then average the included cities. This gives the same weights as averaging cities first because all cities qualified in every match. The browser computes these curves from ranks and checks them against the Python export in the test suite.
@@ -114,6 +128,7 @@ python analysis/audit_equal_depth.py
 python analysis/build_explorer_data.py
 python analysis/audit_depth_contrasts.py
 python analysis/audit_cities.py
+python analysis/audit_timing.py
 python analysis/audit_primary.py
 python analysis/prepare_pilot_blind_audit.py
 ```

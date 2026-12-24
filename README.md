@@ -58,6 +58,21 @@ In the explorer, choose a city under **Cities** and move the slider. [All 33 cut
 
 </details>
 
+<details>
+<summary>Could a few minutes between snapshots explain the mismatch?</summary>
+
+In the opening example on 15 April, we have a national observation after the İstanbul snapshot but no qualifying one before it. Later in the same match we can check both sides.
+
+| 15 April · local time | List | Was #FBvANK in the top ten? |
+|---|---|---|
+| 22:07:01 | Türkiye | Yes |
+| **22:11:40** | **İstanbul** | **No** |
+| 22:14:46 | Türkiye | Yes |
+
+For 66 of the 100 post-kickoff mismatches, the national label was in the top ten both before and after the city snapshot. In 16 it was missing from at least one of those two lists. In 18 we lacked a usable pair. We cannot see what happened between snapshots. [Timing check](EVIDENCE.md#timing-check)
+
+</details>
+
 ## Why this study
 
 I play football. When I saw *Sivas* without a date, I could not identify a particular game. *Fenerbahçe – Sivasspor* was different. That distinction helps explain why I tracked a specific label for each game. [My pilot judgments](outputs/selim_pilot_responses.csv)
