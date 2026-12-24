@@ -77,6 +77,8 @@ Farklar yuvarlanmamış oranlardan hesaplandı. Önceden belirlenen ilk 5, 10 ve
 
 Her maçın ilk 10 değişiminden aynı maçın tam liste değişimini çıkardık. Bu [eşlenmiş farkların](outputs/depth_by_fixture.csv) ortalaması +6,66 puan (%95 aralık +0,58 ile +13,66). Tam liste değişiminden eşit uzunluk değişimini çıkarınca sonuç −2,92 puan (−6,10 ile −0,34). İlk 10 ile tam liste karşılaştırması planlıydı. Ek [aralıklar](outputs/depth_contrasts.csv) sonuçlardan sonra hesaplandı. Her biri tek bir karşılaştırmaya ait, çoklu karşılaştırma düzeltmesi uygulanmadı.
 
+**Ortanca maçta ne oldu?** [Maç başına değişimlerin](outputs/depth_by_fixture.csv) medyanı ilk 10’da +2,08 puan, tam listelerde sıfırdı. Tam listelerde dokuz maçta azalış, sekizinde eşitlik, dördünde artış görüldü. Gaziantep maçındaki −30,56 puanlık düşüş, maçlar arasındaki farkın büyüklüğünü gösteriyor. Bu ek betimleyici kontrolde de ana ölçüm olarak önceden belirlenen ortalamayı koruduk.
+
 ## İstanbul neden önemli?
 
 ![İstanbul’da 53 uyuşmazlığın 25’inde etiket şehrin ilk 10 sırasının altındaydı.](outputs/city-check.png)

@@ -33,7 +33,7 @@ Each row uses the same **2,903 valid comparisons**. We averaged cities equally w
 
 ![Before and after rates for each match. For six matches the top-ten rate rose and the full-list rate fell.](outputs/phase_disagreement.svg)
 
-At the top ten, disagreement rose in 13 matches, fell in four and stayed unchanged in four. Only six matches showed both a top-ten rise and a full-list decline.
+At the top ten, disagreement rose in 13 matches, fell in four and stayed unchanged in four. Only six matches showed both a top-ten rise and a full-list decline. The median match changed by +2.08 points at the top ten and 0.00 on the full lists. The full-list average of −3.27 points therefore deserves some context. The largest decline alone was −30.56 points against Gaziantep. [All match changes](outputs/depth_by_fixture.csv)
 
 The match label reached at least one top ten much more often after kickoff. Among just those visible pairs, the raw fraction of mismatches **fell** from 50/271 (18.5%) to 100/1,122 (8.9%). The main question counts every valid pair, including those where both lists lacked the label. [Counts and denominators](outputs/visibility_by_depth_phase.csv)
 
@@ -58,6 +58,7 @@ Earlier research compared [national and city trends](https://doi.org/10.1038/s41
 You can read the study and inspect both charts here on GitHub. For the interactive version in English or Turkish, open `docs/index.html` from a local copy in a browser. All [site files](docs/) work offline.
 
 - On **15 April**, switch to **Top 20**. Both lists now contain `#FBvANK` in the highlighted interval.
+- Under **Findings**, open **How many matches followed both patterns?** Compare all 21 games on a common scale. Select a row to inspect the ranks in the current city.
 - Try **#GFKvFB** with **Full lists** and **Equal length**. Inspect the two timestamps and list lengths.
 - In **Findings**, try the İstanbulspor spelling check. Then select any city in the bar chart to omit it. The city check always uses the original top ten.
 

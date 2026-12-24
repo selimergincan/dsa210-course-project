@@ -8,7 +8,7 @@ pointwise percentile intervals over matches, without multiplicity adjustment.
 """
 
 import json
-from statistics import mean
+from statistics import mean, median
 
 from audit_primary import OUT, check, read_csv, within_roundoff
 from build_explorer_data import OUTPUT, outcome, validate
@@ -53,6 +53,7 @@ def summarize(rows):
         low, high = bootstrap_mean_ci(changes)
         omitted = [mean(changes[:i] + changes[i + 1:]) for i in range(len(changes))]
         summaries.append(dict(measure=measure, n_fixtures=len(changes), mean_change_pp=mean(changes),
+                              median_change_pp=median(changes),
                               ci95_low_pp=low, ci95_high_pp=high,
                               loo_min_pp=min(omitted), loo_max_pp=max(omitted)))
     return summaries

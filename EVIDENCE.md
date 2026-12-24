@@ -77,6 +77,8 @@ Omitting each match in turn gave a first-10 change between +1.83 and +4.53 perce
 
 ## What changes when list depth changes?
 
+The median of the 21 within-match changes was +2.08 points for the top ten and 0.00 for full lists. At full depth, nine matches declined, eight tied and four increased. Subtracting the full-list change from the top-ten change within each game gave 12 positive, five zero and four negative contrasts. A positive contrast can occur even if both rates rise. Only six fixtures had a strictly positive top-ten change and a strictly negative full-list change. These descriptive checks supplement the original mean.
+
 Within each match we subtracted the full-list change from the top-ten change. The mean paired difference was **+6.66 percentage points** (95% interval +0.58 to +13.66). Omitting any one match gave +4.49 to +7.83. For the full-list change minus the shorter-list change the difference was **−2.92** (−6.10 to −0.34). Each difference uses the same cities and half hours on both sides. Comparing the two separate intervals would ignore that pairing.
 
 The design specified the comparison of the top ten and full lists. We added these paired intervals, the variable cutoff and the city exclusions after seeing the results. We resampled 21 whole matches with replacement 10,000 times using seed 20261130 and the same match order for each measure. Intervals are pointwise bootstrap percentiles, with no adjustment for multiple comparisons. These exploratory contrasts describe sensitivity to measurement. They cannot establish a general increase in disagreement. [Every match](outputs/depth_by_fixture.csv) · [All intervals](outputs/depth_contrasts.csv) · [Calculation](analysis/audit_depth_contrasts.py)

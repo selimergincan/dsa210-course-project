@@ -132,6 +132,13 @@
           <article><strong data-tr="−0,77 … +8,06">−0.77 … +8.06</strong><p data-tr="İlk 10’daki ortalama değişimin %95 güven aralığı (yüzde puanı) sıfırı içeriyor. Bu örneklemde artışın yönü kesin değil.">The 95% interval for the mean top-ten change, in percentage points, includes zero. The data also allow for a small decrease.</p></article>
         </div>
         <p class="scope" data-tr="Bu üç bulgu özgün yazım kuralına aittir. Sıralamalar taraftar sayısını ölçmez. Karşılaştırmadan nedensel sonuç çıkarmıyoruz.">These three figures use the original spelling rule. Rankings do not measure the size of a fan base or establish a causal effect.</p>
+        <details class="conditional" id="games">
+          <summary><span data-tr="21 maçın kaçında iki sonuç da görüldü?">How many matches followed both patterns?</span><svg><use href="#plus"/></svg></summary>
+          <p id="game-summary"></p>
+          <p class="interval-note" data-tr="Her satır 12 şehrin ortalama değişimini yüzde puanı olarak gösteriyor. Sol taraf azalış, sağ taraf artış. İki sütunda ölçek aynı (−40 ile +40). Özgün yazım kullanıldı. Bir maçı seçerek ilk 10’daki sıraları incele.">Each row shows the change across 12 cities in percentage points. Left means a decrease and right an increase. Both columns use the same scale (−40 to +40) and original spelling. Select a match to inspect the top ten.</p>
+          <div class="game-row game-key"><span data-tr="Tarih · Rakip">Date · Opponent</span><span data-tr="İlk 10">Top 10</span><span data-tr="Tam liste">Full lists</span></div>
+          <div id="game-list"></div>
+        </details>
         <details class="conditional" id="uncertainty">
           <summary><span data-tr="Değişimin yönünden ne kadar eminiz?">How certain is the direction of change?</span><svg><use href="#plus"/></svg></summary>
           <p data-tr="Özgün yazım kuralıyla her nokta ortalama değişimi, her çizgi %95 güven aralığını gösteriyor. Sol taraf azalış, sağ taraf artış demek. Üç aralığın da içinde sıfır var.">With the original spelling, each dot shows a mean change and each line its 95% interval. Left of zero means a decrease. Right means an increase. All three intervals cross zero.</p>

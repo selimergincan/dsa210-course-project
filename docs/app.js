@@ -307,6 +307,38 @@
     all("#spelling button").forEach((b,i)=>b.setAttribute("aria-pressed",!!i===fold));
   }
 
+  function renderGames() {
+    let both=0, up=0, down=0;
+    $("game-list").innerHTML = fixtures.map(f=>{
+      const [top,full]=["10","full"].map(limit=>average(cities.map(key=>
+        phaseStats(f.series[key],6,limit).pct-phaseStats(f.series[key],0,limit).pct)));
+      const match=top>0 && full<0;
+      if(match) both++;
+      if(top>0) up++;
+      if(top<0) down++;
+      const opponent=f.home==="Fenerbahçe"?f.away:f.home;
+      const bar=(v,label)=>'<span class="game-cell"><span class="sr-only">'+label+' </span>'+
+        (v===0?number(0):signed(v))+'<span class="game-line"><i style="left:'+
+        (50+Math.min(v,0)*1.25)+'%;width:'+Math.abs(v)*1.25+'%"></i></span></span>';
+      return '<button class="game-row" data-game="'+f.id+'"><span><small>'+date(f)+
+        (match?' <b>◆</b>':'')+'</small>'+opponent+'</span>'+bar(top,t("Top 10","İlk 10"))+
+        bar(full,t("Full lists","Tam liste"))+'</button>';
+    }).join("");
+    const flat=fixtures.length-up-down;
+    $("game-summary").textContent=t(
+      "Top-ten disagreement rose in "+up+" matches, fell in "+down+" and stayed flat in "+flat+". Only "+both+" matches (◆) showed both a top-ten rise and a full-list decline.",
+      "İlk 10’da uyuşmazlık "+up+" maçta arttı, "+down+" maçta azaldı, "+flat+" maçta değişmedi. Yalnızca "+both+" maçta (◆) ilk 10’da artış ve tam listede düşüş birlikte görüldü.");
+  }
+  $("game-list").onclick=e=>{
+    const row=e.target.closest("[data-game]");
+    if(!row) return;
+    id=row.dataset.game;
+    depth="10";
+    slot=series().findIndex((s,i)=>i>=6 && Array.isArray(s));
+    renderMatch();
+    $("explorer").scrollIntoView();
+    $("fixture").focus({preventScroll:true});
+  };
   function renderIntervals() {
     const chart = window.MATCH_INTERVALS;
     const levels = [["10",t("Top 10","İlk 10")],["full",t("Full lists","Tam listeler")],
@@ -403,6 +435,7 @@
     staticCopy.forEach(([el,en,trText])=>el.textContent=t(en,trText));
     renderMatch();
     renderFindings();
+    renderGames();
     renderIntervals();
     renderCities();
     renderMethod();

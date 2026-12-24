@@ -60,6 +60,21 @@ async function check(page) {
     assert.deepEqual(parts,[+row.post_city_below_10,row.post_mismatches-row.post_city_below_10]);
   }
   await click('[data-omit="Istanbul"]');
+  await click("#games summary");
+  assert.equal(await page.locator("[data-game]").count(),21);
+  assert.equal(await page.locator("[data-game] b").count(),6);
+  assert.match(await text("#game-summary"),/13 matches.*4.*4.*6 matches/);
+  const gameBars=await page.locator("[data-game]").evaluateAll(rows=>rows.flatMap(row=>
+    [...row.querySelectorAll(".game-line i")].map((i,j)=>[row.dataset.game,j?"full":"10",
+      parseFloat(i.style.width)*(parseFloat(i.style.left)<50?-1:1)/1.25])));
+  const games=report("depth_by_fixture.csv");
+  for(const [id,level,value] of gameBars) {
+    const expected=games.find(r=>r.fixture_id===id&&r.measure===level);
+    assert.ok(Math.abs(value-expected.change_pp)<0.001 && Math.abs(value)<=40);
+  }
+  await click('[data-game="234850"]');
+  assert.equal(await page.inputValue("#fixture"),"234850");
+  await click('[data-example="2"]');
   await click("#uncertainty summary");
   const intervals = report("depth_contrasts.csv");
   for(const key of ["10","full","pair_min"]) {
