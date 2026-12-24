@@ -273,7 +273,10 @@
     let extra = "";
     if (valid && (!s[0] || !s[1])) extra = t("A dash means the label was absent.","Çizgi, etiketin listede olmadığını gösterir.");
     if (id==="234982") extra = t("The archive spells this label #FBvIST. This view preserves the original İ.","Arşivde #FBvIST yazıyor. Bu grafik sözlükteki İ harfini koruyor.");
-    const scope = depth==="10" || depth==="20" ? t("Top ","İlk ")+depth : t("At this depth","Seçili sınırda");
+    const scope = depth==="full" ? t("Full lists","Tam listeler")
+      : depth==="pair_min" ? (valid ? t("First "+cutoff(s,0)+" on both lists","İki listede de ilk "+cutoff(s,0))
+        : t("Equal length","Eşit uzunluk"))
+      : t("Top ","İlk ")+depth;
     $("selection").textContent = interval(slot) + " · " + scope + " · " + result(s);
     $("readout").innerHTML = `<div><div class="snap-title">${dayNote(slot) || t("Selected interval","Seçili aralık")}</div>
       <div class="interval">${interval(slot)} <small>${t("TRT","TSİ")}</small></div></div>
