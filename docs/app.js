@@ -117,16 +117,17 @@
       `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
     const rect = (a,b,c,d,fill) => `<rect x="${a}" y="${b}" width="${c}" height="${d}" fill="${fill}"/>`;
     const text = (a,b,value,anchor="middle",klass="") => `<text x="${a}" y="${b}" class="${klass}" text-anchor="${anchor}">${value}</text>`;
-    const point = (a,b,side,r,fill,stroke) => {
-      const attrs = `fill="${fill}" stroke="${stroke}" stroke-width="1.7"`;
+    const point = (a,b,side,r,fill,stroke,index) => {
+      const data=index===undefined?"":` data-marker="${index}-${side}"`;
+      const attrs = `fill="${fill}" stroke="${stroke}" stroke-width="1.7"${data}`;
       return side ? `<rect x="${a-r}" y="${b-r}" width="${2*r}" height="${2*r}" rx="1.2" ${attrs}/>`
         : `<circle cx="${a}" cy="${b}" r="${r}" ${attrs}/>`;
     };
     let svg = '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#d7dee8"/></pattern></defs>';
     rows.forEach((s,i)=>{
       if (!Array.isArray(s)) svg += rect(left+i*step,top-5,step,bottom-top+29,"url(#hatch)");
-      else {
-        const k = Math.max(cutoff(s,0),cutoff(s,1));
+      else if(depth!=="full") {
+        const k = cutoff(s,0);
         svg += rect(left+i*step,top-5,step,y(k)-top+7,"#edf4ff");
       }
     });
@@ -145,23 +146,35 @@
       svg += text(left+k*step,h-8,value,"middle",offset===0?"ko":"");
     }
     svg += line(x(slot),top-5,x(slot),bottom+24,"#6e8099",1,'stroke-dasharray="2 3"');
+    // Marker separation is horizontal only. Each pair still occupies one time bin.
+    const radius = i=>Math.min(i===slot?5:3.8,step/4-1.15);
+    const offset = (s,i)=>{
+      if(!s[0] && !s[1]) return Math.min(4.7,step/4);
+      if(!s[0] || !s[1]) return 0;
+      const gap=radius(i)+1.15;
+      return Math.abs(y(s[0])-y(s[1]))<2*gap ? gap : 0;
+    };
+    const markerX = (s,i,side)=>x(i)+(side?1:-1)*offset(s,i);
     for (const side of [0,1]) {
       rows.forEach((s,i)=>{
         const prev = rows[i-1];
         if (!Array.isArray(s) || !Array.isArray(prev) || !s[side] || !prev[side]) return;
+        // Keep the line at the interval midpoint so coincident trends cannot
+        // appear to lead or lag each other when their symbols are separated.
         svg += line(x(i-1),y(prev[side]),x(i),y(s[side]),colors[side],narrow?2:2.6,side?'stroke-dasharray="6 4"':"");
       });
     }
     rows.forEach((s,i)=>{
       if (!Array.isArray(s)) {svg += text(x(i),bottom+21,"×");return;}
       for (const side of [0,1]) {
-        const rank = s[side], same = s[0]===s[1];
-        const r = (i===slot?5:3.8) + (same && !side && rank ? 2 : 0);
-        const px = x(i) + (!rank && same ? (side ? 4.7 : -4.7) : 0);
+        const rank = s[side];
+        const r = radius(i);
+        const px = markerX(s,i,side);
         const py = rank ? y(rank) : bottom+17;
         const inside = rank && rank <= cutoff(s,side);
-        if (i===slot && rank && (!same || !side)) svg+=point(px,py,side,r+3,colors[side]+"24","none");
-        svg += point(px,py,side,rank ? r : 2.7,inside ? colors[side] : "white",inside ? "white" : colors[side]);
+        if(rank && px!==x(i)) svg+=line(x(i),py,px,py,colors[side],1.5);
+        if (i===slot && rank) svg+=point(px,py,side,r+3,colors[side]+"24","none");
+        svg += point(px,py,side,rank ? r : 2.7,inside ? colors[side] : "white",inside ? "white" : colors[side],i);
       }
     });
     host.querySelector("svg").innerHTML = svg;
@@ -175,8 +188,13 @@
       b.setAttribute("aria-pressed",i===slot);
       b.setAttribute("aria-label",labelFor(rows[i],i,city));
     });
-    let hint = t("Select a half hour. Filled points count at this depth. Open points are outside it.",
+    let hint = t("Select a half hour. Filled markers count. Open markers fall outside the cutoff.",
       "Bir yarım saat seç. Dolu işaretler seçili sınırın içinde, boşlar dışında.");
+    if (depth==="full") hint=t("Each list ends at its own last entry. Select a half hour to see both lengths.",
+      "Her liste kendi son sırasında biter. İki listenin uzunluğunu görmek için bir yarım saat seç.");
+    if (rows.some((s,i)=>Array.isArray(s) && s[0] && s[1] && offset(s,i)))
+      hint+=t(" Nearby markers are separated sideways for clarity, not by time.",
+        " Yakın işaretler okunabilmesi için yan yana çizildi. Aralarındaki yatay fark süre göstermez.");
     if (depth==="pair_min") hint = t("Equal length stops each pair at its shorter list. ","Eşit uzunluk her çifti kısa listenin son sırasında keser. ") + hint;
     if (rows.some(s=>Array.isArray(s) && (!s[0] || !s[1])))
       hint += t(" Marks below 50 mean absent from the list."," 50’nin altındaki işaretler etiketi içermeyen listeleri gösterir.");
@@ -203,7 +221,7 @@
       '<span>'+cityName(city)+'</span>'+local.join("")+
       '<span>'+t("12-city mean","12 şehir ortalaması")+'</span><strong>'+percent(mean[0])+'</strong><strong>'+percent(mean[1])+'</strong>'+
       '<small>'+t("Across 12 cities · "+higher+" up · "+lower+" down · "+tied+" unchanged",
-        "Bu maçta "+higher+" şehirde oran arttı, "+lower+" şehirde azaldı, "+tied+" şehirde değişmedi.")+'</small>';
+        "12 şehirde değişim · "+higher+" artış · "+lower+" azalış · "+tied+" aynı")+'</small>';
   }
 
   function timingCheck(s) {
@@ -469,16 +487,24 @@
   function renderMethod() {
     const sections = [
       [t("Why one label per match?","Neden maç başına tek etiket?"),
-       t("With the city, time and rank hidden, I could tie only three of 11 labels to two specific fixtures. One label pointed to a different sport and seven were ambiguous. This illustrates why we tracked one documented phrase per match, using 19 hashtags and two home–away pairings. Other ways of discussing a game may go uncounted.",
-         "Şehir, saat ve sıra gizliyken 11 başlığın yalnızca üçünü toplam iki maçla eşleştirebildim. Biri başka bir branşa aitti, yedisi belirsizdi. Bu örnek, her maç için neden tek bir kaynaklı ifade izlediğimizi gösteriyor. 19 maç etiketi ve iki ev sahibi–deplasman takım adı ikilisi kullandık. Taraftarların kullandığı başka ifadeler gözden kaçabilir."),
+       t("With city, time and rank hidden, I marked three of 11 pilot labels as match-specific. They mapped to two games on the calendar. One label pointed to another sport and seven were ambiguous. This was a personal check. The main analysis used 19 sourced hashtags and two home–away pairings. Other phrases can go uncounted.",
+         "Şehir, saat ve sıra gizliyken 11 pilot başlığın üçünü maça özgü buldum. Bunlar fikstürde iki maça karşılık geldi. Biri başka bir branşa aitti, yedisi belirsizdi. Bu kişisel bir değerlendirmeydi. Ana analizde 19 maç için kaynaklı hashtag, ikisi için takım eşleşmesi kullandık. Başka ifadeler gözden kaçabilir."),
        "/blob/main/outputs/selim_pilot_responses.csv",t("See Selim’s pilot responses","Selim’in pilot yanıtları")],
+      [t("What does the fixture calendar add?","Fikstür bu araştırmaya ne katıyor?"),
+       t("Najafi and colleagues already found distinctive trends in İstanbul. I chose games by date, kept three whose labels never appeared and checked the same pairs of lists at different depths. That separates a label below tenth place from one absent from that city snapshot.",
+         "Najafi ve arkadaşları İstanbul’un kendine özgü gündemini daha önce göstermişti. Maçları fikstürden seçtim. Etiketi hiç görünmeyen üç maç da hesapta kaldı. Aynı kayıtları farklı sıralarda keserek etiketin şehirde aşağıda mı kaldığını, yoksa o anki listede hiç mi yer almadığını ayırdım."),
+       "https://www.nature.com/articles/s41598-024-58006-w#Fig6",t("Earlier research · Figure 6","Önceki araştırma · Şekil 6")],
+      [t("How much did one game contribute to the 56?","56 karşılaştırmanın kaçı tek maçtan geldi?"),
+       t("The Rizespor game supplied 19 of the 56 cases below rank ten and 25 of the 100 mismatches. Without it the fraction is 37/75. This count pools comparisons. The main estimate gives each of the 21 matches equal weight.",
+         "19 Ocak’taki Rizespor maçında 25 uyuşmazlığın 19’unda etiket şehirde 10. sıranın altındaydı. Bu maç çıkarılınca 56/100 oranı 37/75’e iniyor. Bu sayımda karşılaştırmaları topladık. Ana tahminde 21 maça eşit ağırlık verdik."),
+       "/blob/main/outputs/headline_by_fixture.csv",t("See counts by match","Maçlara göre sayılar")],
       [t("Where did the lists come from?","Listeler nereden geldi?"),
        t("The #Secim2023 research archive includes Twitter trends for Türkiye and 12 cities. We matched those records to the football calendar for January–June 2023. Two of 28 fixtures were awarded without play. We used five May games to develop the method and kept the remaining 21 for analysis. The stadium cover is an AI illustration.",
          "#Secim2023 araştırma arşivi, Türkiye ve 12 şehrin Twitter gündem listelerini içeriyor. Bu verileri Ocak–Haziran 2023 maç takvimiyle eşleştirdik. 28 maçtan ikisi hükmen sonuçlandı. Mayıstaki beş maçı yöntemi geliştirmek için ayırdık. Kalan 21 maçı analiz ettik. Stadyum görseli yapay zekâyla üretilmiş bir illüstrasyondur."),
        "https://doi.org/10.7910/DVN/QJA1ZW",t("Harvard Dataverse · v8","Harvard Dataverse · v8")],
       [t("How were snapshots paired?","Kayıtlar nasıl eşleştirildi?"),
-       t("Rank is the position in the archived list. In each half hour we took the national snapshot nearest its midpoint, then the nearest city snapshot in that interval. Of 3,024 planned pairs, 37 lacked a snapshot and 84 were over ten minutes apart. The 2,903 valid pairs used 250 national snapshots. The median gap was 2 minutes 20 seconds. A trend can move within that gap. Points sit at interval midpoints. The table gives actual times.",
-         "Sıra, arşivdeki listenin başından itibaren sayılır. Her yarım saatin ortasına en yakın Türkiye kaydını ve aynı aralıkta bu kayda en yakın şehir kaydını aldık. Planlanan 3.024 çiftin 37’sinde eksik kayıt, 84’ünde 10 dakikadan fazla fark vardı. 2.903 geçerli çiftte 250 farklı Türkiye kaydı kullanıldı. Ortanca zaman farkı 2 dakika 20 saniyeydi. Bu sırada gündem değişebilir. Noktalar aralıkların ortasına yerleştirildi. Tabloda gerçek saatler var."),
+       t("Rank is the position in the archived list. In each half hour we took the national snapshot nearest its midpoint, then the nearest city snapshot in that interval. Of 3,024 planned pairs, 37 lacked a snapshot and 84 were over ten minutes apart. The 2,903 valid pairs used 250 national snapshots. The median gap was 2 minutes 20 seconds. A trend can move within that gap. Lines connect half-hour midpoints. The table gives actual times.",
+         "Sıra, arşivdeki listenin başından itibaren sayılır. Her yarım saatin ortasına en yakın Türkiye kaydını ve aynı aralıkta bu kayda en yakın şehir kaydını aldık. Planlanan 3.024 çiftin 37’sinde eksik kayıt, 84’ünde 10 dakikadan fazla fark vardı. 2.903 geçerli çiftte 250 farklı Türkiye kaydı kullanıldı. Ortanca zaman farkı 2 dakika 20 saniyeydi. Bu sırada gündem değişebilir. Çizgiler yarım saatlerin orta noktalarını birleştiriyor. Tabloda gerçek saatler var."),
        "/blob/main/outputs/paired_windows.csv",t("See the paired records","Eşleşen kayıtlar")],
       [t("How certain is the result?","Sonuç ne kadar kesin?"),
        t("Cities can share a national snapshot. We resampled whole matches 10,000 times for the 95% interval. Only six matches showed both a top-ten rise and a full-list fall. Missing pairs could also change the overall direction. The equal-length and spelling checks came after the main analysis. AI assisted with research, code, validation and editing.",

@@ -64,11 +64,12 @@
         <div>
           <div class="eyebrow"><i></i><span data-tr="21 maç · 12 şehir · Başlama anından sonraki 3 saat">21 matches · 12 cities · 3 hours from kickoff</span></div>
           <h2 data-tr="İlk 10’un altında ne vardı?">What did the top ten hide?</h2>
-          <p data-tr="100 karşılaştırmada maç etiketi Türkiye’de ilk 10’a girdi, şehirde giremedi. Bunların 56’sında etiket şehir listesinde daha aşağıdaydı.">In 100 comparisons, the match label made Türkiye’s top ten but missed the city’s. In 56 of those cases, the label appeared further down the city list.</p>
+          <p data-tr="1.456 şehir ve zaman karşılaştırmasının 100’ünde maç etiketi Türkiye’de ilk 10’a girdi, şehirde giremedi. Bunların 56’sında etiket şehir listesinde daha aşağıdaydı.">In 100 of 1,456 city–time comparisons, the match label made Türkiye’s top ten but missed the city’s. In 56 of those cases, it appeared further down the city list.</p>
         </div>
         <div>
           <div id="story-grid" aria-hidden="true"></div>
           <div class="story-key"><span><b id="below-count"></b> <span data-tr="10. sıranın altında">below rank 10</span></span><span><b id="absent-count"></b> <span data-tr="şehir listesinde yok">absent from the city list</span></span></div>
+          <small data-tr="Her kare bir şehri bir yarım saatte gösterir. 100 kare 54 farklı Türkiye kaydına dayanıyor.">Each square represents one city in one half hour. The 100 squares share 54 national snapshots.</small>
         </div>
       </div>
     </div>
@@ -182,7 +183,7 @@
         <div>
           <div class="eyebrow"><i></i><span data-tr="Ek analiz · İlk 10 · 21 maç">Exploratory · Top ten · All 21 matches</span></div>
           <h2 id="city-title" data-tr="100 uyuşmazlığın 53’ü İstanbul’da">İstanbul accounted for 53 of 100 mismatches</h2>
-          <p data-tr="Başlama saatinden sonraki 100 uyuşmazlığın hepsinde etiket yalnızca Türkiye’nin ilk 10’undaydı. İstanbul’daki 53 örneğin 25’inde aynı etiket şehir listesinde daha aşağıdaydı.">In all 100 mismatches after kickoff, only the national top ten carried the label. In 25 of İstanbul’s 53 cases the tag was further down the city list.</p>
+          <p data-tr="Maç başladıktan sonra İstanbul’daki 53 uyuşmazlığın 25’inde aynı etiket şehir listesinde daha aşağıdaydı. Diğer 28’inde şehir kaydında hiç yoktu.">In 25 of İstanbul’s 53 mismatches after kickoff, the label appeared below tenth place in the city. The other 28 city snapshots lacked it entirely.</p>
           <div class="omission">
             <h3 data-tr="Bir şehri çıkarırsak ne olur?">What if we leave one city out?</h3>
             <p class="city-prompt" data-tr="Listeden bir şehir seç. Maç öncesinden sonrasına değişimi kalan 11 şehirle yeniden hesaplayalım.">Pick a city to recalculate the before-to-after change across the other 11 cities.</p>
@@ -197,6 +198,19 @@
           <p class="units" data-tr="Her satırda uyuşmazlık sayısı / geçerli çift sayısı. Bu farkın nedenini tek başına şehirden çıkaramayız.">Counts show mismatches / valid pairs. The data cannot tell us why cities differ.</p>
         </div>
       </div>
+      <details class="wrap city-context">
+        <summary><span data-tr="Maç etiketini çıkarınca gündemler ne kadar benziyor?">How similar were the lists without the match label?</span><svg><use href="#plus"/></svg></summary>
+        <p data-tr="İki listeden de maç etiketini çıkardık. Kalan ilk dokuz farklı başlıktan kaç tanesi ortaktı?">We removed the match label from each list. How many of the first nine remaining distinct names did the two lists share?</p>
+        <table>
+          <caption data-tr="Ortalama ortak başlık sayısı · En fazla 9">Mean shared names · out of 9</caption>
+          <thead><tr><th scope="col" data-tr="Türkiye ile eşleşen">Paired with Türkiye</th><th scope="col" data-tr="Önce">Before</th><th scope="col" data-tr="Başlama anından itibaren">From kickoff</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">İstanbul</th><td data-tr="5,76">5.76</td><td data-tr="3,06">3.06</td></tr>
+            <tr><th scope="row" data-tr="Diğer 11 şehrin ortalaması">Other 11 cities, mean</th><td data-tr="7,80">7.80</td><td data-tr="8,15">8.15</td></tr>
+          </tbody>
+        </table>
+        <p data-tr="İstanbul’un gündemi başka başlıklarda da ayrışıyordu. Başka futbol ifadeleri kalmış olabilir. Bu ek karşılaştırma farkın nedenini göstermez.">İstanbul also differed on other names. Some may still concern football. This exploratory comparison cannot explain the cause.</p>
+      </details>
       <div class="wrap" id="profile">
         <div class="eyebrow"><i></i><span data-tr="Ek analiz · Özgün yazım">Exploratory · Original spelling</span></div>
         <h2 data-tr="İlk 10 yerine başka bir sınır seçersek?">What if we move the cutoff?</h2>
@@ -218,7 +232,7 @@
       <div>
         <div class="eyebrow"><i></i><span data-tr="Yöntem">Method</span></div>
         <h2 data-tr="Nasıl ölçtük?">How we measured it</h2>
-        <p data-tr="Futbol oynuyorum ve Fenerbahçe’yi seçtim. Türkiye ve şehir gündemleri daha önce de karşılaştırıldı. Ben fikstürdeki her maçı tek bir ifadeyle izledim ve aynı listeleri farklı sıralarda kestim. Peki “Sivas” tek başına hangi maçı anlatıyor? Bunu 11 başlıkla denedim.">I play football and chose Fenerbahçe for this study. Earlier work compared national and city trends. I followed one label per fixture across kickoff, then read the same lists at different depths. But could I identify a match from a trend as short as “Sivas”? I tried it with 11 labels.</p>
+        <p data-tr="Futbol oynuyorum. “Sivas” ifadesi bana hangi maçtan söz edildiğini söylemedi. Üstelik Sivasspor, Fenerbahçe’yi 29 Nisan’da ligde, 3 Mayıs’ta kupada ağırladı. Bu yüzden her etiketi fikstürdeki tarih ve başlama saatiyle birlikte okudum.">I play football, but “Sivas” alone couldn’t tell me which game I was seeing. Sivasspor hosted Fenerbahçe twice in five days, in the league on 29 April and in the cup on 3 May. That’s why I read each label alongside its fixture date and kickoff time.</p>
         <a href="https://github.com/selimergincan/dsa210-course-project#readme" class="text-link" target="_blank" rel="noopener"><span data-tr="Araştırma raporunu oku">Read the full study</span><svg><use href="#external"/></svg></a>
       </div>
       <div id="methods"></div>

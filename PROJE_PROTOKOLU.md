@@ -29,7 +29,9 @@ Türkiye ve şehir gündemlerinde bir maçın etiketi ne sıklıkla yalnızca bi
 
 Futbol oynuyorum ve Fenerbahçe’yi takip ediyorum. Ayrı şehirlerde aynı maçın gündeme girip girmediğini merak ettim. Bu ilgim vaka seçiminde ve pilotta etiketleri yorumlamamda rol oynadı. Çalışma kişisel sosyal medya geçmişime dayanmıyor.
 
-Şehir ve ülke gündemleri daha önce karşılaştırıldı. Buradaki katkı, tek tek maçları fikstürden seçip etiketi görünmeyenleri de paydada tutmak ve **aynı zaman çiftlerinde** sıra sınırını değiştirerek iki olasılığı ayırmak. Şehrin listesinde etiket daha aşağıda mı, yoksa arşivin kaydettiği tüm sıralarda mı yok? Alttaki literatür tablosu bu katkının sınırını gösteriyor.
+[Najafi ve arkadaşları (2024, Şekil 6)](https://www.nature.com/articles/s41598-024-58006-w#Fig6) aynı arşivde İstanbul’un kendine özgü gündem başlıklarıyla ayrıştığını daha önce göstermişti. Burada maçları fikstürden seçtim, etiketi görünmeyenleri de paydada tuttum ve **aynı kayıt çiftlerinde** sıra sınırını değiştirdim. Şehrin listesinde etiket daha aşağıda mıydı, yoksa o anki kayıtta hiç mi yoktu?
+
+Mayıs pilotunda “Sivas” ifadesi tek başına hangi maçtan söz edildiğini anlamama yetmedi. İki takımı bilsem de tarih önemliydi. Sivasspor, Fenerbahçe’yi 29 Nisan’da ligde ve 3 Mayıs’ta kupada ağırladı. Bu maçların ilki ana örneklemde, ikincisi pilotta.
 
 ## Maçlar ve etiketler
 
@@ -41,6 +43,8 @@ Futbol oynuyorum ve Fenerbahçe’yi takip ediyorum. Ayrı şehirlerde aynı ma�
 - [26 uygun adaydan 12 ifade](outputs/selim_pilot_blind_audit.metadata.json) seçildi. Önceden gördüğüm bir ifadenin farklı yazımı çıkarıldı. Şehir, zaman, dönem ve sonuç gizliyken [11 ifadeyi](outputs/selim_pilot_responses.csv) değerlendirdim. Üçünü maça özgü, birini başka branşla ilgili, yedisini belirsiz buldum. Üç özgül yanıt iki maça karşılık geliyor. Beş değerlendirmede gerekçe kaydı yok. Tek okuyucunun bu incelemesinden doğruluk oranı çıkarılamaz. Ana sözlüğü bu yanıtlara göre değiştirmedik.
 
 ## Önceden belirlenen yöntem
+
+[30 Kasım tarihli Git kaydı](https://github.com/selimergincan/dsa210-course-project/tree/99c5e1bfc559110a94b75fe92b390a16fe410fed) ile [2 Aralık’taki ilk sonuç kaydı](https://github.com/selimergincan/dsa210-course-project/commit/67ea7d86285b405a468e7fbb598afcb8f2574a96) arasında fikstür, etiket sözlüğü ve ana analiz kodu değişmedi. Protokol metni bu sürede genişletildi. Git geçmişi proje içindeki kararların sırasını gösteriyor. Harici bir ön kayıt yapılmadı.
 
 Birincil soru, ilk 10’daki eşit ağırlıklı ortalama uyuşmazlık farkının sıfırdan farklı olup olmadığıydı. İki yönü de değerlendirdik.
 
@@ -65,6 +69,8 @@ Etiketin en az bir tarafta göründüğü çiftler 271’den 1.122’ye çıktı
 
 ## Liste derinliği ve belirsizlik
 
+**56/100 hangi karşılaştırmalardan geliyor?** Maç başladıktan sonraki 1.456 geçerli çiftte 100 uyuşmazlık, 16 maç ve 54 farklı Türkiye kaydına dayanıyor. Bunların 25’i 19 Ocak’taki Rizespor maçına ait. O maçta 19 kez etiket şehirde 10. sıranın altında kaldı. [Bu maçı çıkarınca](outputs/headline_by_fixture.csv) oran 37/75’e (%49,3) iniyor. 56/100 gözlenen çiftlerin ham oranıdır. Ana sonuçta ise maçlara eşit ağırlık veriliyor.
+
 | Kapsam | Önce | Başlama anından itibaren | Değişim (yüzde puanı) | %95 aralık |
 |---|---:|---:|---:|---:|
 | İlk 10 | %3,37 | %6,77 | +3,39 | −0,77 ile +8,06 |
@@ -86,6 +92,10 @@ Her maçın ilk 10 değişiminden aynı maçın tam liste değişimini çıkard�
 İstanbul’un ilk 10 uyuşmazlık sayısı 8/121’den 53/121’e çıktı. Sonuçları gördükten sonra [her şehri sırayla dışarıda bıraktık](outputs/city_influence.csv). İstanbul olmadan 21 maçın ortalama değişimi +0,32 puan, diğer şehirlerden herhangi biri olmadan +3,41 ile +4,08 puan arasındaydı. Ana sonuç 12 şehrin tamamını içeriyor.
 
 İki dönemde de 125 ayrı Türkiye kaydı vardı. İlk 50 uyuşmazlıkta 13, sonraki 100 uyuşmazlıkta 54 farklı Türkiye kaydı kullanıldı. İki dönemde de tüm geçerli çiftlerde ortanca mutlak zaman farkı 140 saniyeydi. Başlama anından sonra İstanbul kaydı 121 çiftin 108’inde, İzmir kaydı 122 çiftin 103’ünde Türkiye kaydından önce geldi. İzmir’de dört uyuşmazlık vardı. Kayıt sırasından şehirlerin hangisinin önce tepki verdiği çıkarılamaz. Gündem sıraları taraftar sayısı, tweet hacmi veya nedensel etki ölçmez.
+
+**Maç etiketi dışındaki gündem.** Her iki listeden o maç için seçilen etiketi çıkardık. Yazımları aynı kuralla düzenledikten sonra kalan ilk dokuz farklı, boş olmayan başlıktan kaçının iki tarafta da göründüğünü saydık. [Ortak başlık sayısı](outputs/list_context_by_city.csv) İstanbul’da 5,76’dan 3,06’ya, diğer 11 şehrin ortalamasında 7,80’den 8,15’e geldi. Başka futbol ifadeleri listede kalabilir. Bu ek kontrol, farkın nedenini belirlemiyor.
+
+**Tekrar eden başlıklar.** Ana analiz arşivdeki sıra numarasını korur. İlk 10 girdi yerine ilk 10 farklı ve boş olmayan başlığı aldığımızda 2.903 çiftin hiçbirinde seçili etiketin görünürlük sınıfı değişmedi. [Hesaplama](analysis/audit_context.py)
 
 ## Sıra sınırını ve şehirleri birlikte değiştirdiğimizde
 

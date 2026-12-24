@@ -46,12 +46,27 @@ async function check(page) {
     await page.screenshot({path:path.resolve(__dirname,"../outputs/matchday.png"),
       clip:{x:0,y:0,width:1120,height:Math.floor(y)}});
     await page.locator("#city-check").screenshot({path:path.resolve(__dirname,"../outputs/city-check.png"),
-      style:"#profile{display:none!important}"});
+      style:"#profile,.city-context{display:none!important}"});
     await page.locator("#profile").screenshot({path:path.resolve(__dirname,"../outputs/cutoffs.png")});
     await page.emulateMedia({media:"screen"});
   }
   assert.equal(await page.locator("#story-grid i").count(),100);
   assert.equal(await page.locator("#story-grid i.absent").count(),44);
+  const gamesById=report("headline_by_fixture.csv");
+  assert.equal(gamesById.length,21);
+  const total=key=>gamesById.reduce((sum,row)=>sum+Number(row[key]),0);
+  assert.deepEqual(["valid_post","mismatches","national_snapshots","city_below_10","city_absent"].map(total),
+    [1456,100,54,56,44]);
+  const context=report("list_context_by_city.csv");
+  assert.equal(context.length,24);
+  assert.ok(context.every(r=>+r.changed_cells===0));
+  const contextNumbers=[true,false].flatMap(istanbul=>["pre","post"].map(phase=>{
+    const selected=context.filter(r=>r.phase===phase&&(r.city==="Istanbul")===istanbul);
+    assert.equal(selected.length,istanbul?1:11);
+    return (selected.reduce((sum,r)=>sum+Number(r.shared_out_of_9),0)/selected.length).toFixed(2);
+  }));
+  await click(".city-context summary");
+  assert.deepEqual(await page.locator(".city-context td").allTextContents(),contextNumbers);
   await click("#open-example");
   assert.equal(await text("#quick-note"),"Türkiye #4 · İstanbul #11");
   await click("#quick-depth");
@@ -151,7 +166,24 @@ async function check(page) {
   assert.match(await text(".interval"), /21:30/);
   await click(".rank-table summary");
   await page.waitForSelector("#times tbody tr");
-  assert.equal(await page.locator("tbody tr").count(),12);
+  assert.equal(await page.locator("#times tbody tr").count(),12);
+
+  // A game with 12 ties used to hide the national markers under the local squares.
+  await page.selectOption("#fixture","234892");
+  await page.selectOption("#city","Mersin");
+  const checkTies=async()=>assert.equal(await page.evaluate(()=>{
+    for(let i=0;i<12;i++){
+      const boxes=[0,1].map(side=>document.querySelector('[data-marker="'+i+'-'+side+'"]').getBBox());
+      const [a,b]=boxes;
+      if(!a.width || a.x+a.width>=b.x || Math.abs(a.y+a.height/2-b.y-b.height/2)>0.01) return i;
+    }
+    return -1;
+  }),-1);
+  await checkTies();
+  await page.setViewportSize({width:320,height:840});
+  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+  await checkTies();
+  await page.setViewportSize({width:1120,height:900});
 
   // Independently decode every displayed outcome from ranks in the export.
   const checked = await page.evaluate(expectedRates => {
@@ -194,6 +226,7 @@ async function check(page) {
   assert.deepEqual(await deltas(),["+4.03","−2.63","+0.30"]);
   assert.deepEqual(await page.locator("#omission-result strong").allTextContents(),["+3.39","+0.32"]);
   await click("#tr");
+  assert.deepEqual(await page.locator(".city-context td").allTextContents(),contextNumbers.map(s=>s.replace(".",",")));
   await click("#open-example");
   assert.equal(await text("#quick-depth"),"İlk 20’yi göster");
   await click("#quick-depth");

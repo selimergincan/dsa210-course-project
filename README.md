@@ -4,15 +4,23 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 **Fourth in Türkiye, eleventh in İstanbul.** On 15 April, the Fenerbahçe–Ankaragücü hashtag missed İstanbul’s Twitter top ten by a single place.
 
-I followed one match label per game across **21 matches and 12 cities** in the [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW). After kickoff, there were 100 times a label made the national top ten but missed the city’s. **In 56 of those comparisons, the label was still on the city list, just further down.**
+How often did city and national trends disagree around kickoff, and how much depended on where I stopped reading? I tracked one label per game across **21 Fenerbahçe matches and 12 cities** in the [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW).
+
+In 100 of 1,456 comparisons after kickoff, the label made Türkiye’s top ten but missed the city’s. **In 56 of those 100, the city listed the label further down.** Those 100 city–time pairs shared 54 national snapshots.
 
 [Results](#results) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
 
 ![At 21:10 Türkiye ranked #FBvANK fourth. About two minutes earlier İstanbul ranked it eleventh. The top-ten mismatch rate rose in İstanbul and fell across the 12 cities on average.](outputs/matchday.png)
 
-The blue band marks the top ten. Each point represents half an hour. When only one list contains the label at the chosen depth, I count a **mismatch**.
+The blue band marks the top ten. Each half hour contributes one pair of snapshots when both qualify. Nearby symbols are spaced slightly apart to keep both visible. A **mismatch** means just one list contains the label at the chosen depth.
 
 That day, İstanbul’s mismatches rose from **2 of 6** half hours to **4 of 6**. Looking at the full lists, all 12 intervals agreed. İstanbul was the only city where top-ten disagreement rose that day. The average across all cities fell from 22.50% to 9.72%.
+
+## Why this study
+
+I play football. In my [pilot review](outputs/selim_pilot_responses.csv), “Sivas” alone told me too little. Even knowing both teams leaves a problem. Sivasspor hosted Fenerbahçe in the league on 29 April and again in the cup on 3 May. The [fixture calendar](data/fixtures_2023_h1.csv) tells the games apart. The five May games were used to develop the method and stayed out of the main analysis.
+
+[Najafi and colleagues, Fig. 6](https://www.nature.com/articles/s41598-024-58006-w#Fig6) already found distinctive trends in İstanbul. My question concerns **where the same match label sits on two lists around kickoff**. I chose matches from the calendar, kept three whose labels never appeared in the paired lists, and changed the cutoff on the very same observations. [Comparison with 18 studies](PROJE_PROTOKOLU.md)
 
 ## Results
 
@@ -31,6 +39,8 @@ Each row uses the same **2,903 valid comparisons**. We averaged cities equally w
 <details>
 <summary>See all 21 matches and why the denominator matters</summary>
 
+**How much does one game contribute to the 56?** The 19 January match against Rizespor supplied 25 of the 100 mismatches, including 19 labels below tenth place locally. Without that match the fraction is 37/75 (49.3%). The 56/100 describes these pooled pairs. It does not imply a majority in a typical game. [Counts for each match](outputs/headline_by_fixture.csv)
+
 ![Before and after rates for each match. For six matches the top-ten rate rose and the full-list rate fell.](outputs/phase_disagreement.svg)
 
 At the top ten, disagreement rose in 13 matches, fell in four and stayed unchanged in four. Only six matches showed both a top-ten rise and a full-list decline. The median match changed by +2.08 points at the top ten and 0.00 on the full lists. The full-list average of −3.27 points therefore deserves some context. The largest decline alone was −30.56 points against Gaziantep. [All match changes](outputs/depth_by_fixture.csv)
@@ -45,7 +55,7 @@ The match label reached at least one top ten much more often after kickoff. Amon
 
 ![City bars split mismatches into labels below tenth place and labels absent from the archived city list. In İstanbul, 25 were below tenth and 28 were absent.](outputs/city-check.png)
 
-The chart counts comparisons. Several cities can share one national observation. List timestamps also differ. These rankings cannot tell us which city reacted first, where supporters live or whether kickoff caused the change. [All 12 checks](outputs/city_influence.csv)
+**İstanbul differed even on other topics.** After removing the match label, we compared the first nine distinct names remaining on each list. After kickoff, İstanbul shared an average of 3.06 names with Türkiye, compared with 8.15 for the other 11 cities. Some names may still relate to football. These rankings cannot tell us which city reacted first, where supporters live or whether kickoff caused the change. [City checks and limitations](EVIDENCE.md#how-much-does-one-city-matter)
 
 <details>
 <summary>Does the result depend on choosing exactly ten entries?</summary>
@@ -73,15 +83,9 @@ For 66 of the 100 post-kickoff mismatches, the national label was in the top ten
 
 </details>
 
-## Why this study
-
-I play football. When I saw *Sivas* without a date, I could not identify a particular game. *Fenerbahçe – Sivasspor* was different. That distinction helps explain why I tracked a specific label for each game. [My pilot judgments](outputs/selim_pilot_responses.csv)
-
-Earlier research compared [national and city trends](https://doi.org/10.1038/s41598-024-58006-w). Here the fixture calendar fixes the sample, including matches whose label never appeared. Following the same label in the same pair of snapshots lets us separate **ranking below a cutoff** from **absence in the archive**. [Related work and methods](EVIDENCE.md) · [18-study comparison](PROJE_PROTOKOLU.md)
-
 ## Explorer
 
-You can read the study and inspect both charts here on GitHub. For the interactive version in English or Turkish, open `docs/index.html` from a local copy in a browser. All [site files](docs/) work offline.
+The study and figures are readable here on GitHub. For the interactive version in English or Turkish, open `docs/index.html` from a local copy in a browser. All [site files](docs/) work offline.
 
 - Select **See the example**, then **Show top 20**. Both lists now contain `#FBvANK` in the highlighted interval.
 - Under **Findings**, open **How many matches followed both patterns?** Compare all 21 games on a common scale. Select a row to inspect the ranks in the current city.
@@ -90,12 +94,11 @@ You can read the study and inspect both charts here on GitHub. For the interacti
 
 ## Reproduce
 
-The checks below run on the included ranks and tables with Python 3.13. They work offline and require no extra packages.
+From the repository root, use Python 3.13 to verify four saved files and rebuild six outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
 
 ```bash
 python -m unittest discover -s analysis
-python analysis/audit_depth_contrasts.py
-python analysis/audit_cities.py
+python analysis/reproduce.py
 ```
 
 [Full rebuild from raw records and browser tests](EVIDENCE.md#rebuild) · [Frozen analysis plan](outputs/protocol_pre_analysis.md) · [File fingerprints](outputs/pre_analysis_versions.json) · [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)

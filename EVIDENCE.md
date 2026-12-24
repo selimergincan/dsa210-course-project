@@ -4,11 +4,15 @@
 
 The primary question allowed a change in either direction. Did average disagreement in the top ten change between the three hours before kickoff and the three hours starting at kickoff? Each time window is closed on the left and open on the right. The second window includes play and may extend beyond the final whistle. The [saved plan](outputs/protocol_pre_analysis.md) and [analysis code](outputs/run_analysis_pre_analysis.py) document the original choices. A small sample of games involving one team limits generalization.
 
+**Primary estimate.** In each city and game, divide top-ten mismatches by valid half hours in each period. Subtract the earlier rate from the later rate. Average across eligible cities in that game, then across the 21 games. The rate moved from 3.37% to 6.77%. Using the unrounded inputs gives **+3.39 percentage points** (95% match bootstrap interval −0.77 to +8.06). The [independent reconstruction](outputs/primary_audit.json) gives exactly 19/560 as a proportion.
+
+**Decision history.** The [30 November design commit](https://github.com/selimergincan/dsa210-course-project/tree/99c5e1bfc559110a94b75fe92b390a16fe410fed) and [2 December results commit](https://github.com/selimergincan/dsa210-course-project/commit/67ea7d86285b405a468e7fbb598afcb8f2574a96) contain identical fixture and label CSVs and the same primary analysis script. The protocol text evolved. The preserved script matches the earlier version, and the current script changes its figure rendering. This is a dated project record. No external preregistration was made.
+
 ## Why track one label per match?
 
 Selim plays football and chose Fenerbahçe for this study. Given only *Sivas*, he could not tell which match it referred to. He marked *Fenerbahçe - Sivasspor* as match-specific. With city, time and list position hidden, the 11 distinct pilot labels yielded three match-specific judgments, one reference to another sporting branch and seven ambiguous cases. The dates in the response table come from matching the team names to the fixture calendar. We sampled 12 of 26 eligible names from a targeted pool and set aside one spelling variant seen in calibration. The three specific judgments map to two fixtures. Five judgments lack an explicit reason. This one-reader exercise illustrates ambiguity and cannot establish accuracy. The main dictionary stayed fixed. [Selection record](outputs/selim_pilot_blind_audit.metadata.json) · [Pilot responses](outputs/selim_pilot_responses.csv)
 
-During the Gezi Park protests, Varol and colleagues recorded the national top ten and those of 12 Turkish cities every ten minutes. They compared cities by the frequency of their trending topics. The #Secim2023 team later compared national and city trends in the archive we use here. We follow a single match label across the two lists around kickoff. Checking the **same pair of lists** at two depths distinguishes a label below tenth place from one absent from the archived list. [Gezi study, Table 3 and Fig. 3](https://varollab.com/data/publications/files/2014-websci-gezi.pdf) · [#Secim2023 study, Fig. 6](https://doi.org/10.1038/s41598-024-58006-w) · [Comparison with 18 studies](PROJE_PROTOKOLU.md)
+During the Gezi Park protests, [Varol and colleagues, Table 3 and Fig. 3](https://varollab.com/data/publications/files/2014-websci-gezi.pdf) monitored the national and 12 city top tens. In the archive used here, [Najafi and colleagues, Fig. 6](https://www.nature.com/articles/s41598-024-58006-w#Fig6) identified İstanbul, Eskişehir and Diyarbakır as distinctive in their trending topics. This study fixes the dates by the football calendar and checks the **same pair of lists** at different depths. That separates a specific match label ranked below tenth from one absent from that city snapshot. [Comparison with 18 studies](PROJE_PROTOKOLU.md)
 
 ## How the counts are built
 
@@ -25,6 +29,10 @@ Each valid city–time pair falls into one of four cells depending on whether th
 The pre-analysis protocol also specified a descriptive rate among pairs where either first-10 list contained the label. Of 271 label-visible pairs before kickoff, 50 were mismatches (18.5%). After kickoff, 100 of 1,122 label-visible pairs were mismatches (8.9%). This pooled calculation counts raw city–time pairs, so some Turkey snapshots recur across cities. It complements the equal-weight main result but does not replace it.
 
 **What changes below rank ten?** Before kickoff, scanning the full lists added 85 mismatches and resolved 34 others, taking the count from 50 to 101. After kickoff, all 100 top-ten mismatches had the label in Turkey's first ten only. **In 56 of those pairs the city list also carried the label further down.** Scanning the full lists resolved those 56 and added just 9, taking the count from 100 to 53. [Paired observations](outputs/paired_windows.csv) · [Counts by depth](outputs/visibility_by_depth_phase.csv)
+
+**Two different counts happen to equal 53.** There were 53 full-list mismatches across all cities after kickoff. Separately, İstanbul supplied 53 of the 100 top-ten mismatches. Of those 53 İstanbul observations, 25 had a local entry below tenth and 28 had no local entry for that label.
+
+The [headline ledger](outputs/headline_by_fixture.csv) traces the 100 top-ten mismatches to 16 fixtures and 54 distinct national snapshots. The remaining five fixtures had no post-kickoff mismatch, so their conditional shares are undefined. Keeping all 21 games, the raw fraction is 56/100. Omitting each game in turn gives 49.3% to 61.1%. Leaving out 19 January gives the low end, (56 − 19)/(100 − 25). This is a descriptive check on the headline count, separate from the test of the equally weighted change.
 
 <details>
 <summary>What if both lists stop at the same rank?</summary>
@@ -91,6 +99,19 @@ There were 125 distinct national snapshots in each phase. The 50 pre-kickoff mis
 
 Collection order also varied by city. İstanbul came first in 108/121 post-kickoff pairs, including 45/53 mismatches. İzmir came first in 103/122 pairs and recorded four mismatches in total. This timing limits any attempt to infer geographic diffusion or fan behavior. [City and timing checks](outputs/city_influence.csv) · [Code](analysis/audit_cities.py)
 
+### How much else did the two lists share?
+
+We examined this after seeing the İstanbul result. We removed each fixture’s chosen label on both sides of each valid pair. We then took the first nine distinct, nonempty normalized names in the original order and counted the size of the intersection. Nine keeps the comparison equal when one of the first ten entries is the match label. In 84 of 3,153 distinct snapshots we needed to read past the tenth entry to obtain nine other names.
+
+| Mean shared names out of nine | Before | From kickoff |
+|---|---:|---:|
+| İstanbul and Türkiye | 5.76 | 3.06 |
+| Other 11 cities and Türkiye, averaged equally | 7.80 | 8.15 |
+
+The table averages valid slots within each city and match, then weights matches equally. Other names can still refer to the match. İstanbul differed in the composition of its lists even outside the chosen label, so a football-specific explanation would go beyond these observations. [City results](outputs/list_context_by_city.csv) · [Calculation](analysis/audit_context.py)
+
+**Repeated entries.** The primary cutoff uses the first ten positions as returned. Of 3,153 distinct snapshots, 112 included a repeated normalized name in those positions. In a separate check, we kept the match label eligible and read until we had ten distinct nonempty normalized names. This changed none of the 2,903 top-ten classifications.
+
 ## Timing check
 
 The original comparison pairs the city with one national snapshot. As an exploratory diagnostic, we went back to the national archives. For **every valid city record** we took the nearest national observations strictly before and after it. Each had to be in the original half hour, within ten minutes of the city observation and at least ten entries long. One of these can be the original national observation. The two records therefore provide context rather than independent replication.
@@ -113,12 +134,21 @@ Across all cities, changes ranged from +1.83 points at rank 15 to +7.08 at rank 
 
 ## Rebuild
 
-**Offline verification.** The [short commands](README.md#reproduce) use only Python’s standard library and the committed [paired records](outputs/paired_windows.csv), [city summaries](outputs/visibility_by_city_fixture_phase.csv), [rank export](docs/data.js) and reference tables. They reconstruct all city exclusions, the 33-cutoff profile, five depth estimates and two matched contrasts. They cannot verify the selection of observations from raw archives.
+**Offline verification.** The [short commands](README.md#reproduce) use only Python’s standard library and the committed [paired records](outputs/paired_windows.csv), [city summaries](outputs/visibility_by_city_fixture_phase.csv), [rank export](docs/data.js) and reference tables. The [runner](analysis/reproduce.py) checks the four saved fingerprints and rebuilds six files in temporary storage. These cover the headline counts, city exclusions, 33 cutoffs, five depth estimates and two matched contrasts. Raw snapshot selection and other trend names require the full check.
 
-**Full verification.** From the repository root, use Python 3.13 (the audit ran with 3.13.16). The scripts below use the standard library. Downloaded archives stay in the ignored data/raw directory. The downloader checks each file against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page, check [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Verified files are reused.
+**Full verification.** From the repository root, use Python 3.13 and Node.js. The downloader checks each archive against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page, check [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Skip the first command if all 78 archives are already in `data/raw/`.
 
 ```bash
 python analysis/download_data.py
+python analysis/reproduce.py --raw
+```
+
+<details>
+<summary>Individual rebuild steps for inspecting or updating outputs</summary>
+
+These commands write to the working copy. The full verification command above works in temporary storage.
+
+```bash
 python analysis/verify_data.py
 python -m unittest discover -s analysis
 python analysis/preflight_coverage.py
@@ -128,12 +158,16 @@ python analysis/audit_equal_depth.py
 python analysis/build_explorer_data.py
 python analysis/audit_depth_contrasts.py
 python analysis/audit_cities.py
+python analysis/audit_context.py
 python analysis/audit_timing.py
 python analysis/audit_primary.py
 python analysis/prepare_pilot_blind_audit.py
+node analysis/audit_label_source_timing.cjs
 ```
 
-To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. The supplementary, post hoc label-source timing audit uses Node.js's standard library and can be reproduced after the Python analysis with `node analysis/audit_label_source_timing.cjs`.
+</details>
+
+To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. The source-timing script rechecks selected records with the alternative labels. It does not re-fetch news articles.
 
 The [explorer export](analysis/build_explorer_data.py) reads ranks from the paired archive timestamps and checks the outcomes and weighted rates against the analysis CSVs. The optional [browser checks](analysis/check_explorer.cjs) use Node.js, Playwright and Chrome. Run `node analysis/check_explorer.cjs` to exercise the offline interface or append `--preview` to regenerate the three GitHub figures. Set `BROWSER_CHANNEL=msedge` to use Edge instead. [Artwork and font credits](docs/assets/credits.md)
 
@@ -141,4 +175,4 @@ The independent audit reconstructs the primary estimate directly from the raw sn
 
 The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
 
-**Reproduction record, 24 December 2026.** In a clean copy we verified the four saved file fingerprints, validated the 78 local archives and ran 39 Python tests. We removed the derived tables, plot and site data from the copy and regenerated 26 files, including the source-timing audit. All matched after normalizing line endings. The count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshot previews. Retrieving a fresh archive from Harvard was unavailable during this run.
+**Reproduction record, 24 December 2026.** We verified the four saved file fingerprints, validated the 78 local archives and ran 47 Python tests. Starting with the local archives, the runner regenerated 31 files in temporary storage. All matched after normalizing line endings. The count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshot previews. The full check used previously downloaded archives.
