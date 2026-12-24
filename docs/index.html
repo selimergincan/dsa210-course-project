@@ -52,13 +52,26 @@
       <div class="wrap">
         <div class="eyebrow"><i></i><span data-tr="Fenerbahçe · Twitter gündemi · 2023">Fenerbahçe · Twitter trends · 2023</span></div>
         <h1><span data-tr="İLK 10’UN">BEYOND THE</span><br><em data-tr="ÖTESİNDE">TOP TEN</em></h1>
-        <p data-tr="Aynı maç etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. Yalnızca ilk 10’a baksaydın hangi şehirde maçı kaçırırdın?">The same match hashtag ranked 4th in Türkiye and 11th in İstanbul. Would a top-ten reader see it in both places?</p>
+        <p data-tr="Fenerbahçe–Ankaragücü etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. İlk 10’a bakan biri İstanbul’da maçı tek sıra farkla kaçırırdı.">The Fenerbahçe–Ankaragücü hashtag ranked 4th in Türkiye and 11th in İstanbul. Scan just the top ten and you miss it in İstanbul by one place.</p>
         <div class="actions">
-          <a class="primary" href="#explorer"><span data-tr="Maçları incele">Explore matches</span><svg><use href="#down"/></svg></a>
-          <a class="ghost" href="#findings"><span data-tr="Bulgulara git">View findings</span><svg><use href="#next"/></svg></a>
+          <a class="primary" id="open-example" href="#explorer"><span data-tr="Örneği gör">See the example</span><svg><use href="#down"/></svg></a>
+          <a class="ghost" href="#findings"><span data-tr="Ana bulgular">Key findings</span><svg><use href="#next"/></svg></a>
         </div>
       </div>
     </section>
+    <div class="story" id="story">
+      <div class="wrap story-grid">
+        <div>
+          <div class="eyebrow"><i></i><span data-tr="21 maç · 12 şehir · Başlama anından sonraki 3 saat">21 matches · 12 cities · 3 hours from kickoff</span></div>
+          <h2 data-tr="İlk 10’un altında ne vardı?">What did the top ten hide?</h2>
+          <p data-tr="100 karşılaştırmada maç etiketi Türkiye’de ilk 10’a girdi, şehirde giremedi. Bunların 56’sında etiket şehir listesinde daha aşağıdaydı.">In 100 comparisons, the match label made Türkiye’s top ten but missed the city’s. In 56 of those cases, the label appeared further down the city list.</p>
+        </div>
+        <div>
+          <div id="story-grid" aria-hidden="true"></div>
+          <div class="story-key"><span><b id="below-count"></b> <span data-tr="10. sıranın altında">below rank 10</span></span><span><b id="absent-count"></b> <span data-tr="şehir listesinde yok">absent from the city list</span></span></div>
+        </div>
+      </div>
+    </div>
     <noscript><p class="wrap">Enable JavaScript for the explorer or <a href="https://github.com/selimergincan/dsa210-course-project#readme">read the full study on GitHub</a>.</p></noscript>
     <section id="explorer" class="wrap chapter">
       <div class="chapter-head">
@@ -94,6 +107,7 @@
             </div>
             <div id="chart" role="group" aria-labelledby="chart-title"></div>
             <div id="selection"></div>
+            <div id="quick-check" hidden><span id="quick-note" aria-live="polite"></span><button id="quick-depth"></button></div>
             <div class="axis-note" id="plot-help"></div>
             <div id="phase-counts" aria-live="polite"></div>
           </div>
@@ -129,18 +143,21 @@
         <p class="intro" data-tr="Etiket yalnız bir listede yer alıyorsa o çifti uyumsuz saydık. Maç başladıktan sonra ilk 10’daki ortalama uyuşmazlık 3,39 yüzde puanı arttı. Bu tahmin küçük bir düşüşle de uyumlu. Her çifti aynı uzunlukta okuyunca tam listelerdeki düşüş sıfıra yaklaştı.">A mismatch means that only one list contained the match label. The average top-ten rate rose by 3.39 percentage points after kickoff, though a small decrease is also plausible. When we compared equally long lists, the full-list decline nearly disappeared.</p>
         <div class="results">
           <div class="results-header"><h3 data-tr="Ortalama uyuşmazlık oranı">Mean mismatch rate</h3>
-            <div class="segments" id="spelling"><button aria-pressed="true" data-tr="Özgün yazım">Original spelling</button><button aria-pressed="false" data-tr="I ve İ eşdeğer">Merge I and İ</button></div>
+            <details id="spelling-check">
+              <summary data-tr="Yazım kuralını dene">Test the spelling rule</summary>
+              <p data-tr="İstanbulspor maçının etiketi kaynakta #FBvİST, arşivde #FBvIST. İki harfi aynı sayarsak aşağıdaki oranlar nasıl değişir?">The source used #FBvİST and the archive used #FBvIST. What changes if we treat the two letters as equivalent?</p>
+              <div class="segments" id="spelling"><button aria-pressed="true" data-tr="Özgün yazım">Original spelling</button><button aria-pressed="false" data-tr="I ve İ eşdeğer">Merge I and İ</button></div>
+            </details>
           </div>
           <div class="bar-legend"><span data-tr="Önceki 3 saat">3 hours before</span><span data-tr="Sonraki 3 saat">3 hours from kickoff</span></div>
           <div id="rates" aria-live="polite"></div>
           <p class="rate-note" id="rate-note"></p>
         </div>
         <div class="takeaways">
-          <article><strong>56<span>/100</span></strong><p data-tr="Maç başladıktan sonra ilk 10’da yalnızca Türkiye listesinde görünen 100 etiket eşleşmesinin 56’sında, aynı etiket şehrin listesinde daha aşağıda yer aldı.">Of 100 post-kickoff pairs with the label only in Türkiye’s top ten, 56 had the same label further down the city list.</p></article>
           <article><strong data-tr="%67,6">67.6%</strong><p data-tr="2.903 çiftin 1.962’sinde listeler farklı uzunluktaydı. Bir liste 49’da biterse 50. sırada hangi başlığın olacağını bilemeyiz.">The lists had different lengths in 1,962 of 2,903 pairs. If one ends at 49, we can’t see what would have occupied rank 50.</p></article>
           <article><strong data-tr="−0,77 … +8,06">−0.77 … +8.06</strong><p data-tr="İlk 10’daki ortalama değişimin %95 güven aralığı (yüzde puanı) sıfırı içeriyor. Bu örneklemde artışın yönü kesin değil.">The 95% interval for the mean top-ten change, in percentage points, includes zero. The data also allow for a small decrease.</p></article>
         </div>
-        <p class="scope" data-tr="Bu üç bulgu özgün yazım kuralına aittir. Sıralamalar taraftar sayısını ölçmez. Karşılaştırmadan nedensel sonuç çıkarmıyoruz.">These three figures use the original spelling rule. Rankings do not measure the size of a fan base or establish a causal effect.</p>
+        <p class="scope" data-tr="Bu bulgular özgün yazım kuralına aittir. Sıralamalar taraftar sayısını ölçmez ve farkın nedenini açıklamaz.">These figures use the original spelling rule. Rankings cannot tell us how many fans a team has or why the lists differ.</p>
         <details class="conditional" id="games">
           <summary><span data-tr="21 maçın kaçında iki sonuç da görüldü?">How many matches followed both patterns?</span><svg><use href="#plus"/></svg></summary>
           <p id="game-summary"></p>

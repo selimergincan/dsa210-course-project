@@ -232,6 +232,13 @@
     const s = series()[slot];
     timingCheck(s);
     const valid = Array.isArray(s);
+    const canCompare=valid && ["10","20"].includes(depth) &&
+      outcome(s,"10")==="country_only" && outcome(s,"20")==="both";
+    $("quick-check").hidden=!canCompare;
+    if(canCompare) {
+      $("quick-note").textContent="Türkiye #"+s[0]+" · "+cityName(city)+" #"+s[1];
+      $("quick-depth").textContent=depth==="10"?t("Show top 20","İlk 20’yi göster"):t("Back to top 10","İlk 10’a dön");
+    }
     const rank = side => {
       const value = s[side];
       return `<div class="series"><div><span class="series-name ${side?"local":""}">${side ? cityName(city) : "Türkiye"}</span>
@@ -328,6 +335,9 @@
       : t("Each city has equal weight within its match. Each match has equal weight overall. We calculated changes before rounding. Equal length stops both lists at the last rank they share in each pair.",
       "Her maçta şehirlere, genel ortalamada maçlara eşit ağırlık verdik. Farkları yuvarlamadan önce hesapladık. Eşit uzunlukta her çiftin kısa listesinin bittiği sırada durduk.");
     all("#spelling button").forEach((b,i)=>b.setAttribute("aria-pressed",!!i===fold));
+    $("spelling-check").querySelector("summary").textContent=fold
+      ? t("I and İ merged · Change rule","I ve İ birleştirildi · Kuralı değiştir")
+      : t("Test the spelling rule","Yazım kuralını dene");
   }
 
   function renderGames() {
@@ -417,6 +427,11 @@
     return {key,delta,n:post.length,hits:mismatches.length,below};
   }).sort((a,b)=>b.hits-a.hits);
 
+  const belowCount=cityStats.reduce((sum,c)=>sum+c.below,0);
+  const mismatchCount=cityStats.reduce((sum,c)=>sum+c.hits,0);
+  $("below-count").textContent=belowCount;
+  $("absent-count").textContent=mismatchCount-belowCount;
+  $("story-grid").innerHTML="<i></i>".repeat(belowCount)+"<i class='absent'></i>".repeat(mismatchCount-belowCount);
   function selectOmission(key) {
     omitted = key;
     $("profile-city").value=key;
@@ -517,6 +532,16 @@
   });
 
   $("tr").onclick=()=>language(true);
+  $("open-example").onclick=e=>{
+    e.preventDefault();
+    [id,city,slot,depth]=examples[2];
+    renderMatch();
+    showPlot();
+  };
+  $("quick-depth").onclick=()=>{
+    depth=depth==="10"?"20":"10";
+    renderMatch();
+  };
   $("en").onclick=()=>language(false);
   $("fixture").onchange=e=>{id=e.target.value;renderMatch();};
   $("city").onchange=e=>{city=e.target.value;renderMatch();};

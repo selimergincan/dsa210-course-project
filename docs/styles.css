@@ -51,6 +51,25 @@ h1 em{font-style:normal;color:var(--gold)}
 .primary svg,.ghost svg{width:18px;stroke-width:2.1}
 .ghost{gap:10px}
 .chapter{padding-block:64px}
+.story{background:white;border-bottom:1px solid var(--line)}
+.story-grid{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:7%;padding-block:36px}
+.story .eyebrow{font-size:11px;letter-spacing:1px}
+.story h2{margin:12px 0 8px;font-size:clamp(24px,2.4vw,34px)}
+.story p{color:#41506a;line-height:1.55;text-wrap:pretty}
+#story-grid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+#story-grid i{background:#305fae;height:clamp(10px,1.05vw,16px);border-radius:2px}
+#story-grid i.absent{background:#ecae16}
+.story-key{margin-top:13px;display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.35}
+.story-key>span{display:flex;align-items:center;gap:7px}
+.story-key b{font:400 27px Anton,sans-serif;color:#305fae}
+.story-key>span+span b{color:#925300}
+@media(max-width:800px){
+  .story-grid{grid-template-columns:1fr;gap:18px;padding-block:26px}
+  .story p{font-size:15px}
+  .story .eyebrow{font-size:10px;letter-spacing:.65px}
+  #story-grid{gap:3px}
+  .story-key{font-size:13px;margin-top:10px}
+}
 #explorer{padding-top:45px}
 h2{font-size:clamp(32px,2.7vw,42px);letter-spacing:-.045em;font-weight:800;line-height:1.16}
 h3{font-size:20px;line-height:1.35;letter-spacing:-.028em}
@@ -89,6 +108,12 @@ h3{font-size:20px;line-height:1.35;letter-spacing:-.028em}
 #chart .slot{position:absolute;top:28px;bottom:22px;opacity:0;outline-offset:-2px;outline-width:2px}
 #chart .slot:focus-visible{opacity:1}
 #selection{display:none}
+#quick-check:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin:8px 0 12px;padding:7px 12px;background:#edf4ff;border-left:3px solid #305fae;font-size:14px;font-weight:650}
+#quick-depth{color:#184b99;font-weight:750;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#spelling-check summary{padding:8px 0;color:#c7d7f0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#spelling-check[open]{width:100%}
+#spelling-check p{max-width:640px;margin:4px 0 12px;color:#dce5f2;font-size:14px}
+#spelling-check .segments{width:min(100%,360px)}
 #phase-counts{display:grid;grid-template-columns:1fr 22% 25%;gap:6px 12px;font-size:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 #phase-counts>:nth-child(3n+2),#phase-counts>:nth-child(3n){text-align:right}
 #phase-counts span:nth-child(-n+3),#phase-counts small{color:var(--muted)}
@@ -240,7 +265,7 @@ button.game-row:hover,button.game-row:focus-visible{background:#193659}
 #omission-result strong{font:400 40px/1.3 Anton,sans-serif;font-variant-numeric:tabular-nums}
 #omission-result>div:last-child{color:#2759ab}
 #omission-result svg{width:24px;height:24px;margin-top:22px}
-.takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin:34px 0 28px}
+.takeaways{display:grid;grid-template-columns:repeat(2,1fr);gap:6%;margin:34px 0 28px}
 .takeaways strong{font:400 44px/1.3 Anton,sans-serif;color:var(--gold)}
 .takeaways strong span{color:#acbad3;font-size:.62em}
 .takeaways p{font-size:16px;color:#eef2fa;margin-top:10px}
@@ -417,6 +442,8 @@ footer a{white-space:nowrap}
 }
 /* The GitHub figure uses this same print layout with the opening selection. */
 @media print{
+  #quick-check:not([hidden]),#spelling-check{display:none}
+  .story{display:none}
   :root{--header:0px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   body{background:white}
   .wrap{width:94%}

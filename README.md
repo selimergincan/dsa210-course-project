@@ -2,21 +2,21 @@
 
 Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
-**Fourth in Türkiye, eleventh in İstanbul.** Was the match trending in both places? A glance at Twitter’s top ten gives one answer. One more line gives another.
+**Fourth in Türkiye, eleventh in İstanbul.** On 15 April, the Fenerbahçe–Ankaragücü hashtag missed İstanbul’s Twitter top ten by a single place.
 
-I tracked one label per Fenerbahçe match across 21 games and 12 cities in the lab’s [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW). After kickoff, 100 comparisons showed the label in the national top ten alone. **In 56 of them, the city also listed it further down.** Across all valid pairs, the estimated rise in top-ten disagreement was **3.39 percentage points**, with a 95% interval spanning zero.
+I followed one match label per game across **21 matches and 12 cities** in the [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW). After kickoff, there were 100 times a label made the national top ten but missed the city’s. **In 56 of those comparisons, the label was still on the city list, just further down.**
 
-[Results](#results) · [City check](#city-check) · [Methods and evidence](EVIDENCE.md) · [Türkçe](PROJE_PROTOKOLU.md) · [Explorer](#explorer) · [Reproduce](#reproduce)
+[Results](#results) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
 
 ![At 21:10 Türkiye ranked #FBvANK fourth. About two minutes earlier İstanbul ranked it eleventh. The top-ten mismatch rate rose in İstanbul and fell across the 12 cities on average.](outputs/matchday.png)
 
-On 15 April, Fenerbahçe played Ankaragücü. Each point above represents a half hour. The blue band marks the top ten. A **mismatch** occurs when just one list contains it at the chosen depth. In İstanbul, mismatches rose from **2/6 to 4/6**. Looking at both full lists, all 12 intervals agreed.
+The blue band marks the top ten. Each point represents half an hour. When only one list contains the label at the chosen depth, I count a **mismatch**.
 
-This example shows what a cutoff can hide. Only İstanbul recorded an increase that day. The average across all 12 cities **fell from 22.50% to 9.72%**.
+That day, İstanbul’s mismatches rose from **2 of 6** half hours to **4 of 6**. Looking at the full lists, all 12 intervals agreed. İstanbul was the only city where top-ten disagreement rose that day. The average across all cities fell from 22.50% to 9.72%.
 
 ## Results
 
-How often did a city and Türkiye disagree in the three hours before kickoff compared with the three hours starting at kickoff?
+Across 21 games, top-ten disagreement rose by **3.39 percentage points** on average. The 95% interval includes zero, so a small decrease is also plausible. We compared the three hours before kickoff with the three hours starting at kickoff.
 
 | Entries examined | Before | From kickoff | Change in percentage points | 95% interval |
 |---|---:|---:|---:|---:|
@@ -83,7 +83,7 @@ Earlier research compared [national and city trends](https://doi.org/10.1038/s41
 
 You can read the study and inspect both charts here on GitHub. For the interactive version in English or Turkish, open `docs/index.html` from a local copy in a browser. All [site files](docs/) work offline.
 
-- On **15 April**, switch to **Top 20**. Both lists now contain `#FBvANK` in the highlighted interval.
+- Select **See the example**, then **Show top 20**. Both lists now contain `#FBvANK` in the highlighted interval.
 - Under **Findings**, open **How many matches followed both patterns?** Compare all 21 games on a common scale. Select a row to inspect the ranks in the current city.
 - Try **#GFKvFB** with **Full lists** and **Equal length**. Inspect the two timestamps and list lengths.
 - In **Findings**, try the İstanbulspor spelling check. Then select any city in the bar chart to omit it. The city check always uses the original top ten.

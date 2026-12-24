@@ -50,6 +50,14 @@ async function check(page) {
     await page.locator("#profile").screenshot({path:path.resolve(__dirname,"../outputs/cutoffs.png")});
     await page.emulateMedia({media:"screen"});
   }
+  assert.equal(await page.locator("#story-grid i").count(),100);
+  assert.equal(await page.locator("#story-grid i.absent").count(),44);
+  await click("#open-example");
+  assert.equal(await text("#quick-note"),"Türkiye #4 · İstanbul #11");
+  await click("#quick-depth");
+  assert.equal(await text(".status strong"),"Both lists");
+  await click("#quick-depth");
+  assert.equal(await text(".status strong"),"Türkiye only");
   const timing = await page.evaluate(()=>window.MATCH_TIMING);
   assert.equal(Object.keys(timing).length,2903);
   const counts={confirmed:0, different:0, unavailable:0};
@@ -181,10 +189,16 @@ async function check(page) {
   assert.equal(await page.locator(".empty-plot").isVisible(),true);
   await page.selectOption("#fixture","2037607");
   assert.match(await text("#times"),/Next day/);
+  await click("#spelling-check summary");
   await click("#spelling button:last-child");
   assert.deepEqual(await deltas(),["+4.03","−2.63","+0.30"]);
   assert.deepEqual(await page.locator("#omission-result strong").allTextContents(),["+3.39","+0.32"]);
   await click("#tr");
+  await click("#open-example");
+  assert.equal(await text("#quick-depth"),"İlk 20’yi göster");
+  await click("#quick-depth");
+  assert.equal(await text("#quick-depth"),"İlk 10’a dön");
+  await page.selectOption("#fixture","2037607");
   assert.match(await text("#contrast"),/\+6,66.*\+0,58.*\+13,66/);
   assert.deepEqual(await deltas(),["+4,03","−2,63","+0,30"]);
   assert.deepEqual(await page.locator("#omission-result strong").allTextContents(),["+3,39","+0,32"]);
