@@ -202,8 +202,10 @@
         " Yakın işaretler okunabilmesi için yan yana çizildi. Aralarındaki yatay fark süre göstermez.");
     if (depth==="pair_min") hint = t("Equal length stops each pair at its shorter list. ","Eşit uzunluk her çifti kısa listenin son sırasında keser. ") + hint;
     if (rows.some(s=>Array.isArray(s) && (!s[0] || !s[1])))
-      hint += t(" Marks below 50 mean absent from the list."," 50’nin altındaki işaretler etiketi içermeyen listeleri gösterir.");
-    if (rows.some(s=>!Array.isArray(s))) hint += t(" Hatched gaps are excluded."," Taralı aralıklar hesap dışı.");
+      hint += t(" Markers below rank 50 mean the label was absent from that list. They have no rank.",
+        " 50. sıranın altında çizilen işaretler etiketin listede olmadığını gösterir. Bunlar bir sıra değeri taşımaz.");
+    if (rows.some(s=>!Array.isArray(s))) hint += t(" Hatched intervals lack a usable pair of snapshots and are excluded.",
+      " Taralı aralıklarda kullanılabilir kayıt çifti yoktur. Bu aralıklar hesap dışıdır.");
     $("plot-help").textContent = hint;
   }
 
