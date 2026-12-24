@@ -59,6 +59,27 @@ def summarize(rows):
     return summaries
 
 
+def cutoff_profile(fixtures):
+    """Hold rows fixed at every shared cutoff. Rates are in percentage points."""
+    cities = sorted(fixtures[0]["series"])
+    maximum = min(min(s[2:4]) for f in fixtures for seq in f["series"].values()
+                  for s in seq if isinstance(s, list))
+    rows = []
+    for k in range(1, maximum + 1):
+        phases = []
+        for start in (0, 6):
+            phases.append({city: 100 * mean(
+                mean(outcome(s, k).endswith("_only") for s in f["series"][city][start:start + 6]
+                     if isinstance(s, list)) for f in fixtures) for city in cities})
+        pre, post = phases
+        changes = {c: post[c] - pre[c] for c in cities}
+        rows.append(dict(cutoff=k, pre_pct=mean(pre.values()), post_pct=mean(post.values()),
+                         change_pp=mean(changes.values()), **{
+                             "without_" + c: mean(changes[j] for j in cities if j != c)
+                             for c in cities}))
+    return rows
+
+
 def main():
     source = OUTPUT.read_text(encoding="utf-8").strip()
     check(source.startswith("window.MATCH_DATA = ") and source.endswith(";"), "Unexpected export")
@@ -84,6 +105,13 @@ def main():
     for field, ref in (("mean_change_pp", "mean_difference"), ("ci95_low_pp", "bootstrap_95_low"),
                        ("ci95_high_pp", "bootstrap_95_high")):
         within_roundoff(top[field] / 100, primary[ref], f"Primary result changed for {ref}")
+    profile = cutoff_profile(fixtures)
+    check(len(profile) == 33, "Shared depth changed")
+    for row in summaries:
+        if row["measure"].isdigit():
+            within_roundoff(profile[int(row["measure"])-1]["change_pp"], row["mean_change_pp"],
+                            "Cutoff profile disagrees with paired estimate")
+    write_csv(OUT / "cutoff_profile.csv", profile)
     write_csv(OUT / "depth_by_fixture.csv", rows)
     write_csv(OUT / "depth_contrasts.csv", summaries)
     # A small separate file lets the offline explorer display uncertainty without

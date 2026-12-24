@@ -1,9 +1,18 @@
 import unittest
 
-from audit_depth_contrasts import fixture_rows, phase_values, summarize
+from audit_depth_contrasts import cutoff_profile, fixture_rows, phase_values, summarize
 
 
 class DepthContrastTests(unittest.TestCase):
+    def test_profile_holds_missing_slots_and_city_weights_fixed(self):
+        absent = [0, 0, 4, 5]
+        series = {"A": [absent]*6 + [[2, 4, 4, 5]]*4 + ["gap", "missing"],
+                  "B": [absent]*12}
+        rows = cutoff_profile([{"series": series}])
+        self.assertEqual([r["change_pp"] for r in rows], [0, 50, 50, 0])
+        self.assertEqual(rows[1]["without_A"], 0)
+        self.assertEqual(rows[1]["without_B"], 100)
+
     def test_shared_pairs_equal_city_weights_and_contrast_signs(self):
         both = [4, 7, 50, 50]
         boundary = [4, 11, 50, 50]

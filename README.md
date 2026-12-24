@@ -47,6 +47,17 @@ The match label reached at least one top ten much more often after kickoff. Amon
 
 The chart counts comparisons. Several cities can share one national observation. List timestamps also differ. These rankings cannot tell us which city reacted first, where supporters live or whether kickoff caused the change. [All 12 checks](outputs/city_influence.csv)
 
+<details>
+<summary>Does the result depend on choosing exactly ten entries?</summary>
+
+Every list had at least 33 entries. With all 12 cities, the estimated change was positive at every fixed cutoff from 1 to 33. Only the omission of İstanbul produced any negative estimates, at ranks 7–9 and 14–15. The estimates reuse the same observations. This exploratory check cannot establish 33 independent effects.
+
+![The blue line stays above zero at every shared cutoff. The dashed line for the other 11 cities dips below zero near ranks 8 and 15.](outputs/cutoffs.png)
+
+In the explorer, choose a city under **Cities** and move the slider. [All 33 cutoffs and 12 city exclusions](outputs/cutoff_profile.csv)
+
+</details>
+
 ## Why this study
 
 I play football. When I saw *Sivas* without a date, I could not identify a particular game. *Fenerbahçe – Sivasspor* was different. That distinction helps explain why I tracked a specific label for each game. [My pilot judgments](outputs/selim_pilot_responses.csv)

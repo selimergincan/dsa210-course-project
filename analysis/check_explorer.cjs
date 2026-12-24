@@ -45,14 +45,26 @@ async function check(page) {
     const {y} = await page.locator("#findings").boundingBox();
     await page.screenshot({path:path.resolve(__dirname,"../outputs/matchday.png"),
       clip:{x:0,y:0,width:1120,height:Math.floor(y)}});
-    await page.locator("#city-check").screenshot({path:path.resolve(__dirname,"../outputs/city-check.png")});
+    await page.locator("#city-check").screenshot({path:path.resolve(__dirname,"../outputs/city-check.png"),
+      style:"#profile{display:none!important}"});
+    await page.locator("#profile").screenshot({path:path.resolve(__dirname,"../outputs/cutoffs.png")});
     await page.emulateMedia({media:"screen"});
   }
   const cityReport = report("city_influence.csv");
+  const profile = report("cutoff_profile.csv");
+  assert.equal(profile.length,33);
   assert.equal(cityReport.length,12);
   for(const row of cityReport) {
     const btn = '[data-omit="'+row.city+'"]';
     await click(btn);
+    const curves=await page.locator("#profile-lines polyline").evaluateAll(lines=>
+      lines.map(line=>Array.from(line.points,point=>8-point.y/24)));
+    assert.equal(curves.length,2);
+    for(const [i,record] of profile.entries()){
+      assert.ok(Math.abs(curves[0][i]-record.change_pp)<1e-5);
+      assert.ok(Math.abs(curves[1][i]-record["without_"+row.city])<1e-5);
+      assert.ok(curves.every(c=>c[i]>=-2 && c[i]<=8));
+    }
     const change=(+row.without_city_change_pp).toFixed(2);
     assert.equal(await text("#omission-result div:last-child strong"),"+"+change);
     assert.equal(await text(btn+" b"),row.post_mismatches);
@@ -60,6 +72,15 @@ async function check(page) {
     assert.deepEqual(parts,[+row.post_city_below_10,row.post_mismatches-row.post_city_below_10]);
   }
   await click('[data-omit="Istanbul"]');
+  assert.equal(await page.inputValue("#profile-city"),"Istanbul");
+  await page.selectOption("#profile-city","Ankara");
+  assert.equal(await page.getAttribute('[data-omit="Ankara"]',"aria-pressed"),"true");
+  await page.selectOption("#profile-city","Istanbul");
+  await page.focus("#profile-range");
+  await page.keyboard.press("ArrowLeft");
+  assert.match(await text("#profile-key"),/2.78.*−0.60/s);
+  await page.keyboard.press("ArrowRight");
+  assert.match(await text("#profile-key"),/3.39.*0.32/s);
   await click("#games summary");
   assert.equal(await page.locator("[data-game]").count(),21);
   assert.equal(await page.locator("[data-game] b").count(),6);

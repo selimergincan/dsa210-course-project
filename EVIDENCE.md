@@ -91,9 +91,15 @@ There were 125 distinct national snapshots in each phase. The 50 pre-kickoff mis
 
 Collection order also varied by city. İstanbul came first in 108/121 post-kickoff pairs, including 45/53 mismatches. İzmir came first in 103/122 pairs and recorded four mismatches in total. This timing limits any attempt to infer geographic diffusion or fan behavior. [City and timing checks](outputs/city_influence.csv) · [Code](analysis/audit_cities.py)
 
+## Moving the rank cutoff
+
+We added a [cutoff profile](outputs/cutoff_profile.csv) after examining the full-list and city results. At each rank from 1 through 33, both lists stop at that rank. All 2,903 pairs remain eligible. For each city we average the 21 within-match changes, then average the included cities. This gives the same weights as averaging cities first because all cities qualified in every match. The browser computes these curves from ranks and checks them against the Python export in the test suite.
+
+Across all cities, changes ranged from +1.83 points at rank 15 to +7.08 at rank 1. Excluding İstanbul, rank 9 gave −0.60 and rank 10 gave +0.32. No other single omission yielded a negative estimate at any shared fixed cutoff. These nested comparisons share observations and have no simultaneous confidence band. The estimates say nothing about a common cutoff above 33, where keeping every pair becomes impossible.
+
 ## Rebuild
 
-**Offline verification.** The [short commands](README.md#reproduce) use only Python’s standard library and the committed [paired records](outputs/paired_windows.csv), [city summaries](outputs/visibility_by_city_fixture_phase.csv), [rank export](docs/data.js) and reference tables. They reconstruct all city exclusions, five depth estimates and two matched contrasts. They cannot verify the selection of observations from raw archives.
+**Offline verification.** The [short commands](README.md#reproduce) use only Python’s standard library and the committed [paired records](outputs/paired_windows.csv), [city summaries](outputs/visibility_by_city_fixture_phase.csv), [rank export](docs/data.js) and reference tables. They reconstruct all city exclusions, the 33-cutoff profile, five depth estimates and two matched contrasts. They cannot verify the selection of observations from raw archives.
 
 **Full verification.** From the repository root, use Python 3.13 (the audit ran with 3.13.16). The scripts below use the standard library. Downloaded archives stay in the ignored data/raw directory. The downloader checks each file against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page, check [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Verified files are reused.
 
@@ -114,7 +120,7 @@ python analysis/prepare_pilot_blind_audit.py
 
 To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. The supplementary, post hoc label-source timing audit uses Node.js's standard library and can be reproduced after the Python analysis with `node analysis/audit_label_source_timing.cjs`.
 
-The [explorer export](analysis/build_explorer_data.py) reads ranks from the paired archive timestamps and checks the outcomes and weighted rates against the analysis CSVs. The optional [browser checks](analysis/check_explorer.cjs) use Node.js, Playwright and Chrome. Run `node analysis/check_explorer.cjs` to exercise the offline interface or append `--preview` to regenerate the two GitHub figures. Set `BROWSER_CHANNEL=msedge` to use Edge instead. [Artwork and font credits](docs/assets/credits.md)
+The [explorer export](analysis/build_explorer_data.py) reads ranks from the paired archive timestamps and checks the outcomes and weighted rates against the analysis CSVs. The optional [browser checks](analysis/check_explorer.cjs) use Node.js, Playwright and Chrome. Run `node analysis/check_explorer.cjs` to exercise the offline interface or append `--preview` to regenerate the three GitHub figures. Set `BROWSER_CHANNEL=msedge` to use Edge instead. [Artwork and font credits](docs/assets/credits.md)
 
 The independent audit reconstructs the primary estimate directly from the raw snapshots. For the earliest fixture, Antalyaspor–Fenerbahçe on 3 January, disagreement occurred in 2 of 72 valid city–time pairs before kickoff and 11 of 72 afterwards. Each city contributed six pairs in each phase for this match. [Raw-record audit](outputs/primary_audit.json) · [Pre-analysis file fingerprints](outputs/pre_analysis_versions.json) · [Separate May pilot](pilot/README.md)
 

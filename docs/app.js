@@ -360,6 +360,32 @@
 
   // Exploratory omission check. Always use the original top ten, irrespective of the other controls.
   let omitted = "Istanbul";
+  const profiles = Array.from({length:33},(_,i)=>{
+    const changes = cities.map(key=>average(fixtures.map(f=>
+      phaseStats(f.series[key],6,i+1).pct-phaseStats(f.series[key],0,i+1).pct)));
+    return [average(changes),...cities.map((_,j)=>average(changes.filter((v,k)=>k!==j)))];
+  });
+  function renderProfile() {
+    const rank=+$("profile-range").value, j=cities.indexOf(omitted)+1;
+    const [a,b]=[0,j].map(k=>signed(profiles[rank-1][k]));
+    const name=cityName(omitted);
+    const labels=[t("Top "+rank,"İlk "+rank),t("12 cities","12 şehir")+" "+a,
+      t("Without "+name,name+" hariç")+" "+b];
+    $("profile-key").innerHTML=labels.map(s=>"<b>"+s+"</b>").join("");
+    $("profile-range").setAttribute("aria-valuetext",labels.join(", ")+t(" percentage points"," yüzde puanı"));
+    const line=k=>profiles.map((row,i)=>30*i+","+(8-row[k])*24).join(" ");
+    const x=(rank-1)*30;
+    $("profile-lines").innerHTML=[0,48,96,144,192,240].map(y=>
+      `<path d="M0 ${y}H960" stroke="${y===192?'#53647e':'#dce3ec'}"/>`).join("")+
+      `<path d="M${x} 0V240" stroke="#53647e" stroke-dasharray="4 4"/>`+
+      [0,j].map(k=>`<polyline points="${line(k)}" stroke="${k?'#a85b00':'#305fae'}" stroke-width="3" stroke-dasharray="${k?'7 5':'none'}" vector-effect="non-scaling-stroke"/>`).join("");
+    const negative=profiles.filter(row=>row[j]<-1e-9).length;
+    $("profile-text").textContent=t(
+      "The 12-city estimate is positive at all 33 cutoffs. Without "+name+", it is negative at "+negative+" of 33. These are related estimates, not independent tests. The primary top-ten interval includes zero.",
+      "12 şehirle 33 sınırın tamamında tahmin pozitif. "+name+" hariç tutulduğunda "+(negative?negative+" sınırda negatif.":"hiçbir sınırda negatif değil.")+" Bu tahminler birbirine bağlı. Ana analizde ilk 10 için güven aralığı sıfırı içeriyor.");
+  }
+  $("profile-range").oninput=renderProfile;
+  $("profile-city").onchange=e=>selectOmission(e.target.value);
   const cityStats = cities.map(key=>{
     const post = fixtures.flatMap(f=>f.series[key].slice(6)).filter(Array.isArray);
     const mismatches = post.filter(s=>outcome(s,"10").endsWith("_only"));
@@ -370,6 +396,8 @@
 
   function selectOmission(key) {
     omitted = key;
+    $("profile-city").value=key;
+    renderProfile();
     const estimate = average(cityStats.filter(c=>c.key!==key).map(c=>c.delta));
     const caption = t("Without "+cityName(key),cityName(key)+" hariç");
     $("omission-result").innerHTML =
@@ -383,6 +411,7 @@
   }
 
   function renderCities() {
+    $("profile-city").innerHTML=cities.map(key=>'<option value="'+key+'">'+cityName(key)+'</option>').join("");
     const scale = 100 / cityStats[0].hits;
     $("cities").innerHTML = cityStats.map(({key,n,hits,below})=>{
       const name = cityName(key);

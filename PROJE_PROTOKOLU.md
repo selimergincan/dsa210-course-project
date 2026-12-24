@@ -87,6 +87,14 @@ Her maçın ilk 10 değişiminden aynı maçın tam liste değişimini çıkard�
 
 İki dönemde de 125 ayrı Türkiye kaydı vardı. İlk 50 uyuşmazlıkta 13, sonraki 100 uyuşmazlıkta 54 farklı Türkiye kaydı kullanıldı. İki dönemde de tüm geçerli çiftlerde ortanca mutlak zaman farkı 140 saniyeydi. Başlama anından sonra İstanbul kaydı 121 çiftin 108’inde, İzmir kaydı 122 çiftin 103’ünde Türkiye kaydından önce geldi. İzmir’de dört uyuşmazlık vardı. Kayıt sırasından şehirlerin hangisinin önce tepki verdiği çıkarılamaz. Gündem sıraları taraftar sayısı, tweet hacmi veya nedensel etki ölçmez.
 
+## Sıra sınırını ve şehirleri birlikte değiştirdiğimizde
+
+Her iki listede de 2.903 çiftin tamamını koruyarak ulaşabildiğimiz en derin sıra 33. [Her sabit sınırı](outputs/cutoff_profile.csv) ayrı ayrı uyguladık. 12 şehirle değişim en düşük 15. sırada (+1,83 puan), en yüksek ilk sırada (+7,08 puan). İstanbul’u çıkardığımızda 7, 8, 9, 14 ve 15. sıralarda tahmin negatife döndü. Diğer 11 şehirden herhangi birini tek başına çıkardığımızda tahmin hiçbir sınırda negatife dönmedi.
+
+![Her iki liste aynı sırada kesildiğinde 12 şehrin değişimi mavi, İstanbul çıkarıldığında kalan şehirlerin değişimi kesikli çizgiyle gösteriliyor.](outputs/cutoffs.png)
+
+Bu ek inceleme sonuçları gördükten sonra yapıldı. Aynı 21 maçı ve iç içe geçen sıraları tekrar kullandığımızdan 33 bağımsız sınama sayılmaz. Tam liste hesabı, her listenin kendi son sırasına kadar gider. Sabit sınırlar grafiği 33’ten sonraki sıralar hakkında bilgi vermez.
+
 ## Diğer kontroller
 
 - **Zaman ve kapsam.** [5, 10 ve 15 dakika sınırlarında](outputs/tolerance_sensitivity.csv) fark +3,58 (20 maç), +3,39 ve +3,23 puan (21 maç). [En az 6, 8 veya 10 şehir](outputs/city_coverage_sensitivity.csv) koşullarında sonuç aynı. [Birer maç çıkarılınca](outputs/leave_one_fixture_out.csv) +1,83 ile +4,53 puan arasında.

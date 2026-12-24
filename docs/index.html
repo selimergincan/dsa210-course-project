@@ -171,6 +171,22 @@
           <p class="units" data-tr="Her satırda uyuşmazlık sayısı / geçerli çift sayısı. Bu farkın nedenini tek başına şehirden çıkaramayız.">Counts show mismatches / valid pairs. The data cannot tell us why cities differ.</p>
         </div>
       </div>
+      <div class="wrap" id="profile">
+        <div class="eyebrow"><i></i><span data-tr="Ek analiz · Özgün yazım">Exploratory · Original spelling</span></div>
+        <h2 data-tr="İlk 10 yerine başka bir sınır seçersek?">What if we move the cutoff?</h2>
+        <p data-tr="Her iki listeyi de aynı sırada kestik. 2.903 çiftin tamamında okuyabildiğimiz son ortak sıra 33. Her noktada aynı maçları ve zamanları kullanıyoruz.">We stopped both lists at the same rank. Rank 33 is the last one available in all 2,903 pairs. Each point reuses the same matches and time slots.</p>
+        <div class="profile-control"><label for="profile-city" data-tr="Karşılaştırma için çıkarılacak şehir">City to leave out</label><select id="profile-city"></select></div>
+        <div id="profile-key"></div>
+        <div class="profile-axis" data-tr="Uyuşmazlıktaki değişim · yüzde puanı">Change in disagreement · percentage points</div>
+        <div class="profile-plot">
+          <svg id="profile-lines" viewBox="0 0 960 240" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="profile-labels" aria-hidden="true"><span>+8</span><span>+6</span><span>+4</span><span>+2</span><span>0</span><span>−2</span></div>
+          <div class="profile-ticks" aria-hidden="true"><span>1</span><span>9</span><span>17</span><span>25</span><span>33</span></div>
+        </div>
+        <label for="profile-range" data-tr="Her iki listede son sıra">Last rank on both lists</label>
+        <input type="range" id="profile-range" min="1" max="33" value="10">
+        <p id="profile-text"></p>
+      </div>
     </section>
     <section class="wrap chapter method" id="method">
       <div>
