@@ -5,9 +5,10 @@ fixtures equally within each city and uses a fixed denominator of nine.
 Only counts, never the names of the other trends, leave this script.
 """
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from statistics import mean
 
+from audit_calendar import calendar_audit
 from audit_cities import valid_pairs
 from audit_equal_depth import selected_names
 from audit_primary import DATA, OUT, check, read_csv, within_roundoff
@@ -57,6 +58,7 @@ def headline_sensitivity(pairs, names, labels, alternative):
     """
     post = {i for i, r in enumerate(pairs) if r["phase"] == "post"}
     original = {i for i in post if pairs[i]["cell_10"] == "country_only"}
+
     def fold(values):
         return [s.replace("ı", "i") for s in values]
 
@@ -68,24 +70,38 @@ def headline_sensitivity(pairs, names, labels, alternative):
             chosen = {f: set(fold(tags)) for f, tags in dictionary.items()} if merge else dictionary
             groups = defaultdict(list)
             hits, below, reverse = set(), 0, 0
+            resolved, added = Counter(), Counter()
+            added_snapshots = set()
             for i, r in enumerate(pairs):
                 f = r["fixture_id"]
                 national, city = (source[r[side + "_record_id"]] for side in ("country", "city"))
                 cell = classify_presence(national, city, chosen[f])
                 groups[f, r["city"], r["phase"]].append(cell.endswith("_only"))
                 if i in post:
+                    # Membership can change when reading ten more ranks. Count both
+                    # directions on the entire post-kickoff sample for each rule.
+                    deeper = classify_presence(national, city, chosen[f], 20)
+                    if cell.endswith("_only") and deeper == "both":
+                        resolved[r["city"]] += 1
+                    if cell == "neither" and deeper.endswith("_only"):
+                        added[r["city"]] += 1
+                        added_snapshots.add(r["country_record_id"])
                     reverse += cell == "city_only"
                     if cell == "country_only":
                         hits.add(i)
                         below += bool(chosen[f].intersection(city[10:]))
             def change(f):
                 return mean(mean(groups[f, c, "post"]) - mean(groups[f, c, "pre"]) for c in CITY_REGIONS)
+
             output.append(dict(label_rule=rule, spelling="fold_i" if merge else "original",
                                valid_post=len(post), national_only=len(hits), city_only=reverse,
                                retained=len(hits & original), lost=len(original - hits), added=len(hits - original),
                                city_below_10=below, city_absent=len(hits)-below,
                                below_share_pct=100*below/len(hits) if hits else "",
-                               weighted_change_pp=100*mean(change(f) for f in labels)))
+                               weighted_change_pp=100*mean(change(f) for f in labels),
+                               top20_resolved=resolved.total(), top20_resolved_istanbul=resolved["Istanbul"],
+                               top20_added=added.total(), top20_added_istanbul=added["Istanbul"],
+                               top20_added_national_snapshots=len(added_snapshots)))
     return output
 
 
@@ -169,6 +185,7 @@ def main():
               "Changed cells", sum(r["changed_cells"] for r in rows))
     write_csv(OUT / "headline_by_fixture.csv", games)
     write_csv(OUT / "headline_sensitivity.csv", sensitivity)
+    write_csv(OUT / "calendar_label_audit.csv", calendar_audit(pairs, names, labels))
     write_csv(OUT / "list_context_by_city.csv", cities)
 
 

@@ -51,15 +51,18 @@
     return s === "gap" ? t("Snapshots more than 10 minutes apart","Kayıtlar arasında 10 dakikadan fazla fark var")
       : t("A snapshot is missing","Kayıtlardan biri eksik");
   }
-  function result(s, name=cityName(city)) {
+  function result(s, name=cityName(city), limit=depth) {
     return ({
       both:t("Both lists","İki listede de var"),
       country_only:t("Türkiye only","Yalnız Türkiye"),
       city_only:t(name + " only","Yalnız " + name),
       neither:t("Neither list","İki listede de yok"),
       excluded:t("No comparison","Karşılaştırma yok"),
-    })[outcome(s)];
+    })[outcome(s,limit)];
   }
+  const depthName = k=>k==="full"?t("Full lists","Tam listeler"):
+    k==="pair_min"?t("Equal length","Eşit uzunluk"):t("Top ","İlk ")+k;
+  const matchKey = ()=>date(fixture())+" · "+fixture().label;
   function detail(s) {
     if (!Array.isArray(s)) return reason(s);
     if (depth==="full" && outcome(s)==="both" && outcome(s,"pair_min")==="country_only") {
@@ -234,9 +237,9 @@
   function timingCheck(s) {
     const panel=$("timing-detail");
     const pair=window.MATCH_TIMING[[id,city,slot].join("|")];
-    const head=cityName(city)+" · "+interval(slot)+" · ";
+    const head=[matchKey(),cityName(city),interval(slot),dayNote(slot),depthName("10")].filter(Boolean).join(" · ");
     if(!pair) {
-      panel.textContent=head+(Array.isArray(s)?
+      panel.textContent=head+" · "+(Array.isArray(s)?
         t("No usable national snapshot on one or both sides. The original comparison still counts.",
           "Şehir kaydının iki yanından en az birinde uygun Türkiye kaydı yok. İlk karşılaştırma geçerli."):
         t("Excluded interval.","Bu aralık analiz dışında."));
@@ -247,7 +250,7 @@
     const card=(name,when,visible)=>'<div><small>'+name+'</small><b>'+when+'</b>'+
       (visible?t("In top 10","İlk 10’da"):t("Outside top 10","İlk 10’da yok"))+'</div>';
     const ok=before===after && before===Number(s[0]>0 && s[0]<=10);
-    panel.innerHTML='<div class="timing-cards">'+card("Türkiye",offset(-left),before)+
+    panel.innerHTML='<b>'+head+'</b><div class="timing-cards">'+card("Türkiye",offset(-left),before)+
       card(cityName(city),s[5],s[1]>0 && s[1]<=10)+card("Türkiye",offset(right),after)+'</div>'+
       '<small>'+t("Offsets from local snapshot (min:sec). ","Şehir kaydına göre fark (dk:sn). ")+
       (ok?t("Both national records agree with the selected national observation.","İki Türkiye kaydı da seçilen Türkiye kaydıyla uyumlu."):
@@ -257,8 +260,9 @@
     const s = series()[slot];
     timingCheck(s);
     const valid = Array.isArray(s);
-    const nextDepth=valid && outcome(s,"20")==="both" ? "20" : "full";
-    const canCompare=valid && ["10",nextDepth].includes(depth) && outcome(s,"10")==="country_only";
+    const addedAt20=valid && outcome(s,"10")==="neither" && outcome(s,"20")==="country_only";
+    const nextDepth=valid && (addedAt20 || outcome(s,"20")==="both") ? "20" : "full";
+    const canCompare=valid && ["10",nextDepth].includes(depth) && (addedAt20 || outcome(s,"10")==="country_only");
     $("quick-check").hidden=!canCompare;
     if(canCompare) {
       $("quick-note").textContent="Türkiye #"+s[0]+" · "+cityName(city)+" "+(s[1]?"#"+s[1]:t("absent","listesinde yok"));
@@ -317,7 +321,7 @@
   }
 
   function renderMatrix() {
-    $("matrix-help").textContent = t("Choose a cell to inspect that city and half hour. Numbers show minutes from kickoff at the start of each interval.",
+    $("matrix-help").textContent = matchKey()+" · "+depthName(depth)+" · "+t("Choose a cell to inspect that city and half hour. Numbers show minutes from kickoff at the start of each interval.",
       "Şehri ve yarım saati seçmek için bir hücreye dokun. Sayılar, aralığın başladığı dakikayı maç başlangıcına göre gösterir.");
     const keys = [t("Both","İkisi de"),t("Türkiye only","Yalnız Türkiye"),t("City only","Yalnız şehir"),t("Neither","İkisinde de yok"),t("Excluded","Hesap dışı")];
     $("key").innerHTML = states.map((s,i)=>`<span><i class="${s}">${marks[i]}</i>${keys[i]}</span>`).join("");
@@ -338,8 +342,8 @@
         : '<td colspan="3">'+reason(s)+'</td>';
       return '<tr><th scope="row">' + interval(i) + ' ' + dayNote(i) + '</th>' + cells + '</tr>';
     }).join("");
-    $("times").innerHTML = `<table><caption class="table-caption">${t("Local time in Türkiye · Rank / list length · Dash = absent","Türkiye saati · Sıra / liste uzunluğu · Çizgi = listede yok")}</caption><thead><tr>
-      <th>${t("Interval","Aralık")}</th><th>Türkiye</th><th>${cityName(city)}</th><th>${t("At this depth","Seçili sınırda")}</th></tr></thead><tbody>${rows}</tbody></table>`;
+    $("times").innerHTML = `<table><caption class="table-caption">${matchKey()} · ${t("Local time in Türkiye · Rank / list length · Dash = absent","Türkiye saati · Sıra / liste uzunluğu · Çizgi = listede yok")}</caption><thead><tr>
+      <th>${t("Interval","Aralık")}</th><th>Türkiye</th><th>${cityName(city)}</th><th>${depthName(depth)}</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
   function renderMatch() {
     renderFilters();
@@ -349,8 +353,50 @@
     if ($("compare").open) renderMatrix();
     if ($("times").parentElement.open) renderTimes();
   }
+  // Hold the post-kickoff sample fixed. A deeper cutoff can introduce
+  // mismatches among pairs where neither top ten contained the label.
+  const postPairs=fixtures.flatMap(f=>cities.flatMap(key=>f.series[key].slice(6))).filter(Array.isArray);
+  const mismatch=(s,k)=>outcome(s,k).endsWith("_only");
+  const flipCounts=[
+    postPairs.filter(s=>mismatch(s,10)).length,
+    postPairs.filter(s=>mismatch(s,10) && !mismatch(s,20)).length,
+    postPairs.filter(s=>!mismatch(s,10) && mismatch(s,20)).length,
+    postPairs.filter(s=>mismatch(s,20)).length
+  ];
+  const flips=[["234962",7],["247187",8]];
+  function renderFlips() {
+    const labels=[depthName(10), t("Resolved","Düzelen"),t("New","Yeni"),depthName(20)];
+    $("switch-math").innerHTML=flipCounts.map((n,i)=>
+      (i?'<span>'+["","−","+","="][i]+'</span>':"")+'<div><strong>'+n+'</strong><small>'+labels[i]+'</small></div>').join("");
+    const heading='<div class="switch-row switch-key"><span>'+t("Match and ranks","Maç ve sıralar")+
+      '</span><span>'+depthName(10)+'</span><span>'+depthName(20)+'</span></div>';
+    $("switch-rows").innerHTML=heading+flips.map(([game,i],index)=>{
+      const f=fixtures.find(item=>item.id===game), s=f.series.Istanbul[i];
+      const title=date(f)+" · "+f.label;
+      const rank="Türkiye #"+s[0]+" · "+(s[1]?"İstanbul #"+s[1]:t("Missing in İstanbul","İstanbul’da yok"));
+      const cell=k=>{
+        const value=result(s,"İstanbul",k);
+        const state=mismatch(s,k)?t("Mismatch","Uyumsuz"):t("Agreement","Uyumlu");
+        return '<button class="'+(mismatch(s,k)?"diff":"same")+'" data-flip="'+index+'" data-limit="'+k+
+          '" data-heading="'+depthName(k)+'" aria-label="'+[title,rank,depthName(k),state,value,t("Open chart","Grafiği aç")].join(", ")+'">'+
+          '<b>'+state+'</b><span>'+value+'</span></button>';
+      };
+      return '<div class="switch-row"><div><b>'+title+'</b><span>'+rank+'</span></div>'+cell(10)+cell(20)+'</div>';
+    }).join("");
+  }
+  $("switch-rows").onclick=e=>{
+    const button=e.target.closest("[data-flip]");
+    if (!button) return;
+    [id,slot]=flips[+button.dataset.flip];
+    city="Istanbul";
+    depth=button.dataset.limit;
+    renderMatch();
+    showPlot();
+  };
   function renderFindings() {
     const rows = fold ? study.fold : study.frozen;
+    $("measure-title").textContent=fold?t("Mean mismatch rate · I and İ merged","Ortalama uyuşmazlık oranı · I ve İ eşdeğer"):
+      t("Mean mismatch rate","Ortalama uyuşmazlık oranı");
     const titles = [t("Top 10","İlk 10"),t("Equal length","Eşit uzunluk"),t("Full lists","Tam listeler")];
     const notes = [t("Primary","Ana analiz"),t("Post hoc","Ek kontrol"),t("Sensitivity","Duyarlılık")];
     const bar = (value,period)=>`<div style="width:${value/8*100}%"><span aria-label="${period} ${percent(value)}">${percent(value)}</span></div>`;
@@ -404,6 +450,10 @@
   };
   function renderIntervals() {
     const chart = window.MATCH_INTERVALS;
+    for(const [host,k] of [["primary-delta","10"],["paired-delta","10_minus_full"]]) {
+      const [value,low,high]=chart[k].map(signed);
+      $(host).innerHTML=value+' <span>'+t("95% interval ","%95 aralık ")+low+t(" to "," ile ")+high+'</span>';
+    }
     const levels = [["10",t("Top 10","İlk 10")],["full",t("Full lists","Tam listeler")],
       ["pair_min",t("Equal length","Eşit uzunluk")]];
     const scale = n => (n+10)*5;
@@ -417,8 +467,8 @@
       t("Percentage points","Yüzde puanı")+'</span></div>';
     const [d,l,h] = chart["10_minus_full"].map(signed);
     $("contrast").textContent = t(
-      "Changing the cutoff mattered. Within each match we subtracted the full-list change from the top-ten change. The mean difference was "+d+" points (95% interval "+l+" to "+h+"). We resampled whole matches 10,000 times. The extra intervals are exploratory, with no adjustment for multiple comparisons.",
-      "Her maçta ilk 10’daki değişimden tam listedeki değişimi çıkardık. Bu farkın ortalaması "+d+" puan (%95 aralık "+l+" ile "+h+"). Maçları bütün halinde 10.000 kez yeniden örnekledik. Ek aralıklar keşif amaçlıdır. Çoklu karşılaştırma düzeltmesi uygulanmadı.");
+      "The paired difference was "+d+" points (95% interval "+l+" to "+h+"). Its interval uses the difference within each match, so it can exclude zero even when the individual intervals include zero. We resampled whole matches 10,000 times.",
+      "Eşlenmiş fark "+d+" puan (%95 aralık "+l+" ile "+h+"). Bu aralığı her maçın kendi içindeki farklardan hesapladık. Bu yüzden ayrı ayrı aralıklar sıfırı içerirken farkın aralığı sıfırın üstünde kalabiliyor. Maçları bütün halinde 10.000 kez yeniden örnekledik.");
   }
 
   // Exploratory omission check. Always use the original top ten, irrespective of the other controls.
@@ -561,6 +611,10 @@
        t("Najafi and colleagues already found distinctive trends in İstanbul. I chose games by date, kept three whose labels never appeared and checked the same pairs of lists at different depths. That separates a label below tenth place from one absent from that city snapshot.",
          "Najafi ve arkadaşları İstanbul’un kendine özgü gündemini daha önce göstermişti. Maçları fikstürden seçtim. Etiketi hiç görünmeyen üç maç da hesapta kaldı. Aynı kayıtları farklı sıralarda keserek etiketin şehirde aşağıda mı kaldığını, yoksa o anki listede hiç mi yer almadığını ayırdım."),
        "https://www.nature.com/articles/s41598-024-58006-w#Fig6",t("Earlier research · Figure 6","Önceki araştırma · Şekil 6")],
+      [t("Can the same hashtag appear at another game?","Aynı etiket başka bir maçta da görünebilir mi?"),
+       t("On 4 June, Türkiye’s 21:11 list ranked #GSvFB first and the January derby label #FBvGS 27th. I checked each game’s lists for the other 20 labels. This was the only overlap across games, confined to 11 snapshots in one half hour. The June label ranked first in all 11. The lists cannot tell us which game people meant.",
+         "4 Haziran saat 21.11’de Türkiye listesinde #GSvFB birinci, ocak derbisinde izlediğim #FBvGS ise 27. sıradaydı. Her maçın listelerinde diğer 20 etiketi aradım. Tek örtüşme bu derbide aynı yarım saatteki 11 kayıtta görüldü. Haziran etiketi 11’inde de birinciydi. Listelerden insanların hangi maçı kastettiğini bilemeyiz."),
+       "/blob/main/outputs/calendar_label_audit.csv",t("Check all 21 fixtures","21 maçı incele")],
       [t("How much did one game contribute to the 56?","56 karşılaştırmanın kaçı tek maçtan geldi?"),
        t("The Rizespor game supplied 19 of the 56 cases below rank ten and 25 of the 100 mismatches. Without it the fraction is 37/75. This count pools comparisons. The main estimate gives each of the 21 matches equal weight.",
          "19 Ocak’taki Rizespor maçında 25 uyuşmazlığın 19’unda etiket şehirde 10. sıranın altındaydı. Bu maç çıkarılınca 56/100 oranı 37/75’e iniyor. Bu sayımda karşılaştırmaları topladık. Ana tahminde 21 maça eşit ağırlık verdik."),
@@ -594,6 +648,7 @@
     $("tr").setAttribute("aria-pressed",tr);
     staticCopy.forEach(([el,en,trText])=>el.textContent=t(en,trText));
     renderTrace();
+    renderFlips();
     renderMatch();
     renderFindings();
     renderGames();

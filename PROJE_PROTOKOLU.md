@@ -33,6 +33,8 @@ Futbol oynuyorum ve Fenerbahçe’yi takip ediyorum. Ayrı şehirlerde aynı ma�
 
 Mayıs pilotunda “Sivas” ifadesi tek başına hangi maçtan söz edildiğini anlamama yetmedi. İki takımı bilsem de tarih önemliydi. Sivasspor, Fenerbahçe’yi 29 Nisan’da ligde ve 3 Mayıs’ta kupada ağırladı. Bu maçların ilki ana örneklemde, ikincisi pilotta.
 
+**Bir maçın etiketi başka bir maçta da görünüyor mu?** Her maçın kayıtlarında diğer 20 maçın etiketlerini aradım. Aynı Türkiye kaydını yalnızca bir kez sayınca 3.153 liste kaldı. [21 maçın tamamında](outputs/calendar_label_audit.csv) tek bir çakışma buldum. 4 Haziran derbisinde aynı yarım saat içinde 11 listede hem `#GSvFB` hem de 8 Ocak derbisi için seçtiğim `#FBvGS` vardı. Haziran etiketi 11 listede de birinciydi. Ocak etiketi 23 ile 48. sıralar arasındaydı. Örneğin saat 21.11.44’te Türkiye listesinde sıraları 1 ve 27 idi. Bu örnekte ilk 10 sonucu değişmiyor. Yine de tek başına etiketten kullanıcıların hangi maçı kastettiğini çıkaramıyoruz. Bu ek kontrol yalnızca seçilen saat ve etiketleri kapsıyor.
+
 ## Maçlar ve etiketler
 
 [28 fikstürün](data/fixtures_2023_h1.csv) ikisi hükmen sonuçlandı. Oynanan 26 maçın 19’u Süper Lig, beşi Türkiye Kupası ve ikisi UEFA Avrupa Ligi maçıydı. 3, 7, 18, 24 ve 30 Mayıs’taki beş maçta yöntemi geliştirdik. Ana analiz kalan 21 maçı kapsıyor.
@@ -74,6 +76,20 @@ Etiketin en az bir tarafta göründüğü çiftler 271’den 1.122’ye çıktı
 **Şehirde kaçıncı sıradaydı?** [100 karşılaştırmanın saat ve sıralarını](outputs/headline_pairs.csv) tek tek kontrol ettik. Etiket 18 kayıtta 11–20, sekizinde 21–33, 30’unda 34 veya daha sonraki bir sıradaydı. Kalan 44 şehir listesinde yoktu. Açılıştaki 11. sıra yalnızca beş kez görüldü. 33. sıradan sonra bulunan 30 kaydın 17’si Rizespor, 10’u Konyaspor maçındandı.
 
 15 Nisan’da İstanbul’da saat 21.08’de 11. sırada gördüğümüz etiket, saat 23.16’daki kayıtta 49. sıradaydı. Türkiye listesinde ise ikinci sıradaydı ve liste 48’de bitiyordu. İki listeyi de 48’de kesince İstanbul’daki etiketi kaçırıyoruz. 56 örnek arasında bu koşulda kaybolan tek kayıt buydu.
+
+**İlk 20’ye geçince 100 uyuşmazlık nasıl 91’e indi?** Aynı 1.456 çifti izleyince [27 karşılaştırmanın sonucu değişti](outputs/top20_transitions.csv). Değişimin iki yönü var.
+
+| Başlama anından sonraki üç saat | İlk 10’da uyuşmazlık | Çözülen | Devam eden | Yeni | İlk 20’de uyuşmazlık |
+|---|---:|---:|---:|---:|---:|
+| İstanbul | 53 | 18 | 35 | 1 | 36 |
+| Diğer 11 şehir | 47 | 0 | 47 | 8 | 55 |
+| **Toplam** | **100** | **18** | **82** | **9** | **91** |
+
+15 Nisan örneğindeki gibi, etiketin iki listede de görünmeye başladığı 18 çiftin tamamı İstanbul’a ve 11 farklı maça ait. Bunların 13’ünde şehir kaydından hemen önceki ve sonraki uygun Türkiye kayıtlarında da etiket ilk 10’daydı. Beşinde iki tarafı birden kontrol edemedik.
+
+Yeni çıkan dokuz uyuşmazlığın tamamı **tek bir Türkiye kaydına** dayanıyor. 6 Nisan’da saat 21.43.55’te `#FBvKYS` Türkiye’de 11. sıradaydı. Eşleşen dokuz şehir listesinde ise ilk 20’de yoktu. Tek bir ülke kaydı dokuz karşılaştırmaya girdiği için bunları dokuz bağımsız bulgu gibi yorumlayamayız.
+
+Bu ek incelemede etiketleri seçmek için denediğimiz dört kuralda da çözülen çiftlerin tamamı İstanbul’da kaldı. Maç öncesi kaynaklara dayalı alternatiflerde sayı 18’den 17’ye indi. Her kuralda yeni çıkan dokuz uyuşmazlık yine tek Türkiye kaydına dayanıyordu. Kayserispor için alternatif etiket 4 Mart’taki lig maçına ait. 6 Nisan’daki kupa maçının etiketi aynı kaldı.
 
 **Etiketi değiştirince ne oluyor?** [Dört kuralı](outputs/headline_sensitivity.csv) aynı 1.456 çiftte denedik. Her kuralda yalnızca Türkiye’de ilk 10’a giren kayıtları yeniden seçtik. I ve İ harflerini eşdeğer sayınca şehirde daha aşağıda yer alanların oranı 56/109 oldu. Sadece Konyaspor ve Kayserispor maçlarında maç öncesi kaynaklara dayalı alternatifleri kullanınca ilk 100 çiftin 90’ı kaldı, dokuz yeni çift eklendi. Oran 45/99’a indi. Bu değişim Konyaspor etiketinden kaynaklandı. İki kural birlikte uygulandığında oran 45/108 oldu. Dolayısıyla “yarıdan fazla” ifadesi seçilen kurala bağlı. Bu kontrolleri ilk sonuçları gördükten sonra yaptık.
 

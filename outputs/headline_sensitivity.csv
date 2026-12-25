@@ -1,5 +1,5 @@
-label_rule,spelling,valid_post,national_only,city_only,retained,lost,added,city_below_10,city_absent,below_share_pct,weighted_change_pp
-original,original,1456,100,0,100,0,0,56,44,56.0,3.392857142857143
-original,fold_i,1456,109,0,100,0,9,56,53,51.37614678899082,4.034391534391534
-pre_match,original,1456,99,0,90,10,9,45,54,45.45454545454545,3.3267195767195763
-pre_match,fold_i,1456,108,0,90,10,18,45,63,41.666666666666664,3.968253968253968
+label_rule,spelling,valid_post,national_only,city_only,retained,lost,added,city_below_10,city_absent,below_share_pct,weighted_change_pp,top20_resolved,top20_resolved_istanbul,top20_added,top20_added_istanbul,top20_added_national_snapshots
+original,original,1456,100,0,100,0,0,56,44,56.0,3.392857142857143,18,18,9,1,1
+original,fold_i,1456,109,0,100,0,9,56,53,51.37614678899082,4.034391534391534,18,18,9,1,1
+pre_match,original,1456,99,0,90,10,9,45,54,45.45454545454545,3.3267195767195763,17,17,9,1,1
+pre_match,fold_i,1456,108,0,90,10,18,45,63,41.666666666666664,3.968253968253968,17,17,9,1,1

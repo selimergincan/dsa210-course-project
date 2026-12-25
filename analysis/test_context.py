@@ -5,6 +5,23 @@ from run_analysis import CITY_REGIONS
 
 
 class ListContextTests(unittest.TestCase):
+    def test_city_rank_11_resolves_while_national_rank_11_creates_a_mismatch(self):
+        names = {"high": ["tag"] + ["x"]*19, "low": ["x"]*10 + ["tag"] + ["x"]*9,
+                 "absent": ["x"]*20}
+        pairs = []
+        for city in CITY_REGIONS:
+            for phase, country, local in (("pre", "high", "low"),
+                                          ("post", "high", "low" if city == "Istanbul" else "high"),
+                                          ("post", "low", "absent")):
+                pairs.append(dict(city=city, fixture_id="f", phase=phase, country_record_id=country,
+                                  city_record_id=local, cell_10="country_only" if local=="low" else
+                                  "both" if local=="high" else "neither"))
+        row, _, alternate, _ = headline_sensitivity(pairs, names, {"f": {"tag"}}, {"f": {"other"}})
+        self.assertEqual((row["top20_resolved"], row["top20_resolved_istanbul"]), (1, 1))
+        self.assertEqual((row["top20_added"], row["top20_added_istanbul"],
+                          row["top20_added_national_snapshots"]), (12, 1, 1))
+        self.assertEqual((alternate["top20_added"], alternate["top20_resolved"]), (0, 0))
+
     def test_new_labels_can_replace_pairs_even_if_totals_match(self):
         names = {"blank": ["n"]*11, "original": ["a"]+["n"]*10,
                  "new": ["b"]+["n"]*10, "deep": ["n"]*10+["a"]}

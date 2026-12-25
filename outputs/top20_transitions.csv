@@ -1,0 +1,4 @@
+group,valid,top10,resolved,added,top20,retained,resolved_fixtures,resolved_national_snapshots,resolved_bracket_confirmed,resolved_bracket_different,resolved_bracket_unavailable,added_fixtures,added_national_snapshots
+all,1456,100,18,9,91,82,11,18,13,0,5,1,1
+Istanbul,121,53,18,1,36,35,11,18,13,0,5,1,1
+other_cities,1335,47,0,8,55,47,0,0,0,0,0,1,1

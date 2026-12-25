@@ -156,14 +156,30 @@
         <summary><span data-tr="Saatleri ve sıraları tablo olarak göster">Show snapshot times and ranks as a table</span><svg><use href="#plus"/></svg></summary>
         <div id="times"></div>
       </details>
+      <article id="eleventh" aria-labelledby="eleventh-title">
+        <div class="eyebrow"><i></i><span data-tr="Başlama anından itibaren · 1.456 çift">3 hours from kickoff · Same 1,456 pairs</span></div>
+        <h2 id="eleventh-title" data-tr="11. sıra sonucu nasıl değiştiriyor?">How can rank 11 flip the result?</h2>
+        <p data-tr="Etiket yalnız bir listede görünüyorsa uyuşmazlık var. İlk 20’ye geçince iki maçta ne olduğuna bak.">A mismatch means the label appears on just one list. Follow two matches as we read ten more entries.</p>
+        <div class="switch-grid">
+          <div class="switch-examples">
+            <div id="switch-rows"></div>
+            <small data-tr="Hücre seçerek aynı kaydı grafikte açabilirsin.">Select a cell to open those ranks in the chart.</small>
+          </div>
+          <div class="switch-numbers">
+            <h3 data-tr="12 şehirdeki uyuşmazlıklar">Mismatches across 12 cities</h3>
+            <div id="switch-math"></div>
+            <p data-tr="Düzelen 18 çiftin hepsi İstanbul’da, 11 farklı maçtaydı. Dokuz yeni uyuşmazlık ise 6 Nisan’daki tek bir Türkiye kaydının dokuz şehirle eşleşmesinden geldi.">All 18 resolved pairs were in İstanbul across 11 matches. All nine new mismatches came from one national snapshot on 6 April paired with nine cities.</p>
+          </div>
+        </div>
+      </article>
     </section>
     <section id="findings" class="dark chapter">
       <div class="wrap">
         <div class="eyebrow"><i></i><span data-tr="Bulgular · 21 maçın tamamı">Findings · All 21 matches</span></div>
-        <h2 data-tr="İlk 10’da artış, tam listede düşüş">Up in the top ten, down on the full lists</h2>
-        <p class="intro" data-tr="Etiket yalnız bir listede yer alıyorsa o çifti uyumsuz saydık. Maç başladıktan sonra ilk 10’daki ortalama uyuşmazlık 3,39 yüzde puanı arttı. Bu tahmin küçük bir düşüşle de uyumlu. Her çifti aynı uzunlukta okuyunca tam listelerdeki düşüş sıfıra yaklaştı.">A mismatch means that only one list contained the match label. The average top-ten rate rose by 3.39 percentage points after kickoff, though a small decrease is also plausible. When we compared equally long lists, the full-list decline nearly disappeared.</p>
+        <h2 data-tr="Maç başlayınca uyuşmazlık ne kadar değişti?">How much did disagreement change around kickoff?</h2>
+        <p class="intro" data-tr="Etiket yalnız bir listede görünüyorsa o çifti uyumsuz saydık. İlk 10’da ortalama uyuşmazlık oranı yükseldi, tam listede düştü. İki listeyi aynı uzunlukta okuyunca düşüş neredeyse kayboldu. Her üç tahminde de değişimin yönü belirsiz.">We counted a mismatch when only one list contained the label. The mean rate rose in the top ten and fell on the full lists. Stopping both lists at the shorter length nearly erased the decline. All three estimates leave the direction uncertain.</p>
         <div class="results">
-          <div class="results-header"><h3 data-tr="Ortalama uyuşmazlık oranı">Mean mismatch rate</h3>
+          <div class="results-header"><h3 id="measure-title">Mean mismatch rate</h3>
             <details id="spelling-check">
               <summary data-tr="Yazım kuralını dene">Test the spelling rule</summary>
               <p data-tr="İstanbulspor maçının etiketi kaynakta #FBvİST, arşivde #FBvIST. İki harfi aynı sayarsak aşağıdaki oranlar nasıl değişir?">The source used #FBvİST and the archive used #FBvIST. What changes if we treat the two letters as equivalent?</p>
@@ -174,11 +190,12 @@
           <div id="rates" aria-live="polite"></div>
           <p class="rate-note" id="rate-note"></p>
         </div>
+        <p class="scope" data-tr="Aşağıdaki sonuçlar özgün yazımla hesaplandı. 2.903 çiftin 1.962’sinde (%67,6) listeler farklı uzunluktaydı.">The results below use the original spelling. List lengths differed in 1,962 of 2,903 pairs (67.6%).</p>
         <div class="takeaways">
-          <article><strong data-tr="%67,6">67.6%</strong><p data-tr="2.903 çiftin 1.962’sinde listeler farklı uzunluktaydı. Bir liste 49’da biterse 50. sırada hangi başlığın olacağını bilemeyiz.">The lists had different lengths in 1,962 of 2,903 pairs. If one ends at 49, we can’t see what would have occupied rank 50.</p></article>
-          <article><strong data-tr="−0,77 … +8,06">−0.77 … +8.06</strong><p data-tr="İlk 10’daki ortalama değişimin %95 güven aralığı (yüzde puanı) sıfırı içeriyor. Bu örneklemde artışın yönü kesin değil.">The 95% interval for the mean top-ten change, in percentage points, includes zero. The data also allow for a small decrease.</p></article>
+          <article><h3 data-tr="Ana analiz · İlk 10’daki değişim">Primary · Change in the top ten</h3><strong id="primary-delta"></strong><p data-tr="Bu ortalama artışın %95 güven aralığı sıfırı içeriyor. Küçük bir düşüş de olası.">The 95% interval for this average increase includes zero. A small decline is also plausible.</p></article>
+          <article><h3 data-tr="Ek analiz · İlk 10 ile tam liste arasındaki fark">Exploratory · Top ten versus full lists</h3><strong id="paired-delta"></strong><p data-tr="Her maçta ilk 10’daki değişimden tam listedeki değişimi çıkardık. Bu fark, ölçümün liste sınırına ne kadar bağlı olduğunu gösteriyor.">Within each match we subtracted the full-list change from the top-ten change. This gap measures how much the result depends on where we stop reading.</p></article>
         </div>
-        <p class="scope" data-tr="Bu bulgular özgün yazım kuralına aittir. Sıralamalar taraftar sayısını ölçmez ve farkın nedenini açıklamaz.">These figures use the original spelling rule. Rankings cannot tell us how many fans a team has or why the lists differ.</p>
+        <p class="scope" data-tr="Birim yüzde puanı. Aralıkları 21 maçı yeniden örnekleyerek hesapladık. Ek karşılaştırmalarda çoklu test düzeltmesi yok. Sıralamalar taraftar sayısını veya farkın nedenini göstermez.">All changes are in percentage points. We resampled the 21 matches for the intervals. Exploratory comparisons have no adjustment for multiple testing. Rankings cannot establish fan counts or causes.</p>
         <details class="conditional" id="games">
           <summary><span data-tr="21 maçın kaçında iki sonuç da görüldü?">How many matches followed both patterns?</span><svg><use href="#plus"/></svg></summary>
           <p id="game-summary"></p>

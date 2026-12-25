@@ -90,6 +90,57 @@ async function checkHeadline(page) {
   assert.equal(await page.evaluate(()=>document.activeElement===document.querySelector("#chart button")),true);
 }
 
+async function checkTransitions(page) {
+  const [overall,istanbul,other]=report("top20_transitions.csv");
+  const counts=r=>[r.top10,r.resolved,r.added,r.top20];
+  assert.deepEqual(await page.locator("#switch-math strong").allTextContents(),counts(overall));
+  assert.deepEqual(counts(istanbul).map(Number),[53,18,1,36]);
+  assert.deepEqual(counts(other).map(Number),[47,0,8,55]);
+  assert.deepEqual([overall.resolved_fixtures,overall.added_national_snapshots],["11","1"]);
+  const cases=await page.evaluate(()=>{
+    const rows=[];
+    for (const f of window.MATCH_DATA.fixtures) {
+      for(const [city,slots] of Object.entries(f.series)){
+        for(const s of slots.slice(6)){
+          if(!Array.isArray(s)) continue;
+          const mismatch=k=>(s[0]>0 && s[0]<=k)!==(s[1]>0 && s[1]<=k);
+          if(mismatch(10)!==mismatch(20)) rows.push([f.id,city,s[4],mismatch(10),s[0],s[1]]);
+        }
+      }
+    }
+    return rows;
+  });
+  const added=cases.filter(r=>!r[3]), resolved=cases.filter(r=>r[3]);
+  assert.equal(added.length,9);
+  assert.equal(new Set(added.map(r=>r[1])).size,9);
+  assert.ok(added.every(r=>r[0]==="247187" && r[2]==="21:43:55"));
+  assert.ok(added.every(r=>r[4]===11 && (!r[5] || r[5]>20)));
+  assert.equal(resolved.length,18);
+  assert.ok(resolved.every(r=>r[1]==="Istanbul"));
+  assert.ok(resolved.every(r=>r[4]>0 && r[4]<=10 && r[5]>=11 && r[5]<=20));
+  assert.equal(new Set(resolved.map(r=>r[0])).size,11);
+  for (const [i,id,slot,status] of [[0,"234962",7,["Türkiye only","Both lists"]],
+                                     [1,"247187",8,["Neither list","Türkiye only"]]]) {
+    for (const [k,limit] of ["10","20"].entries()) {
+      const btn=page.locator('[data-flip="'+i+'"][data-limit="'+limit+'"]');
+      assert.equal(await btn.locator("span").textContent(),status[k]);
+      await btn.click();
+      assert.equal(await page.inputValue("#fixture"),id);
+      assert.equal(await page.inputValue("#city"),"Istanbul");
+      assert.equal(await page.locator("#depth [aria-pressed=true]").getAttribute("data-depth"),limit);
+      assert.equal(await page.locator(".status strong").innerText(),status[k]);
+      assert.ok(await page.locator("#chart button").nth(slot).evaluate(el=>el===document.activeElement));
+      const toggle=page.locator("#quick-depth");
+      assert.equal(await toggle.getAttribute("data-next"),k===0?"20":"10");
+      await toggle.click();
+      assert.equal(await page.locator(".status strong").innerText(),status[1-k]);
+      await toggle.click();
+      assert.equal(await page.locator(".status strong").innerText(),status[k]);
+    }
+  }
+  await page.locator("#open-example").click();
+}
+
 async function check(page) {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -125,6 +176,12 @@ async function check(page) {
     await page.locator("#profile").screenshot({path:path.resolve(__dirname,"../outputs/cutoffs.png")});
     await page.emulateMedia({media:"screen"});
   }
+  if (process.argv.includes("--preview") || process.argv.includes("--rank-preview")) {
+    await page.setViewportSize({width:1280,height:900});
+    await page.locator("#eleventh").screenshot({path:path.resolve(__dirname,"../outputs/rank-eleven.png"),
+      style:".switch-examples small{display:none}#eleventh{border-radius:0}header{visibility:hidden}"});
+  }
+  await checkTransitions(page);
   assert.equal(await page.locator("#story-grid i").count(),100);
   assert.equal(await page.locator("#story-grid i.absent").count(),44);
   await checkHeadline(page);
@@ -243,6 +300,11 @@ async function check(page) {
   await click(".rank-table summary");
   await page.waitForSelector("#times tbody tr");
   assert.equal(await page.locator("#times tbody tr").count(),12);
+  await click('[data-depth="20"]');
+  assert.match(await text("#matrix-help"),/15 Apr.*#FBvANK.*Top 20/);
+  assert.match(await text("#timing-detail"),/#FBvANK.*Top 10/);
+  assert.equal(await text("#times thead th:last-child"),"Top 20");
+  assert.match(await text("#times caption"),/#FBvANK/);
 
   // A game with 12 ties used to hide the national markers under the local squares.
   await page.selectOption("#fixture","234892");
@@ -302,6 +364,9 @@ async function check(page) {
   assert.deepEqual(await deltas(),["+4.03","−2.63","+0.30"]);
   assert.deepEqual(await page.locator("#omission-result strong").allTextContents(),["+3.39","+0.32"]);
   await click("#tr");
+  assert.match(await text("#measure-title"),/I ve İ eşdeğer/);
+  assert.match(await text("#primary-delta"),/\+3,39.*−0,77.*\+8,06/s);
+  assert.match(await text("#paired-delta"),/\+6,66.*\+0,58.*\+13,66/s);
   assert.deepEqual(await page.locator(".city-context td").allTextContents(),contextNumbers.map(s=>s.replace(".",",")));
   await click("#open-example");
   assert.equal(await text("#quick-depth"),"İlk 20’yi göster");

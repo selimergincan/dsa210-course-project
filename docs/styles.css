@@ -181,7 +181,7 @@ details[open] summary svg{transform:rotate(45deg)}
 #timing summary:hover{text-decoration:underline}
 .timing-body{padding:0 0 20px;font-size:14px;line-height:1.6;color:var(--muted);max-width:840px}
 #timing-detail{background:var(--paper);border-radius:10px;color:var(--ink);padding:14px;margin:14px 0}
-.timing-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;margin-bottom:12px;overflow-wrap:anywhere;line-height:1.4;font-size:13px}
+.timing-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;margin-block:12px;overflow-wrap:anywhere;line-height:1.4;font-size:13px}
 .timing-cards b{display:block;color:#2458ad;font-size:clamp(15px,3vw,23px);font-variant-numeric:tabular-nums}
 .timing-cards div+div{border-left:1px solid var(--line)}
 .timing-cards div:nth-child(2) b{color:#925300}
@@ -211,6 +211,43 @@ td small{display:inline-block;color:var(--muted);margin-left:7px}
 .excluded{background:repeating-linear-gradient(125deg,#fff,#fff 3px,#ecedf0 3px,#ecedf0 5px);color:#46576a}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;margin-top:16px}
 .key i{display:inline-grid;place-items:center;border-radius:4px;height:21px;width:23px;font-style:normal;font-weight:700;margin-right:6px}
+#eleventh{margin-top:34px;padding:30px 32px;background:white;border:1px solid var(--line);border-radius:16px}
+#eleventh .eyebrow{font-size:11px;letter-spacing:1px}
+#eleventh h2{font-size:clamp(25px,2.4vw,34px);margin:12px 0 8px}
+#eleventh p{color:#41506a;line-height:1.55;text-wrap:pretty}
+.switch-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:4%;align-items:center;margin-top:24px}
+.switch-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;align-items:center;gap:7px;font-size:15px;margin-bottom:7px}
+.switch-row span{display:block;font-size:13px;color:var(--muted)}
+.switch-row button{border-radius:6px;min-height:66px;padding:8px 2px;line-height:1.45}
+.switch-row .diff{background:#ffefbf;color:#744200}
+.switch-row .same{background:#e6efff;color:#143f88}
+.switch-row button span{color:inherit}
+.switch-row button:hover{box-shadow:inset 0 0 0 2px currentColor}
+.switch-key{font-weight:700;text-align:center}
+.switch-key span:first-child{text-align:left}
+.switch-examples small{display:block;color:var(--muted);font-size:13px;margin-top:10px}
+.switch-numbers{border-left:1px solid var(--line);padding-left:9%}
+.switch-numbers h3{font-size:16px;letter-spacing:0}
+#eleventh .switch-numbers p{font-size:14px}
+#switch-math{display:flex;align-items:start;justify-content:space-between;margin:14px 0;text-align:center}
+#switch-math strong,#switch-math>span{font:400 clamp(26px,2.8vw,40px)/1.2 Anton,sans-serif}
+#switch-math>span{color:#7e899d;font-family:"DM Sans",sans-serif}
+#switch-math small{display:block;font-size:13px;color:var(--muted);font-weight:650;margin-top:4px}
+@media(max-width:980px){
+  .switch-grid{grid-template-columns:1fr;gap:22px}
+  .switch-numbers{border:0;border-top:1px solid var(--line);padding:20px 0 0}
+  #switch-math{max-width:410px}
+}
+@media(max-width:620px){
+  #eleventh{padding:20px 14px;margin-inline:-6px}
+  #eleventh>p{font-size:15px}
+  #eleventh .eyebrow{font-size:10px;letter-spacing:.5px}
+  .switch-row{gap:5px;grid-template-columns:1fr 1fr;font-size:14px}
+  .switch-row>div{grid-column:1/-1;margin-top:6px}
+  .switch-key{display:none}
+  .switch-row button:before{content:attr(data-heading);display:block;font-size:12px}
+  #switch-math small{font-size:12px}
+}
 .dark,footer{background:var(--navy);color:#fff}
 .dark h2,.method h2{margin:16px 0}
 .dark .intro{max-width:800px;font-size:18px;color:#d3ddea;line-height:1.65}
@@ -303,7 +340,9 @@ button.game-row:hover,button.game-row:focus-visible{background:#193659}
 #omission-result svg{width:24px;height:24px;margin-top:22px}
 .takeaways{display:grid;grid-template-columns:repeat(2,1fr);gap:6%;margin:34px 0 28px}
 .takeaways strong{font:400 44px/1.3 Anton,sans-serif;color:var(--gold)}
-.takeaways strong span{color:#acbad3;font-size:.62em}
+.takeaways strong span{font:600 15px/1.45 "DM Sans",sans-serif;color:#d1dff4;display:inline-block;vertical-align:middle;margin-left:6px}
+.takeaways h3{font-size:17px;letter-spacing:0;margin-bottom:10px}
+.results+.scope{margin-top:18px}
 .takeaways p{font-size:16px;color:#eef2fa;margin-top:10px}
 .method{display:grid;grid-template-columns:.85fr 1.15fr;gap:9%}
 .method .eyebrow{color:#354967}
@@ -477,7 +516,7 @@ footer a{white-space:nowrap}
 }
 /* The GitHub figure uses this same print layout with the opening selection. */
 @media print{
-  #quick-check:not([hidden]),#spelling-check{display:none}
+  #quick-check:not([hidden]),#spelling-check,#eleventh{display:none}
   .story{display:none}
   :root{--header:0px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   body{background:white}
