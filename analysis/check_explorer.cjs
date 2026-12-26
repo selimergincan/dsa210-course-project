@@ -198,6 +198,16 @@ async function check(page) {
   assert.deepEqual([conditional.comparable_fixtures,conditional.istanbul_higher,conditional.tied],["18","16","2"]);
   const benchValues=bench.flatMap(r=>[r.label_miss_pct,r.nearest_miss_pct].map(n=>(+n).toFixed(1)));
   const benchCounts=bench.map(r=>[r.label_misses,r.pairs]);
+  const split=report("neighbour_pairs.csv").filter(r=>r.city==="Istanbul" && r["miss_"+r.label_rank]==="1").map(r=>{
+    const k=Number(r.label_rank);
+    // Blank flags have no eligible name at that rank.
+    const near=[k-1,k+1].filter(i=>["0","1"].includes(r["miss_"+i]));
+    return near.reduce((sum,i)=>sum+Number(r["miss_"+i]),0)/near.length;
+  });
+  assert.deepEqual(await page.locator(".miss-split b").allTextContents(),
+    [1,.5,0].map(rate=>String(split.filter(x=>x===rate).length)));
+  const checkBases=async()=>assert.deepEqual((await page.locator(".pair-base").allTextContents()).map(s=>s.replace(/\D/g,"")),benchCounts.map(r=>r[1]));
+  await checkBases();
   assert.deepEqual(benchCounts,["istanbul","others"].map(s=>[conditional[s+"_misses"],conditional[s+"_national_top10"]]));
   assert.deepEqual(await page.locator("#benchmark td b").allTextContents(),benchValues.map(n=>n+"%"));
   assert.deepEqual(await page.locator("#benchmark td small").allTextContents(),benchCounts.map(([a,b])=>a+" / "+Number(b).toLocaleString("en-US")));
@@ -397,6 +407,7 @@ async function check(page) {
   assert.match(await text("#paired-delta"),/\+6,66.*\+0,58.*\+13,66/s);
   assert.match(await text("#equal-gap"),/\+3,74.*−0,91.*\+9,15/);
   assert.deepEqual(await page.locator("#benchmark td b").allTextContents(),benchValues.map(n=>"%"+n.replace(".",",")));
+  await checkBases();
   assert.match(await text(".story-grid p"),/%42 ile %56/);
   assert.deepEqual(await page.locator(".city-context td").allTextContents(),contextNumbers.map(s=>s.replace(".",",")));
   await click("#open-example");
