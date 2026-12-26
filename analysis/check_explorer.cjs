@@ -142,14 +142,19 @@ async function checkTransitions(page) {
 }
 
 async function check(page) {
+  const hostedUrl = process.env.EXPLORER_URL;
+  const hostedRoot = hostedUrl && new URL(".", hostedUrl).href;
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("requestfailed", request => errors.push(request.url()));
   page.on("request", request => {
-    if (/^https?:/.test(request.url())) errors.push("Unexpected network dependency: " + request.url());
+    if (/^https?:/.test(request.url()) && (!hostedRoot || !request.url().startsWith(hostedRoot))) {
+      errors.push("Unexpected network dependency: " + request.url());
+    }
   });
   page.setDefaultTimeout(5000);
-  await page.goto(pathToFileURL(path.resolve(__dirname,"../docs/index.html")).href);
+  const response = await page.goto(hostedUrl || pathToFileURL(path.resolve(__dirname,"../docs/index.html")).href);
+  if (hostedUrl) assert.equal(response.status(), 200);
   await page.evaluate(() => document.fonts.ready);
   assert.ok(await page.evaluate(() => document.fonts.check("80px Anton") && document.fonts.check('16px "DM Sans"')));
   const text = selector => page.locator(selector).innerText();
@@ -449,13 +454,13 @@ async function check(page) {
     }
   }
   assert.deepEqual(errors,[]);
-  console.log(checked+" matrix cells and 100 headline pairs verified. Both languages, "+widths.length+" widths, keyboard navigation and offline assets passed.");
+  console.log(checked+" matrix cells and 100 headline pairs verified. Both languages, "+widths.length+" widths, keyboard navigation and "+(hostedUrl?"hosted assets":"offline assets")+" passed.");
 }
 
 (async()=>{
   const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || "chrome",headless:true});
   try {
-    await check(await browser.newPage({reducedMotion:"reduce",offline:true}));
+    await check(await browser.newPage({reducedMotion:"reduce",offline:!process.env.EXPLORER_URL}));
   } finally {
     await browser.close();
   }
