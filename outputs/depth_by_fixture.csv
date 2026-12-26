@@ -6,6 +6,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 2037607,Sevilla,Fenerbahçe,pair_min,0,0,0
 2037607,Sevilla,Fenerbahçe,10_minus_full,0,0,0
 2037607,Sevilla,Fenerbahçe,full_minus_pair_min,0,0,0
+2037607,Sevilla,Fenerbahçe,10_minus_pair_min,0,0,0
 2037615,Fenerbahçe,Sevilla,10,8.88888888888889,14.166666666666666,5.277777777777777
 2037615,Fenerbahçe,Sevilla,20,8.88888888888889,12.777777777777777,3.8888888888888875
 2037615,Fenerbahçe,Sevilla,33,8.88888888888889,12.777777777777777,3.8888888888888875
@@ -13,6 +14,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 2037615,Fenerbahçe,Sevilla,pair_min,4.444444444444445,12.777777777777777,8.333333333333332
 2037615,Fenerbahçe,Sevilla,10_minus_full,2.7777777777777786,1.3888888888888893,-1.3888888888888893
 2037615,Fenerbahçe,Sevilla,full_minus_pair_min,1.666666666666666,0.0,-1.666666666666666
+2037615,Fenerbahçe,Sevilla,10_minus_pair_min,4.444444444444445,1.3888888888888893,-3.0555555555555554
 234850,Antalyaspor,Fenerbahçe,10,2.7777777777777777,15.277777777777777,12.5
 234850,Antalyaspor,Fenerbahçe,20,2.7777777777777777,12.5,9.722222222222221
 234850,Antalyaspor,Fenerbahçe,33,2.7777777777777777,8.333333333333332,5.5555555555555545
@@ -20,6 +22,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234850,Antalyaspor,Fenerbahçe,pair_min,2.7777777777777777,6.944444444444445,4.166666666666667
 234850,Antalyaspor,Fenerbahçe,10_minus_full,0.0,8.333333333333332,8.333333333333332
 234850,Antalyaspor,Fenerbahçe,full_minus_pair_min,0.0,0.0,0.0
+234850,Antalyaspor,Fenerbahçe,10_minus_pair_min,0.0,8.333333333333332,8.333333333333332
 234865,Fenerbahçe,Galatasaray,10,20.833333333333332,1.3888888888888888,-19.444444444444443
 234865,Fenerbahçe,Galatasaray,20,20.833333333333332,0,-20.833333333333332
 234865,Fenerbahçe,Galatasaray,33,20.833333333333332,0,-20.833333333333332
@@ -27,6 +30,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234865,Fenerbahçe,Galatasaray,pair_min,2.7777777777777777,0,-2.7777777777777777
 234865,Fenerbahçe,Galatasaray,10_minus_full,18.055555555555554,1.3888888888888888,-16.666666666666664
 234865,Fenerbahçe,Galatasaray,full_minus_pair_min,0.0,0,0.0
+234865,Fenerbahçe,Galatasaray,10_minus_pair_min,18.055555555555554,1.3888888888888888,-16.666666666666664
 234872,Gaziantep,Fenerbahçe,10,0,1.3888888888888888,1.3888888888888888
 234872,Gaziantep,Fenerbahçe,20,0,1.3888888888888888,1.3888888888888888
 234872,Gaziantep,Fenerbahçe,33,0,1.3888888888888888,1.3888888888888888
@@ -34,6 +38,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234872,Gaziantep,Fenerbahçe,pair_min,9.722222222222223,1.3888888888888888,-8.333333333333334
 234872,Gaziantep,Fenerbahçe,10_minus_full,-31.944444444444443,0.0,31.944444444444443
 234872,Gaziantep,Fenerbahçe,full_minus_pair_min,22.22222222222222,0.0,-22.22222222222222
+234872,Gaziantep,Fenerbahçe,10_minus_pair_min,-9.722222222222223,0.0,9.722222222222223
 234884,Ümraniyespor,Fenerbahçe,10,0,4.166666666666666,4.166666666666666
 234884,Ümraniyespor,Fenerbahçe,20,0,4.166666666666666,4.166666666666666
 234884,Ümraniyespor,Fenerbahçe,33,0,4.166666666666666,4.166666666666666
@@ -41,6 +46,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234884,Ümraniyespor,Fenerbahçe,pair_min,5.555555555555555,2.7777777777777777,-2.7777777777777777
 234884,Ümraniyespor,Fenerbahçe,10_minus_full,-5.555555555555555,1.3888888888888884,6.944444444444444
 234884,Ümraniyespor,Fenerbahçe,full_minus_pair_min,0.0,0.0,0.0
+234884,Ümraniyespor,Fenerbahçe,10_minus_pair_min,-5.555555555555555,1.3888888888888884,6.944444444444444
 234892,Fenerbahçe,Kasımpaşa,10,2.7777777777777777,0,-2.7777777777777777
 234892,Fenerbahçe,Kasımpaşa,20,2.7777777777777777,0,-2.7777777777777777
 234892,Fenerbahçe,Kasımpaşa,33,2.7777777777777777,0,-2.7777777777777777
@@ -48,6 +54,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234892,Fenerbahçe,Kasımpaşa,pair_min,4.166666666666666,0,-4.166666666666666
 234892,Fenerbahçe,Kasımpaşa,10_minus_full,0.0,0,0.0
 234892,Fenerbahçe,Kasımpaşa,full_minus_pair_min,-1.3888888888888884,0,1.3888888888888884
+234892,Fenerbahçe,Kasımpaşa,10_minus_pair_min,-1.3888888888888884,0,1.3888888888888884
 234901,Adana Demirspor,Fenerbahçe,10,0,8.333333333333334,8.333333333333334
 234901,Adana Demirspor,Fenerbahçe,20,0,8.333333333333334,8.333333333333334
 234901,Adana Demirspor,Fenerbahçe,33,0,6.944444444444445,6.944444444444445
@@ -55,6 +62,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234901,Adana Demirspor,Fenerbahçe,pair_min,5.555555555555555,6.944444444444445,1.3888888888888893
 234901,Adana Demirspor,Fenerbahçe,10_minus_full,-19.444444444444443,1.3888888888888893,20.833333333333332
 234901,Adana Demirspor,Fenerbahçe,full_minus_pair_min,13.888888888888888,0.0,-13.888888888888888
+234901,Adana Demirspor,Fenerbahçe,10_minus_pair_min,-5.555555555555555,1.3888888888888893,6.944444444444445
 234919,Kayserispor,Fenerbahçe,10,0,0,0
 234919,Kayserispor,Fenerbahçe,20,0,0,0
 234919,Kayserispor,Fenerbahçe,33,0,0,0
@@ -62,6 +70,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234919,Kayserispor,Fenerbahçe,pair_min,0,0,0
 234919,Kayserispor,Fenerbahçe,10_minus_full,0,0,0
 234919,Kayserispor,Fenerbahçe,full_minus_pair_min,0,0,0
+234919,Kayserispor,Fenerbahçe,10_minus_pair_min,0,0,0
 234938,Alanyaspor,Fenerbahçe,10,0,6.666666666666667,6.666666666666667
 234938,Alanyaspor,Fenerbahçe,20,0,6.666666666666667,6.666666666666667
 234938,Alanyaspor,Fenerbahçe,33,0,6.666666666666667,6.666666666666667
@@ -69,6 +78,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234938,Alanyaspor,Fenerbahçe,pair_min,9.444444444444445,6.666666666666667,-2.7777777777777777
 234938,Alanyaspor,Fenerbahçe,10_minus_full,-29.166666666666668,0.0,29.166666666666668
 234938,Alanyaspor,Fenerbahçe,full_minus_pair_min,19.72222222222222,0.0,-19.72222222222222
+234938,Alanyaspor,Fenerbahçe,10_minus_pair_min,-9.444444444444445,0.0,9.444444444444445
 234942,Fenerbahçe,Beşiktaş,10,5.833333333333333,4.166666666666666,-1.666666666666667
 234942,Fenerbahçe,Beşiktaş,20,5.833333333333333,2.7777777777777777,-3.0555555555555554
 234942,Fenerbahçe,Beşiktaş,33,5.833333333333333,2.7777777777777777,-3.0555555555555554
@@ -76,6 +86,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234942,Fenerbahçe,Beşiktaş,pair_min,5.833333333333333,2.7777777777777777,-3.0555555555555554
 234942,Fenerbahçe,Beşiktaş,10_minus_full,0.0,1.3888888888888884,1.3888888888888884
 234942,Fenerbahçe,Beşiktaş,full_minus_pair_min,0.0,0.0,0.0
+234942,Fenerbahçe,Beşiktaş,10_minus_pair_min,0.0,1.3888888888888884,1.3888888888888884
 234955,Fatih Karagümrük,Fenerbahçe,10,0,0,0
 234955,Fatih Karagümrük,Fenerbahçe,20,0,0,0
 234955,Fatih Karagümrük,Fenerbahçe,33,0,0,0
@@ -83,6 +94,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234955,Fatih Karagümrük,Fenerbahçe,pair_min,0,0,0
 234955,Fatih Karagümrük,Fenerbahçe,10_minus_full,0,0,0
 234955,Fatih Karagümrük,Fenerbahçe,full_minus_pair_min,0,0,0
+234955,Fatih Karagümrük,Fenerbahçe,10_minus_pair_min,0,0,0
 234962,Fenerbahçe,Ankaragücü,10,22.499999999999996,9.722222222222221,-12.777777777777775
 234962,Fenerbahçe,Ankaragücü,20,21.11111111111111,5.555555555555555,-15.555555555555555
 234962,Fenerbahçe,Ankaragücü,33,1.3888888888888888,1.3888888888888888,0.0
@@ -90,6 +102,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234962,Fenerbahçe,Ankaragücü,pair_min,0,1.3888888888888888,1.3888888888888888
 234962,Fenerbahçe,Ankaragücü,10_minus_full,22.499999999999996,9.722222222222221,-12.777777777777775
 234962,Fenerbahçe,Ankaragücü,full_minus_pair_min,0,-1.3888888888888888,-1.3888888888888888
+234962,Fenerbahçe,Ankaragücü,10_minus_pair_min,22.499999999999996,8.333333333333332,-14.166666666666664
 234973,Başakşehir,Fenerbahçe,10,0,2.7777777777777777,2.7777777777777777
 234973,Başakşehir,Fenerbahçe,20,0,0,0
 234973,Başakşehir,Fenerbahçe,33,0,0,0
@@ -97,6 +110,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234973,Başakşehir,Fenerbahçe,pair_min,0,0,0
 234973,Başakşehir,Fenerbahçe,10_minus_full,0,2.7777777777777777,2.7777777777777777
 234973,Başakşehir,Fenerbahçe,full_minus_pair_min,0,0,0
+234973,Başakşehir,Fenerbahçe,10_minus_pair_min,0,2.7777777777777777,2.7777777777777777
 234982,Fenerbahçe,İstanbulspor,10,0,0,0
 234982,Fenerbahçe,İstanbulspor,20,0,0,0
 234982,Fenerbahçe,İstanbulspor,33,0,0,0
@@ -104,6 +118,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234982,Fenerbahçe,İstanbulspor,pair_min,0,0,0
 234982,Fenerbahçe,İstanbulspor,10_minus_full,0,0,0
 234982,Fenerbahçe,İstanbulspor,full_minus_pair_min,0,0,0
+234982,Fenerbahçe,İstanbulspor,10_minus_pair_min,0,0,0
 234991,Sivasspor,Fenerbahçe,10,7.222222222222221,8.333333333333332,1.1111111111111107
 234991,Sivasspor,Fenerbahçe,20,7.222222222222221,5.555555555555555,-1.666666666666666
 234991,Sivasspor,Fenerbahçe,33,7.222222222222221,5.555555555555555,-1.666666666666666
@@ -111,6 +126,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 234991,Sivasspor,Fenerbahçe,pair_min,13.055555555555557,5.555555555555555,-7.500000000000002
 234991,Sivasspor,Fenerbahçe,10_minus_full,-2.7777777777777786,2.777777777777777,5.555555555555555
 234991,Sivasspor,Fenerbahçe,full_minus_pair_min,-3.055555555555557,0.0,3.055555555555557
+234991,Sivasspor,Fenerbahçe,10_minus_pair_min,-5.833333333333336,2.777777777777777,8.611111111111112
 235036,Galatasaray,Fenerbahçe,10,0,5.0,5.0
 235036,Galatasaray,Fenerbahçe,20,0,1.6666666666666667,1.6666666666666667
 235036,Galatasaray,Fenerbahçe,33,0,0,0
@@ -118,6 +134,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 235036,Galatasaray,Fenerbahçe,pair_min,0,0,0
 235036,Galatasaray,Fenerbahçe,10_minus_full,0,5.0,5.0
 235036,Galatasaray,Fenerbahçe,full_minus_pair_min,0,0,0
+235036,Galatasaray,Fenerbahçe,10_minus_pair_min,0,5.0,5.0
 247177,Fenerbahçe,Rizespor,10,0,34.72222222222222,34.72222222222222
 247177,Fenerbahçe,Rizespor,20,0,31.944444444444443,31.944444444444443
 247177,Fenerbahçe,Rizespor,33,0,31.944444444444443,31.944444444444443
@@ -125,6 +142,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 247177,Fenerbahçe,Rizespor,pair_min,16.666666666666664,8.333333333333332,-8.333333333333332
 247177,Fenerbahçe,Rizespor,10_minus_full,-23.61111111111111,26.38888888888889,50.0
 247177,Fenerbahçe,Rizespor,full_minus_pair_min,6.944444444444446,0.0,-6.944444444444446
+247177,Fenerbahçe,Rizespor,10_minus_pair_min,-16.666666666666664,26.38888888888889,43.05555555555556
 247187,Fenerbahçe,Kayserispor,10,0,6.944444444444445,6.944444444444445
 247187,Fenerbahçe,Kayserispor,20,0,20.0,20.0
 247187,Fenerbahçe,Kayserispor,33,0,20.0,20.0
@@ -132,6 +150,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 247187,Fenerbahçe,Kayserispor,pair_min,4.166666666666666,20.0,15.833333333333334
 247187,Fenerbahçe,Kayserispor,10_minus_full,-4.166666666666666,-13.055555555555555,-8.88888888888889
 247187,Fenerbahçe,Kayserispor,full_minus_pair_min,0.0,0.0,0.0
+247187,Fenerbahçe,Kayserispor,10_minus_pair_min,-4.166666666666666,-13.055555555555555,-8.88888888888889
 247199,Fenerbahçe,Konyaspor,10,0,16.944444444444443,16.944444444444443
 247199,Fenerbahçe,Konyaspor,20,0,15.555555555555555,15.555555555555555
 247199,Fenerbahçe,Konyaspor,33,0,15.555555555555555,15.555555555555555
@@ -139,6 +158,7 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 247199,Fenerbahçe,Konyaspor,pair_min,0,1.3888888888888888,1.3888888888888888
 247199,Fenerbahçe,Konyaspor,10_minus_full,0,15.555555555555554,15.555555555555554
 247199,Fenerbahçe,Konyaspor,full_minus_pair_min,0,0.0,0.0
+247199,Fenerbahçe,Konyaspor,10_minus_pair_min,0,15.555555555555554,15.555555555555554
 248738,Fenerbahçe,Başakşehir,10,0,2.083333333333333,2.083333333333333
 248738,Fenerbahçe,Başakşehir,20,0,0,0
 248738,Fenerbahçe,Başakşehir,33,0,0,0
@@ -146,3 +166,4 @@ fixture_id,home,away,measure,pre_pp,post_pp,change_pp
 248738,Fenerbahçe,Başakşehir,pair_min,0,0,0
 248738,Fenerbahçe,Başakşehir,10_minus_full,0,2.083333333333333,2.083333333333333
 248738,Fenerbahçe,Başakşehir,full_minus_pair_min,0,0,0
+248738,Fenerbahçe,Başakşehir,10_minus_pair_min,0,2.083333333333333,2.083333333333333

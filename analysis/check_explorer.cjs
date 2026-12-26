@@ -190,6 +190,18 @@ async function check(page) {
   const total=key=>gamesById.reduce((sum,row)=>sum+Number(row[key]),0);
   assert.deepEqual(["valid_post","mismatches","national_snapshots","city_below_10","city_absent"].map(total),
     [1456,100,54,56,44]);
+  const remaining=gamesById.filter(r=>!["247177","247199"].includes(r.fixture_id));
+  assert.deepEqual(["city_below_10","mismatches"].map(k=>remaining.reduce((s,r)=>s+(+r[k]),0)),[26,63]);
+  const bench=report("national_neighbours.csv").filter(r=>r.scope==="all_eligible");
+  const conditional=report("conditional_city_misses.csv").find(r=>r.phase==="post" &&
+    r.spelling==="original" && r.label_rule==="original");
+  assert.deepEqual([conditional.comparable_fixtures,conditional.istanbul_higher,conditional.tied],["18","16","2"]);
+  const benchValues=bench.flatMap(r=>[r.label_miss_pct,r.nearest_miss_pct].map(n=>(+n).toFixed(1)));
+  const benchCounts=bench.map(r=>[r.label_misses,r.pairs]);
+  assert.deepEqual(benchCounts,["istanbul","others"].map(s=>[conditional[s+"_misses"],conditional[s+"_national_top10"]]));
+  assert.deepEqual(await page.locator("#benchmark td b").allTextContents(),benchValues.map(n=>n+"%"));
+  assert.deepEqual(await page.locator("#benchmark td small").allTextContents(),benchCounts.map(([a,b])=>a+" / "+Number(b).toLocaleString("en-US")));
+  assert.match(await text(".story-grid p"),/42% to 56%/);
   const context=report("list_context_by_city.csv");
   assert.equal(context.length,24);
   assert.ok(context.every(r=>+r.changed_cells===0));
@@ -280,6 +292,11 @@ async function check(page) {
     assert.ok(plotted.every((v,i)=>Math.abs(v-expected[i])<0.001));
   }
   assert.match(await text("#contrast"),/\+6\.66.*\+0\.58.*\+13\.66/);
+  const equalGap=intervals.find(r=>r.measure==="10_minus_pair_min");
+  for(const k of ["mean_change_pp","ci95_low_pp","ci95_high_pp"]) {
+    const n=+equalGap[k], value=(n<0?"−":"+")+Math.abs(n).toFixed(2);
+    for(const el of ["#equal-gap","#contrast"]) assert.ok((await text(el)).includes(value));
+  }
   await click('[data-depth="20"]');
   assert.equal(await text(".status strong"), "Both lists");
   await click('[data-example="0"]');
@@ -291,6 +308,8 @@ async function check(page) {
   assert.equal(await text(".status strong"), "Neither list");
   await click('[data-example="2"]');
   await click("#compare summary");
+  assert.equal(await page.getAttribute("#matrix","aria-describedby"),"matrix-help");
+  assert.match(await text("#matrix-help"),/arrow keys.*Enter/);
   await page.focus('#matrix button[aria-pressed=true]');
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
@@ -360,13 +379,25 @@ async function check(page) {
   await page.selectOption("#fixture","2037607");
   assert.match(await text("#times"),/Next day/);
   await click("#spelling-check summary");
+  const selectedStyle=async()=>{
+    const btn=page.locator('#spelling [aria-pressed=true]');
+    await btn.hover();
+    return btn.evaluate(el=>[getComputedStyle(el).color,getComputedStyle(el).backgroundColor]);
+  };
+  const selectedColors=["rgb(7, 23, 46)","rgb(255, 217, 29)"];
+  assert.deepEqual(await selectedStyle(),selectedColors);
   await click("#spelling button:last-child");
+  assert.deepEqual(await selectedStyle(),selectedColors);
   assert.deepEqual(await deltas(),["+4.03","−2.63","+0.30"]);
   assert.deepEqual(await page.locator("#omission-result strong").allTextContents(),["+3.39","+0.32"]);
   await click("#tr");
+  assert.match(await text("#matrix-help"),/yön tuşlarıyla.*Enter/);
   assert.match(await text("#measure-title"),/I ve İ eşdeğer/);
   assert.match(await text("#primary-delta"),/\+3,39.*−0,77.*\+8,06/s);
   assert.match(await text("#paired-delta"),/\+6,66.*\+0,58.*\+13,66/s);
+  assert.match(await text("#equal-gap"),/\+3,74.*−0,91.*\+9,15/);
+  assert.deepEqual(await page.locator("#benchmark td b").allTextContents(),benchValues.map(n=>"%"+n.replace(".",",")));
+  assert.match(await text(".story-grid p"),/%42 ile %56/);
   assert.deepEqual(await page.locator(".city-context td").allTextContents(),contextNumbers.map(s=>s.replace(".",",")));
   await click("#open-example");
   assert.equal(await text("#quick-depth"),"İlk 20’yi göster");

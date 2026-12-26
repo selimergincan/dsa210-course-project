@@ -4,19 +4,21 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 **Fourth in Türkiye, eleventh in İstanbul.** On 15 April, the Fenerbahçe–Ankaragücü hashtag missed İstanbul’s Twitter top ten by a single place.
 
-How often did city and national trends disagree around kickoff, and how much depended on where I stopped reading? I tracked one label per game across **21 Fenerbahçe matches and 12 cities** in the [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW).
+Did city and national trends disagree more after kickoff? I tracked one label per game across **21 Fenerbahçe matches and 12 cities** in the [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW). A **mismatch** means only one list showed the label at the chosen depth.
 
-Top-ten disagreement rose by an estimated **3.39 percentage points** on average after kickoff, though a small decline is also plausible. In [100 of 1,456 comparisons](outputs/headline_pairs.csv) after kickoff, only Türkiye’s top ten contained the label. **In 56 of those 100, the city listed it further down.**
+**Across all games**, top-ten disagreement rose by an estimated **3.39 percentage points** on average. A small decline is also plausible. The April match below went the other way across the 12 cities.
+
+**Where did the lists diverge?** When the label made Türkiye’s top ten after kickoff, İstanbul’s top ten missed it in **53/93** comparisons (57.0%). The other 11 cities missed it in **47/1,029** (4.6%). This [exploratory split](#city-check) also appeared for nearby topics.
 
 [Results](#results) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
 
 ![At 21:10 Türkiye ranked #FBvANK fourth. About two minutes earlier İstanbul ranked it eleventh. The top-ten mismatch rate rose in İstanbul and fell across the 12 cities on average.](outputs/matchday.png)
 
-The blue band marks the top ten. Each half hour contributes one pair of snapshots when both qualify. Nearby symbols are spaced slightly apart to keep both visible. A **mismatch** means just one list contains the label at the chosen depth.
+The blue band marks the top ten. Each half hour contributes one pair of snapshots when both qualify. Nearby symbols are spaced slightly apart to keep both visible.
 
 That day, İstanbul’s mismatches rose from **2 of 6** half hours to **4 of 6**. Looking at the full lists, all 12 intervals agreed. İstanbul was the only city where top-ten disagreement rose that day. The average across all cities fell from 22.50% to 9.72%.
 
-**How typical was 11th place?** Only five of the 100 missed by one spot. City ranks 11–20 account for 18 cases, deeper ranks for 38. The other 44 city lists ended without the label. [Follow the same 100 pairs](EVIDENCE.md#where-were-the-56)
+**Was the label missing or simply lower?** In [56 of the 100 post-kickoff mismatches](outputs/headline_pairs.csv), the city listed it below tenth. This share ranged from **42% to 56%** across four label rules. Under the original rule, 44 city lists lacked the label entirely and only five placed it 11th. [Follow the same 100 pairs](EVIDENCE.md#where-were-the-56)
 
 ![Reading to rank 20 brings the 15 April label into both lists, but brings the 6 April label into Türkiye’s list alone. Across 1,456 pairs, 18 mismatches disappear and nine appear.](outputs/rank-eleven.png)
 
@@ -42,7 +44,7 @@ I compared the three hours before kickoff with the three hours starting at kicko
 
 Each row uses the same **2,903 valid comparisons**. Pooling all post-kickoff pairs gives 100/1,456 = 6.87% at the top ten. Averaging cities equally within each match, then weighting matches equally, gives **6.77%**. Changes use unrounded rates. We resampled whole matches to estimate uncertainty.
 
-**How far apart are the two estimates?** Subtracting the full-list change from the top-ten change within each match gives an average gap of **+6.66 points** (95% interval +0.58 to +13.66). This exploratory comparison measures how much the answer depends on list depth. The interval has no adjustment for multiple comparisons. [Paired calculation](EVIDENCE.md#what-changes-when-list-depth-changes)
+**How much of the gap reflects unequal list lengths?** Subtracting the full-list change from the top-ten change within each match gives a mean gap of **+6.66 points** (95% interval +0.58 to +13.66). Stopping both lists at the shorter length reduces the gap to **+3.74** (−0.91 to +9.15). That interval includes zero. These exploratory intervals have no adjustment for multiple comparisons. [Paired calculation](EVIDENCE.md#what-changes-when-list-depth-changes)
 
 **Does the label matter?** Using pre-match alternatives for two fixtures changes which pairs qualify. The share falls from 56/100 to 45/99. The average change in disagreement moves much less, from +3.39 to +3.33 percentage points. [Check the four label rules](EVIDENCE.md#does-the-headline-depend-on-the-label)
 
@@ -51,7 +53,7 @@ Each row uses the same **2,903 valid comparisons**. Pooling all post-kickoff pai
 <details>
 <summary>See all 21 matches and why the denominator matters</summary>
 
-**How much does one game contribute to the 56?** The 19 January match against Rizespor supplied 25 of the 100 mismatches, including 19 labels below tenth place locally. Without that match the fraction is 37/75 (49.3%). The 56/100 describes these pooled pairs. It does not imply a majority in a typical game. [Counts for each match](outputs/headline_by_fixture.csv)
+**How much do two games contribute to the 56?** Rizespor and Konyaspor supplied 19 and 11 of the 56 lower ranks. Omitting Rizespor leaves 37/75 (49.3%). Omitting both leaves 26/63 (41.3%). I chose these two after counting their contributions. The 56/100 describes pooled pairs, and only eight of the 16 matches with mismatches had a majority below tenth. [Counts for each match](outputs/headline_by_fixture.csv)
 
 ![Before and after rates for each match. For six matches the top-ten rate rose and the full-list rate fell.](outputs/phase_disagreement.svg)
 
@@ -67,7 +69,7 @@ The match label reached at least one top ten much more often after kickoff. Amon
 
 ![City bars split mismatches into labels below tenth place and labels absent from the archived city list. In İstanbul, 25 were below tenth and 28 were absent.](outputs/city-check.png)
 
-**İstanbul differed even on other topics.** After removing the match label, we compared the first nine distinct names remaining on each list. After kickoff, İstanbul shared an average of 3.06 names with Türkiye, compared with 8.15 for the other 11 cities. Some names may still relate to football. These rankings cannot tell us which city reacted first, where supporters live or whether kickoff caused the change. [City checks and limitations](EVIDENCE.md#how-much-does-one-city-matter)
+**Why 53/121 and 53/93?** Of 121 valid İstanbul pairs, 93 contained the label in Türkiye’s top ten. Within these 93, İstanbul missed the match label 57.0% of the time and neighbouring national names 52.7% of the time. The broader city gap makes a football-specific explanation hard to defend. Some nearby names may also concern football. [See the same comparison at 71 shared timestamps](EVIDENCE.md#did-the-city-also-miss-nearby-names)
 
 <details>
 <summary>Does the result depend on choosing exactly ten entries?</summary>

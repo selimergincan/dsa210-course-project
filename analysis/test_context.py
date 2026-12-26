@@ -1,6 +1,7 @@
 import unittest
+from collections import Counter, defaultdict
 
-from audit_context import city_context, first_distinct, headline_sensitivity, per_fixture
+from audit_context import city_context, conditional_cities, first_distinct, headline_sensitivity, per_fixture
 from run_analysis import CITY_REGIONS
 
 
@@ -16,7 +17,7 @@ class ListContextTests(unittest.TestCase):
                 pairs.append(dict(city=city, fixture_id="f", phase=phase, country_record_id=country,
                                   city_record_id=local, cell_10="country_only" if local=="low" else
                                   "both" if local=="high" else "neither"))
-        row, _, alternate, _ = headline_sensitivity(pairs, names, {"f": {"tag"}}, {"f": {"other"}})
+        (row, _, alternate, _), _ = headline_sensitivity(pairs, names, {"f": {"tag"}}, {"f": {"other"}})
         self.assertEqual((row["top20_resolved"], row["top20_resolved_istanbul"]), (1, 1))
         self.assertEqual((row["top20_added"], row["top20_added_istanbul"],
                           row["top20_added_national_snapshots"]), (12, 1, 1))
@@ -31,7 +32,7 @@ class ListContextTests(unittest.TestCase):
                      ("pre", "blank", "blank", "neither"),
                      ("post", "original", "deep", "country_only"),
                      ("post", "new", "blank", "neither"))]
-        old, _, new, _ = headline_sensitivity(pairs, names, {"f": {"a"}}, {"f": {"b"}})
+        (old, _, new, _), _ = headline_sensitivity(pairs, names, {"f": {"a"}}, {"f": {"b"}})
         self.assertEqual(old["below_share_pct"], 100)
         self.assertEqual(new["below_share_pct"], 0)
         self.assertEqual((new["retained"], new["lost"], new["added"]), (0, 12, 12))
@@ -42,11 +43,28 @@ class ListContextTests(unittest.TestCase):
         pairs = [dict(fixture_id="f", city=c, phase=phase, country_record_id="n",
                       city_record_id="c", cell_10="neither")
                  for c in CITY_REGIONS for phase in ("pre", "post")]
-        old, folded, new, _ = headline_sensitivity(pairs, names, {"f": {"i"}}, {"f": {"x"}})
+        (old, folded, new, _), rows = headline_sensitivity(pairs, names, {"f": {"i"}}, {"f": {"x"}})
         self.assertEqual(old["below_share_pct"], "")
         self.assertEqual(folded["added"], 12)
         self.assertEqual(new["city_only"], 12)
         self.assertEqual(new["national_only"], 0)
+        self.assertEqual(len(rows), 8)
+        self.assertEqual([r["others_national_top10"] for r in rows], [0, 0, 11, 11, 0, 0, 0, 0])
+        self.assertEqual(rows[4]["istanbul_miss_pct"], "")
+
+    def test_condition_on_national_presence_and_compare_only_two_sided_matches(self):
+        cells = defaultdict(Counter)
+        # Miss counts are smaller in İstanbul for A but its proportion is larger.
+        for game, a, n, b, m in (("A", 1, 2, 2, 5), ("B", 2, 3, 4, 6),
+                                  ("C", 0, 1, 1, 3), ("D", 1, 1, 0, 0)):
+            cells[game, "post", True].update(country_only=a, both=n-a, neither=2)
+            cells[game, "post", False].update(country_only=b, both=m-b, city_only=1)
+        pre, post = conditional_cities(cells, "ABCD", "original", "original")
+        self.assertEqual((pre["comparable_fixtures"], pre["others_miss_pct"]), (0, ""))
+        self.assertEqual((post["istanbul_misses"], post["istanbul_national_top10"]), (4, 7))
+        self.assertEqual((post["others_misses"], post["others_national_top10"]), (7, 14))
+        self.assertEqual((post["comparable_fixtures"], post["istanbul_higher"],
+                          post["tied"], post["istanbul_lower"]), (3, 1, 1, 1))
 
     def test_exclusion_empty_names_and_repeats_preserve_order(self):
         names = ["", "x", "x", "target", "y", "z"]

@@ -1,0 +1,5 @@
+scope,group,pairs,fixtures,national_snapshots,label_misses,label_miss_pct,nearest_miss_pct,all_other_miss_pct,label_rank_1,one_neighbour,two_neighbours,max_rank_distance
+all_eligible,Istanbul,93,18,93,53,56.98924731182796,52.68817204301075,66.71146953405018,41,43,50,1
+all_eligible,other_cities,1029,18,96,47,4.56754130223518,3.8386783284742467,8.885379548644854,462,484,545,1
+all_cities_paired,Istanbul,71,18,71,40,56.33802816901409,50.70422535211267,65.78638497652582,32,34,37,1
+all_cities_paired,other_cities,781,18,71,42,5.377720870678617,4.673495518565941,9.599516289657133,352,374,407,1

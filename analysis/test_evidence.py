@@ -1,0 +1,52 @@
+"""Reconstruct the worked examples in EVIDENCE.md using only the published CSVs."""
+
+import csv
+import unittest
+from collections import Counter, defaultdict
+from pathlib import Path
+
+
+def rows(filename):
+    with (Path(__file__).resolve().parents[1] / "outputs" / filename).open(
+            encoding="utf-8", newline="") as source:
+        return list(csv.DictReader(source))
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_candidate_vs_primary_pairs(self):
+        windows = rows("paired_windows.csv")
+        candidates = [r for r in windows if r["selection_status"] == "selected"]
+        valid = [r for r in candidates if float(r["time_gap_minutes"]) <= 10
+                 and int(r["minimum_list_length"]) >= 10]
+        self.assertEqual((len(windows), len(candidates)), (3024, 2974))
+        self.assertEqual(Counter(r["phase"] for r in valid), {"pre": 1447, "post": 1456})
+
+    def test_january_example(self):
+        cities = defaultdict(dict)
+        for r in rows("paired_windows.csv"):
+            if r["fixture_id"] != "234850":
+                continue
+            self.assertEqual(r["selection_status"], "selected")
+            self.assertLessEqual(float(r["time_gap_minutes"]), 10)
+            cities[r["city"]][r["phase"], int(r["bin"])] = r["cell_10"]
+        self.assertEqual(len(cities), 12)
+        national = "000000111111"
+        late = {"Eskişehir", "Gaziantep", "Izmir", "Kayseri", "Konya"}
+        self.assertTrue(late.union({"Istanbul"}).issubset(cities))
+        for city, slots in cities.items():
+            local = "001100000000" if city == "Istanbul" else "000000011111" if city in late else national
+            cells = [slots[p, i] for p in ("pre", "post") for i in range(1, 7)]
+            expected = {"00": "neither", "01": "city_only", "10": "country_only", "11": "both"}
+            self.assertEqual(cells, [expected[n + c] for n, c in zip(national, local)], city)
+
+    def test_may_rules_by_depth(self):
+        pilot = rows("may_pairing_audit.csv")
+        for depth in ("10", "50"):
+            group = [r for r in pilot if r["depth"] == depth]
+            self.assertEqual(len({r["city"] for r in group}), 4)
+            totals = [sum(int(r[k]) for r in group)
+                      for k in ("original_pairs", "original_over_10min", "new_pairs")]
+            self.assertEqual(totals, [119, 16, 111])
+            for r in group:
+                self.assertEqual(sum(int(r[k]) for k in ("both", "city_only", "national_only", "neither")),
+                                 int(r["new_pairs"]))

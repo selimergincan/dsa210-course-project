@@ -64,7 +64,8 @@
         <div>
           <div class="eyebrow"><i></i><span data-tr="21 maç · 12 şehir · Maçtan itibaren 3 saat">21 matches · 12 cities · 3 hours from kickoff</span></div>
           <h2 data-tr="İlk 10’un altında ne vardı?">What did the top ten hide?</h2>
-          <p data-tr="1.456 karşılaştırmanın 100’ünde maç etiketi Türkiye’de ilk 10’a girdi, şehirde giremedi. Bunların 56’sında etiket şehir listesinde daha aşağıdaydı. Yalnızca 5’inde açılış örneğindeki gibi tam 11. sıradaydı.">In 100 of 1,456 comparisons, the match label made Türkiye’s top ten but missed the city’s. In 56 of those cases, it appeared further down the city list. Only 5 landed exactly at rank 11, as in the opening example.</p>
+          <p data-tr="1.456 karşılaştırmanın 100’ünde maç etiketi Türkiye’de ilk 10’a girdi, şehirde giremedi. Bunların 56’sında etiket şehir listesinde daha aşağıdaydı. Dört farklı etiket kuralında bu oran %42 ile %56 arasında değişti.">In 100 of 1,456 comparisons, the match label made Türkiye’s top ten but missed the city’s. In 56 of those 100, it appeared further down the city list. This share ranged from 42% to 56% across four label rules.</p>
+          <a class="city-jump" href="#benchmark" data-tr="İstanbul diğer şehirlerden nasıl ayrıştı?">How did İstanbul differ from the other cities?</a>
         </div>
         <div>
           <div id="story-grid" aria-hidden="true"></div>
@@ -143,8 +144,8 @@
           </div>
         </details>
         <details id="compare">
-          <summary><span data-tr="12 şehri karşılaştır">Compare all 12 cities</span><svg><use href="#plus"/></svg></summary>
-          <div class="matrix-body"><p id="matrix-help"></p><div id="matrix"></div><div class="key" id="key"></div></div>
+          <summary><span id="matrix-title" data-tr="12 şehri karşılaştır">Compare all 12 cities</span><svg><use href="#plus"/></svg></summary>
+          <div class="matrix-body"><p id="matrix-help"></p><div id="matrix" role="group" aria-labelledby="matrix-title" aria-describedby="matrix-help"></div><div class="key" id="key"></div></div>
         </details>
       </div>
       <div class="examples"><span data-tr="Örnekler">Try an example</span>
@@ -193,7 +194,7 @@
         <p class="scope" data-tr="Aşağıdaki sonuçlar özgün yazımla hesaplandı. 2.903 çiftin 1.962’sinde (%67,6) listeler farklı uzunluktaydı.">The results below use the original spelling. List lengths differed in 1,962 of 2,903 pairs (67.6%).</p>
         <div class="takeaways">
           <article><h3 data-tr="Ana analiz · İlk 10’daki değişim">Primary · Change in the top ten</h3><strong id="primary-delta"></strong><p data-tr="Bu ortalama artışın %95 güven aralığı sıfırı içeriyor. Küçük bir düşüş de olası.">The 95% interval for this average increase includes zero. A small decline is also plausible.</p></article>
-          <article><h3 data-tr="Ek analiz · İlk 10 ile tam liste arasındaki fark">Exploratory · Top ten versus full lists</h3><strong id="paired-delta"></strong><p data-tr="Her maçta ilk 10’daki değişimden tam listedeki değişimi çıkardık. Bu fark, ölçümün liste sınırına ne kadar bağlı olduğunu gösteriyor.">Within each match we subtracted the full-list change from the top-ten change. This gap measures how much the result depends on where we stop reading.</p></article>
+          <article><h3 data-tr="Ek analiz · İlk 10 ile tam liste arasındaki fark">Exploratory · Top ten versus full lists</h3><strong id="paired-delta"></strong><p id="equal-gap"></p></article>
         </div>
         <p class="scope" data-tr="Birim yüzde puanı. Aralıkları 21 maçı yeniden örnekleyerek hesapladık. Ek karşılaştırmalarda çoklu test düzeltmesi yok. Sıralamalar taraftar sayısını veya farkın nedenini göstermez.">All changes are in percentage points. We resampled the 21 matches for the intervals. Exploratory comparisons have no adjustment for multiple testing. Rankings cannot establish fan counts or causes.</p>
         <details class="conditional" id="games">
@@ -235,6 +236,22 @@
           <p class="units" data-tr="Her satırda uyuşmazlık sayısı / geçerli çift sayısı. Bu farkın nedenini tek başına şehirden çıkaramayız.">Counts show mismatches / valid pairs. The data cannot tell us why cities differ.</p>
         </div>
       </div>
+      <section class="wrap benchmark" id="benchmark" aria-labelledby="benchmark-title">
+        <div>
+          <div class="eyebrow"><i></i><span data-tr="Ek analiz · Başlama anından sonraki 3 saat">Exploratory · Three hours from kickoff</span></div>
+          <h3 id="benchmark-title" data-tr="Fark maç etiketine mi özgü?">Was this specific to the match label?</h3>
+          <p data-tr="Maç etiketinin Türkiye’de ilk 10’a girdiği çiftleri seçtik. Etiket ve ulusal sıralamada hemen yanındaki başlıklar şehrin ilk 10’unda ne sıklıkla yoktu?">We kept pairs with the match label in Türkiye’s top ten. How often did the city’s top ten miss that label or the names ranked immediately beside it nationally?</p>
+        </div>
+        <table>
+          <caption data-tr="Şehrin ilk 10’una giremeyenlerin oranı">Share missing from the city’s top ten</caption>
+          <thead><tr><th scope="col" data-tr="Şehir">City</th><th scope="col" data-tr="Maç etiketi">Match label</th><th scope="col" data-tr="Komşu sıralar">Adjacent ranks</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">İstanbul</th><td><b data-tr="%57,0">57.0%</b><small>53 / 93</small></td><td><b data-tr="%52,7">52.7%</b></td></tr>
+            <tr><th scope="row" data-tr="Diğer 11 şehir">Other 11 pooled</th><td><b data-tr="%4,6">4.6%</b><small data-tr="47 / 1.029">47 / 1,029</small></td><td><b data-tr="%3,8">3.8%</b></td></tr>
+          </tbody>
+        </table>
+        <p class="benchmark-note"><span data-tr="İstanbul diğer başlıklarda da ayrışıyor. Bazıları futbolla ilgili olabilir. İki komşu varsa ortalamalarını aldık. Her kayıt çifti bir kez sayıldı.">The city gap also appears for nearby names. Some may concern football. We averaged two neighbours when both were available and counted each pair once.</span> <a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#did-the-city-also-miss-nearby-names" target="_blank" rel="noopener" data-tr="Aynı saatleri karşılaştır">Compare shared timestamps</a></p>
+      </section>
       <details class="wrap city-context">
         <summary><span data-tr="Maç etiketini çıkarınca gündemler ne kadar benziyor?">How similar were the lists without the match label?</span><svg><use href="#plus"/></svg></summary>
         <p data-tr="İki listeden de maç etiketini çıkardık. Kalan ilk dokuz farklı başlıktan kaç tanesi ortaktı?">We removed the match label from each list. How many of the first nine remaining distinct names did the two lists share?</p>

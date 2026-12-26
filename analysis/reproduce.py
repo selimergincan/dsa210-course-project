@@ -44,6 +44,7 @@ def rebuild(root, raw):
         proc = subprocess.run(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if proc.returncode:
             raise RuntimeError(proc.stdout.decode("utf8", errors="replace"))
+        return proc.stdout
 
     def stage(name):
         run(sys.executable, "-X", "utf8", "-B", f"analysis/{name}.py")
@@ -57,7 +58,7 @@ def rebuild(root, raw):
         check(len(sources) == 78, "Run python analysis/download_data.py first")
         copy_inputs(root, [p.relative_to(ROOT) for p in sources] + [
             "data/dataverse_manifest.csv", "data/fixtures_2023_h1.csv", "data/match_labels.csv",
-            "pilot/fixtures.json", "analysis/audit_label_source_timing.cjs"])
+            "pilot/fixtures.json", "pilot/audit_pairing.py", "analysis/audit_label_source_timing.cjs"])
         for name in ("verify_data", "preflight_coverage", "run_analysis", "summarize_visibility",
                      "audit_equal_depth", "build_explorer_data", "audit_depth_contrasts",
                      "audit_cities", "audit_timing", "audit_headline", "audit_transitions", "audit_primary",
@@ -65,6 +66,9 @@ def rebuild(root, raw):
             stage(name)
         run("node", "analysis/audit_label_source_timing.cjs")
         stage("audit_context")
+        # Keep the five method-development games separate from the 21 study games.
+        pilot = run(sys.executable, "-X", "utf8", "-B", "pilot/audit_pairing.py", "data/raw")
+        (root / "outputs/may_pairing_audit.csv").write_bytes(pilot)
         excluded = {"pre_analysis_versions.json", "selim_pilot_responses.csv",
                     "euroleague_calendar_screen.csv"}
         files = {p.relative_to(ROOT) for p in OUT.iterdir()

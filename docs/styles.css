@@ -255,7 +255,7 @@ td small{display:inline-block;color:var(--muted);margin-left:7px}
 .results-header{gap:14px;flex-wrap:wrap}
 .dark .segments{background:#1c2e49;min-height:42px}
 .dark .segments button{color:white;padding:0 15px}
-.dark .segments button:hover{background:#334561}
+.dark .segments button[aria-pressed=false]:hover{background:#334561}
 .dark .segments [aria-pressed=true]{background:var(--gold);color:var(--navy)}
 .bar-legend{gap:18px;font-size:14px;color:#e2e7ef;margin:24px 0}
 .bar-legend span:before{background:#86acf4;border-radius:2px}
@@ -297,6 +297,23 @@ button.game-row:hover,button.game-row:focus-visible{background:#193659}
 .ci-axis>span{font-size:14px;color:#b3c2da}
 .conditional .interval-note{font-size:15px;color:#c4d2e7}
 .city-check{background:white}
+.city-jump,.benchmark a{display:inline-block;color:#214f9d;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.city-jump{margin-top:10px;font-size:14px}
+.benchmark{display:grid;grid-template-columns:.95fr 1.15fr;gap:18px 7%;border-top:1px solid var(--line);padding-block:32px;break-inside:avoid}
+.benchmark .eyebrow{letter-spacing:1px;font-size:11px}
+.benchmark h3{font-size:clamp(22px,2.2vw,30px);line-height:1.22;letter-spacing:-.03em;margin:12px 0}
+.benchmark p{color:#41506a;line-height:1.6}
+.benchmark caption{text-align:left;font-weight:750;font-size:16px;margin-bottom:8px}
+.benchmark th,.benchmark td{padding:10px 8px;white-space:normal}
+.benchmark td,.benchmark thead th:not(:first-child){text-align:right}
+.benchmark td b{font-size:clamp(18px,2vw,24px);letter-spacing:-.03em}
+.benchmark tbody tr:first-child{background:#edf4ff;color:#184b99}
+.benchmark small{display:block;font-size:12px;margin:0}
+.benchmark-note{grid-column:1/-1;font-size:14px}
+@media (max-width:800px){
+  .benchmark{grid-template-columns:1fr}
+  .benchmark th,.benchmark td{padding:8px 4px;font-size:13px}
+}
 #profile{padding:32px 0 42px;border-top:1px solid var(--line)}
 #profile h2{font-size:clamp(25px,3vw,36px);margin:12px 0}
 #profile p{line-height:1.6;color:var(--muted);max-width:860px}
@@ -517,7 +534,7 @@ footer a{white-space:nowrap}
 /* The GitHub figure uses this same print layout with the opening selection. */
 @media print{
   #quick-check:not([hidden]),#spelling-check,#eleventh{display:none}
-  .story{display:none}
+  .story,.benchmark-note a{display:none}
   :root{--header:0px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   body{background:white}
   .wrap{width:94%}

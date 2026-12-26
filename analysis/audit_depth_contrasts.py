@@ -15,7 +15,7 @@ from build_explorer_data import OUTPUT, outcome, validate
 from run_analysis import CITY_REGIONS, MIN_VALID_BINS, bootstrap_mean_ci, write_csv
 
 DEPTHS = (10, 20, 33, "full", "pair_min")
-CONTRASTS = (("10", "full"), ("full", "pair_min"))
+CONTRASTS = (("10", "full"), ("full", "pair_min"), ("10", "pair_min"))
 
 
 def phase_values(series, start):
@@ -117,7 +117,8 @@ def main():
     # A small separate file lets the offline explorer display uncertainty without
     # creating a circular dependency between the rank export and this audit.
     chart = {r["measure"]: [r["mean_change_pp"], r["ci95_low_pp"], r["ci95_high_pp"]]
-             for r in summaries if r["measure"] in ("10", "full", "pair_min", "10_minus_full")}
+             for r in summaries if r["measure"] in (
+                 "10", "full", "pair_min", "10_minus_full", "10_minus_pair_min")}
     OUTPUT.with_name("intervals.js").write_text(
         f"window.MATCH_INTERVALS = {json.dumps(chart)};\n", encoding="utf-8", newline="\n"
     )

@@ -1,0 +1,9 @@
+label_rule,spelling,phase,istanbul_misses,istanbul_national_top10,istanbul_miss_pct,others_misses,others_national_top10,others_miss_pct,comparable_fixtures,istanbul_higher,tied,istanbul_lower
+original,original,pre,6,22,27.272727272727273,42,247,17.004048582995953,9,4,3,2
+original,original,post,53,93,56.98924731182796,47,1029,4.567541302235179,18,16,2,0
+original,fold_i,pre,6,22,27.272727272727273,42,247,17.004048582995953,9,4,3,2
+original,fold_i,post,55,99,55.55555555555556,54,1091,4.949587534372136,19,17,2,0
+pre_match,original,pre,6,22,27.272727272727273,42,237,17.72151898734177,9,4,3,2
+pre_match,original,post,52,85,61.1764705882353,47,944,4.978813559322034,17,16,1,0
+pre_match,fold_i,pre,6,22,27.272727272727273,42,237,17.72151898734177,9,4,3,2
+pre_match,fold_i,post,54,91,59.34065934065934,54,1006,5.36779324055666,18,17,1,0

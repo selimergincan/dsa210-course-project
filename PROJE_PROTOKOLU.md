@@ -14,7 +14,7 @@ Türkiye ve şehir gündemlerinde bir maçın etiketi ne sıklıkla yalnızca bi
 
 ![15 Nisan’da Türkiye ve İstanbul sıraları. Açık mavi şerit ilk 10’u gösteriyor.](outputs/matchday.png)
 
-21 maçta ilk 10’daki uyuşmazlık oranı ortalama **3,39 yüzde puanı arttı**. %95 güven aralığı −0,77 ile +8,06 puan arasında. Küçük bir azalış da verilerle uyumlu. En somut bulgu sıralamanın nerede kesildiğiyle ilgili. Başlama vuruşundan sonraki 100 uyuşmazlığın 56’sında şehir listesi de etiketi gösteriyordu, ancak daha aşağıda.
+15 Nisan’daki düşüşün tersine, 21 maçta ilk 10’daki uyuşmazlık oranı ortalama **3,39 yüzde puanı arttı**. %95 güven aralığı −0,77 ile +8,06 puan arasında. Küçük bir azalış da verilerle uyumlu. Başlama vuruşundan sonraki 100 uyuşmazlığın 56’sında şehir listesi de etiketi gösteriyordu, ancak daha aşağıda. Dört etiket kuralında bu oran %42 ile %56 arasında değişti.
 
 ## Veri ve özgün katkı
 
@@ -46,13 +46,15 @@ Mayıs pilotunda “Sivas” ifadesi tek başına hangi maçtan söz edildiğini
 
 ## Önceden belirlenen yöntem
 
+**Mayıs pilotu eşleştirme kuralını nasıl değiştirdi?** Türkiye ve şehir kayıtlarını ayrı ayrı yarım saatin orta noktasına göre seçince 119 çiftin 16’sında zaman farkı 10 dakikayı aştı. Sonra aynı yarım saat içindeki şehir kayıtları arasından Türkiye kaydına en yakın olanı seçtik. Böylece bazı aralıklar için farklı bir şehir kaydı bulabildik. Zaman ve uzunluk koşullarıyla [120 aralığın 111’i](outputs/may_pairing_audit.csv) geçerli kaldı. Bu beş maç ana örneklemin dışında tutuldu.
+
 [30 Kasım tarihli Git kaydı](https://github.com/selimergincan/dsa210-course-project/tree/99c5e1bfc559110a94b75fe92b390a16fe410fed) ile [2 Aralık’taki ilk sonuç kaydı](https://github.com/selimergincan/dsa210-course-project/commit/67ea7d86285b405a468e7fbb598afcb8f2574a96) arasında fikstür, etiket sözlüğü ve ana analiz kodu değişmedi. Protokol metni bu sürede genişletildi. Git geçmişi proje içindeki kararların sırasını gösteriyor. Harici bir ön kayıt yapılmadı.
 
 Birincil soru, ilk 10’daki eşit ağırlıklı ortalama uyuşmazlık farkının sıfırdan farklı olup olmadığıydı. İki yönü de değerlendirdik.
 
 1. Başlama anından önceki üç saati ve bu andan itibaren üç saati altışar yarım saate böldük. Başlangıç dahil, bitiş hariç. İkinci dönem maç sırasını da kapsıyor.
 2. Aynı yarım saatte arşivin `as_of` zamanına göre önce orta noktaya en yakın Türkiye kaydını, sonra o kayda en yakın şehir kaydını seçtik. Eşitlikte daha erken kaydı aldık. Hesapta UTC, gösterimde Türkiye saati kullanıldı.
-3. İki kayıt arasında en fazla 10 dakika ve her listede en az 10 başlık aradık. Bir kaydın eksik olduğu 37, zaman farkının büyük olduğu 84 çifti çıkardık. [3.024 olası çiftin](outputs/paired_windows.csv) 2.903’ü kaldı. İncelenen pencerelerde [çelişkili veya yinelenen kayıt](outputs/analysis_metadata.json) bulunmadı.
+3. [3.024 olası çiftin](outputs/paired_windows.csv) 37’sinde bir kayıt eksikti. 13’ünde zaman farkı 15 dakikayı aştı. Tabloda `selected` olarak işaretli 2.974 çiftin 71’i de ana analizdeki 10 dakika sınırını aştı. Kalan 2.903 çiftin tümünde her iki listede en az 10 başlık vardı. İncelenen pencerelerde [çelişkili veya yinelenen kayıt](outputs/analysis_metadata.json) bulunmadı.
 4. Bir tarafta görünen etiket uyuşmazlıktır. İki tarafta da görünmemesi geçerli bir uyumdur. Her maç ve şehirde uyuşmazlık sayısını dönemin geçerli çift sayısına böldük. Her iki dönemde de 6 aralığın en az 4’ü geçerli olan en az 8 ortak şehir gerekiyordu. Tüm maçlarda 12 şehir de koşulu sağladı.
 5. Her şehirde ikinci dönemin oranından birincininkini çıkardık. Önce şehirleri, sonra maçları eşit ağırlıkla ortaladık. [Ham kayıtlardan bağımsız hesaplama](outputs/primary_audit.json) ilk 10 farkını 19/560 olarak doğruladı.
 6. Her maçın tüm şehir ve zamanlarını bir arada tuttuk. Yerine koyma yöntemiyle 21’er maçlık 10.000 örneklem oluşturduk. Rastgele sayı üretecinin başlangıç değeri 20261130. Alt ve üst sınırlar için örneklem ortalamalarının %2,5 ve %97,5 yüzdeliklerini kullandık. Aynı takım ve sınırlı bir dönem incelendiği için diğer takımlara veya yıllara genelleme sınırlı.
@@ -71,7 +73,7 @@ Etiketin en az bir tarafta göründüğü çiftler 271’den 1.122’ye çıktı
 
 ## Liste derinliği ve belirsizlik
 
-**56/100 hangi karşılaştırmalardan geliyor?** Maç başladıktan sonraki 1.456 geçerli çiftte 100 uyuşmazlık, 16 maç ve 54 farklı Türkiye kaydına dayanıyor. Bunların 25’i 19 Ocak’taki Rizespor maçına ait. O maçta 19 kez etiket şehirde 10. sıranın altında kaldı. [Bu maçı çıkarınca](outputs/headline_by_fixture.csv) oran 37/75’e (%49,3) iniyor. 56/100 gözlenen çiftlerin ham oranıdır. Ana sonuçta ise maçlara eşit ağırlık veriliyor.
+**56/100 hangi karşılaştırmalardan geliyor?** Maç başladıktan sonraki 1.456 geçerli çiftte 100 uyuşmazlık, 16 maç ve 54 farklı Türkiye kaydına dayanıyor. Bunların 25’i 19 Ocak’taki Rizespor maçına ait. O maçta 19 kez etiket şehirde 10. sıranın altında kaldı. [Bu maçı çıkarınca](outputs/headline_by_fixture.csv) oran 37/75’e (%49,3), Konyaspor’u da çıkarınca 26/63’e (%41,3) iniyor. Bu iki maçı 56 örneğe en çok katkı yaptıkları için sonradan seçtik. 56/100 gözlenen çiftlerin ham oranıdır. Ana sonuçta ise 21 maça eşit ağırlık veriliyor.
 
 **Şehirde kaçıncı sıradaydı?** [100 karşılaştırmanın saat ve sıralarını](outputs/headline_pairs.csv) tek tek kontrol ettik. Etiket 18 kayıtta 11–20, sekizinde 21–33, 30’unda 34 veya daha sonraki bir sıradaydı. Kalan 44 şehir listesinde yoktu. Açılıştaki 11. sıra yalnızca beş kez görüldü. 33. sıradan sonra bulunan 30 kaydın 17’si Rizespor, 10’u Konyaspor maçındandı.
 
@@ -107,13 +109,17 @@ Farklar yuvarlanmamış oranlardan hesaplandı. Önceden belirlenen ilk 5, 10 ve
 
 **Sonradan eklenen kontroller.** 1.962 çiftte listeler farklı uzunluktaydı. Her çiftte kısa listenin son sırasında durunca maç öncesi 101 uyuşmazlığın 55’i kayboldu, 13 yeni uyuşmazlık oluştu. İkinci dönemde 53’e yalnızca bir tane eklendi. Bütün listelerde bulunan en derin ortak sıra olan 33’te sabit kesimle fark +3,23 puandı. [Eşit uzunluk hesabı](outputs/equal_depth_audit.csv)
 
-Her maçın ilk 10 değişiminden aynı maçın tam liste değişimini çıkardık. Bu [eşlenmiş farkların](outputs/depth_by_fixture.csv) ortalaması +6,66 puan (%95 aralık +0,58 ile +13,66). Tam liste değişiminden eşit uzunluk değişimini çıkarınca sonuç −2,92 puan (−6,10 ile −0,34). İlk 10 ile tam liste karşılaştırması planlıydı. Ek [aralıklar](outputs/depth_contrasts.csv) sonuçlardan sonra hesaplandı. Her biri tek bir karşılaştırmaya ait, çoklu karşılaştırma düzeltmesi uygulanmadı.
+Her maçın ilk 10 değişiminden aynı maçın tam liste değişimini çıkardık. Bu [eşlenmiş farkların](outputs/depth_by_fixture.csv) ortalaması +6,66 puan (%95 aralık +0,58 ile +13,66). İki listeyi de kısa olanın sonunda kesince ilk 10 ile aradaki fark +3,74 puana indi (−0,91 ile +9,15). Bu aralık sıfırı içeriyor. Tam liste değişiminden eşit uzunluk değişimini çıkarınca sonuç −2,92 puan (−6,10 ile −0,34). İlk 10 ile tam liste karşılaştırması planlıydı. Ek [aralıklar](outputs/depth_contrasts.csv) sonuçlardan sonra hesaplandı. Her biri tek bir karşılaştırmaya ait, çoklu karşılaştırma düzeltmesi uygulanmadı.
 
 **Ortanca maçta ne oldu?** [Maç başına değişimlerin](outputs/depth_by_fixture.csv) medyanı ilk 10’da +2,08 puan, tam listelerde sıfırdı. Tam listelerde dokuz maçta azalış, sekizinde eşitlik, dördünde artış görüldü. Gaziantep maçındaki −30,56 puanlık düşüş, maçlar arasındaki farkın büyüklüğünü gösteriyor. Bu ek betimleyici kontrolde de ana ölçüm olarak önceden belirlenen ortalamayı koruduk.
 
 ## İstanbul neden önemli?
 
+**Türkiye’de ilk 10’a giren maç etiketi şehirde ne sıklıkla ilk 10 dışında kaldı?** Başlama anından sonraki üç saatte İstanbul’da 53/93 (%57,0), diğer 11 şehrin toplamında 47/1.029 (%4,6). Burada İstanbul’un 121 geçerli çiftinden yalnızca Türkiye’de etiketin ilk 10’a girdiği 93’üne bakıyoruz. İki tarafta da bu koşulun sağlandığı 18 maçın 16’sında İstanbul’un oranı daha yüksekti, ikisinde eşitti. Sonuçları gördükten sonra yaptığımız bu karşılaştırmada [dört etiket kuralına](outputs/conditional_city_misses.csv) göre İstanbul’un oranı %55,6–61,2, diğer şehirlerinki %4,6–5,4 arasında değişti.
+
 ![İstanbul’da 53 uyuşmazlığın 25’inde etiket şehrin ilk 10 sırasının altındaydı.](outputs/city-check.png)
+
+**Fark bu maçlara mı özgü?** Aynı çiftlerde Türkiye’de maç etiketinin hemen üstünde ve altında yer alan başlıklara baktık. İlk 10’da iki komşu varsa o çift için iki sonucun ortalamasını aldık. Komşu başlıkların şehrin ilk 10’una girememe oranı İstanbul’da %52,7 ve diğer şehirlerde %3,8 çıktı. Yalnızca 12 şehirle de eşleşen [71 ortak Türkiye kaydında](outputs/national_neighbours.csv) bu oranlar %50,7 ve %4,7, maç etiketininki ise %56,3 ve %5,4 oldu. İstanbul’un ayrışması yakın sıralardaki başlıklarda da görülüyor. Bunların bazıları yine futbolla ilgili olabilir. Bu sonuç farkı Fenerbahçe’ye bağlamaya yetmiyor.
 
 İstanbul’un ilk 10 uyuşmazlık sayısı 8/121’den 53/121’e çıktı. Sonuçları gördükten sonra [her şehri sırayla dışarıda bıraktık](outputs/city_influence.csv). İstanbul olmadan 21 maçın ortalama değişimi +0,32 puan, diğer şehirlerden herhangi biri olmadan +3,41 ile +4,08 puan arasındaydı. Ana sonuç 12 şehrin tamamını içeriyor.
 

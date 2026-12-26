@@ -321,8 +321,8 @@
   }
 
   function renderMatrix() {
-    $("matrix-help").textContent = matchKey()+" · "+depthName(depth)+" · "+t("Choose a cell to inspect that city and half hour. Numbers show minutes from kickoff at the start of each interval.",
-      "Şehri ve yarım saati seçmek için bir hücreye dokun. Sayılar, aralığın başladığı dakikayı maç başlangıcına göre gösterir.");
+    $("matrix-help").textContent = matchKey()+" · "+depthName(depth)+" · "+t("Numbers mark the start of each half hour in minutes from kickoff. Select a cell to open the chart, or use the arrow keys and press Enter.",
+      "Sayılar her yarım saatin maç başlangıcına göre kaçıncı dakikada başladığını gösterir. Grafiği açmak için bir hücreye dokun veya yön tuşlarıyla hücreyi seçip Enter’a bas.");
     const keys = [t("Both","İkisi de"),t("Türkiye only","Yalnız Türkiye"),t("City only","Yalnız şehir"),t("Neither","İkisinde de yok"),t("Excluded","Hesap dışı")];
     $("key").innerHTML = states.map((s,i)=>`<span><i class="${s}">${marks[i]}</i>${keys[i]}</span>`).join("");
     const head = series().map((_,i)=>`<span>${i>6?"+":""}${(i-6)*30}</span>`).join("");
@@ -466,9 +466,13 @@
     }).join("")+'<div class="ci-row ci-axis"><div class="ci-ticks"><span>−10</span><span>0</span><span>+10</span></div><span>'+
       t("Percentage points","Yüzde puanı")+'</span></div>';
     const [d,l,h] = chart["10_minus_full"].map(signed);
+    const [adjusted,a,b] = chart["10_minus_pair_min"].map(signed);
+    const equalGap=t("Stopping both lists at the shorter length reduces the gap to "+adjusted+" points (95% interval "+a+" to "+b+").",
+      "İki listeyi de kısa olanın sonunda kesince fark "+adjusted+" puana iniyor (%95 aralık "+a+" ile "+b+").");
+    $("equal-gap").textContent=equalGap;
     $("contrast").textContent = t(
-      "The paired difference was "+d+" points (95% interval "+l+" to "+h+"). Its interval uses the difference within each match, so it can exclude zero even when the individual intervals include zero. We resampled whole matches 10,000 times.",
-      "Eşlenmiş fark "+d+" puan (%95 aralık "+l+" ile "+h+"). Bu aralığı her maçın kendi içindeki farklardan hesapladık. Bu yüzden ayrı ayrı aralıklar sıfırı içerirken farkın aralığı sıfırın üstünde kalabiliyor. Maçları bütün halinde 10.000 kez yeniden örnekledik.");
+      "Subtracting the full-list change from the top-ten change within each match gave a mean gap of "+d+" points (95% interval "+l+" to "+h+"). ",
+      "Her maçın ilk 10 değişiminden tam liste değişimini çıkarınca ortalama fark "+d+" puan oldu (%95 aralık "+l+" ile "+h+"). ")+equalGap;
   }
 
   // Exploratory omission check. Always use the original top ten, irrespective of the other controls.
@@ -616,8 +620,8 @@
          "4 Haziran saat 21.11’de Türkiye listesinde #GSvFB birinci, ocak derbisinde izlediğim #FBvGS ise 27. sıradaydı. Her maçın listelerinde diğer 20 etiketi aradım. Tek örtüşme bu derbide aynı yarım saatteki 11 kayıtta görüldü. Haziran etiketi 11’inde de birinciydi. Listelerden insanların hangi maçı kastettiğini bilemeyiz."),
        "/blob/main/outputs/calendar_label_audit.csv",t("Check all 21 fixtures","21 maçı incele")],
       [t("How much did one game contribute to the 56?","56 karşılaştırmanın kaçı tek maçtan geldi?"),
-       t("The Rizespor game supplied 19 of the 56 cases below rank ten and 25 of the 100 mismatches. Without it the fraction is 37/75. This count pools comparisons. The main estimate gives each of the 21 matches equal weight.",
-         "19 Ocak’taki Rizespor maçında 25 uyuşmazlığın 19’unda etiket şehirde 10. sıranın altındaydı. Bu maç çıkarılınca 56/100 oranı 37/75’e iniyor. Bu sayımda karşılaştırmaları topladık. Ana tahminde 21 maça eşit ağırlık verdik."),
+       t("Rizespor supplied 19 of the 56 lower ranks and 25 of the 100 mismatches. Without it the fraction is 37/75. Omitting Konyaspor as well gives 26/63. These two games contributed the most lower ranks. All 21 games stay in the main estimate.",
+         "19 Ocak’taki Rizespor maçında 25 uyuşmazlığın 19’unda etiket şehirde 10. sıranın altındaydı. Bu maç çıkarılınca oran 37/75’e, Konyaspor da çıkarılınca 26/63’e iniyor. Bu iki maç 56 örneğe en çok katkı yapanlardı. Ana tahminde 21 maçın tamamı var."),
        "/blob/main/outputs/headline_by_fixture.csv",t("See counts by match","Maçlara göre sayılar")],
       [t("Where did the lists come from?","Listeler nereden geldi?"),
        t("The #Secim2023 research archive includes Twitter trends for Türkiye and 12 cities. We matched those records to the football calendar for January–June 2023. Two of 28 fixtures were awarded without play. We used five May games to develop the method and kept the remaining 21 for analysis. The stadium cover is an AI illustration.",

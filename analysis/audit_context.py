@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from statistics import mean
 
 from audit_calendar import calendar_audit
+from audit_neighbours import neighbour_audit
 from audit_cities import valid_pairs
 from audit_equal_depth import selected_names
 from audit_primary import DATA, OUT, check, read_csv, within_roundoff
@@ -50,6 +51,39 @@ def per_fixture(pairs):
     return result
 
 
+def conditional_cities(cells, fixtures, rule, spelling):
+    """Count city misses among pairs where Türkiye listed the label in its top ten.
+
+    Pool the other 11 cities' pairs before comparing with İstanbul inside each
+    match. A one-sided match still contributes to the pooled counts, but cannot
+    contribute to a comparison of the two rates. Shared snapshots can recur.
+    """
+    rows = []
+    for phase in PHASES:
+        totals = Counter()
+        for f in fixtures:
+            local = cells[f, phase, True]
+            others = cells[f, phase, False]
+            a, b = local["country_only"], others["country_only"]
+            n, m = a + local["both"], b + others["both"]
+            totals.update(istanbul_misses=a, istanbul_national_top10=n,
+                          others_misses=b, others_national_top10=m)
+            if n and m:
+                difference = a*m - b*n
+                totals["higher" if difference > 0 else "lower" if difference < 0 else "tied"] += 1
+
+        row = dict(label_rule=rule, spelling=spelling, phase=phase)
+        for group in ("istanbul", "others"):
+            misses, eligible = totals[group+"_misses"], totals[group+"_national_top10"]
+            row[group+"_misses"] = misses
+            row[group+"_national_top10"] = eligible
+            row[group+"_miss_pct"] = 100*misses/eligible if eligible else ""
+        row.update(comparable_fixtures=totals["higher"]+totals["tied"]+totals["lower"],
+                   istanbul_higher=totals["higher"], tied=totals["tied"], istanbul_lower=totals["lower"])
+        rows.append(row)
+    return rows
+
+
 def headline_sensitivity(pairs, names, labels, alternative):
     """Re-select the national-only cases under each rule on the same paired records.
 
@@ -63,12 +97,13 @@ def headline_sensitivity(pairs, names, labels, alternative):
         return [s.replace("ı", "i") for s in values]
 
     folded = {k: fold(v) for k, v in names.items()}
-    output = []
+    output, conditional = [], []
     for rule, dictionary in (("original", labels), ("pre_match", alternative)):
         for merge in (False, True):
             source = folded if merge else names
             chosen = {f: set(fold(tags)) for f, tags in dictionary.items()} if merge else dictionary
             groups = defaultdict(list)
+            cells = defaultdict(Counter)
             hits, below, reverse = set(), 0, 0
             resolved, added = Counter(), Counter()
             added_snapshots = set()
@@ -76,6 +111,7 @@ def headline_sensitivity(pairs, names, labels, alternative):
                 f = r["fixture_id"]
                 national, city = (source[r[side + "_record_id"]] for side in ("country", "city"))
                 cell = classify_presence(national, city, chosen[f])
+                cells[f, r["phase"], r["city"] == "Istanbul"][cell] += 1
                 groups[f, r["city"], r["phase"]].append(cell.endswith("_only"))
                 if i in post:
                     # Membership can change when reading ten more ranks. Count both
@@ -93,7 +129,9 @@ def headline_sensitivity(pairs, names, labels, alternative):
             def change(f):
                 return mean(mean(groups[f, c, "post"]) - mean(groups[f, c, "pre"]) for c in CITY_REGIONS)
 
-            output.append(dict(label_rule=rule, spelling="fold_i" if merge else "original",
+            spelling = "fold_i" if merge else "original"
+            conditional.extend(conditional_cities(cells, labels, rule, spelling))
+            output.append(dict(label_rule=rule, spelling=spelling,
                                valid_post=len(post), national_only=len(hits), city_only=reverse,
                                retained=len(hits & original), lost=len(original - hits), added=len(hits - original),
                                city_below_10=below, city_absent=len(hits)-below,
@@ -102,7 +140,7 @@ def headline_sensitivity(pairs, names, labels, alternative):
                                top20_resolved=resolved.total(), top20_resolved_istanbul=resolved["Istanbul"],
                                top20_added=added.total(), top20_added_istanbul=added["Istanbul"],
                                top20_added_national_snapshots=len(added_snapshots)))
-    return output
+    return output, conditional
 
 
 def city_context(pairs, names, labels):
@@ -158,7 +196,7 @@ def main():
     check(alternative.keys() == labels.keys() and
           {f for f in labels if alternative[f] != labels[f]} == {"247199", "234919"},
           "Unexpected source changes")
-    sensitivity = headline_sensitivity(pairs, names, labels, alternative)
+    sensitivity, conditional = headline_sensitivity(pairs, names, labels, alternative)
     check(sensitivity[0]["national_only"] == 100 and sensitivity[0]["city_below_10"] == 56,
           "Original headline changed")
     timing = {r["scenario"]: r for r in read_csv(OUT / "source_timing_sensitivity.csv")}
@@ -185,7 +223,9 @@ def main():
               "Changed cells", sum(r["changed_cells"] for r in rows))
     write_csv(OUT / "headline_by_fixture.csv", games)
     write_csv(OUT / "headline_sensitivity.csv", sensitivity)
+    write_csv(OUT / "conditional_city_misses.csv", conditional)
     write_csv(OUT / "calendar_label_audit.csv", calendar_audit(pairs, names, labels))
+    write_csv(OUT / "national_neighbours.csv", neighbour_audit(pairs, names, labels, CITY_REGIONS))
     write_csv(OUT / "list_context_by_city.csv", cities)
 
 

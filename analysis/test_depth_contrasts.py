@@ -26,6 +26,18 @@ class DepthContrastTests(unittest.TestCase):
         self.assertEqual(rows["pair_min"]["change_pp"], 0)
         self.assertEqual(rows["10_minus_full"]["change_pp"], 100)
         self.assertEqual(rows["full_minus_pair_min"]["change_pp"], -50)
+        self.assertEqual(rows["10_minus_pair_min"]["change_pp"], 50)
+
+    def test_top_ten_vs_equal_length_resamples_matches_not_interval_endpoints(self):
+        # A national rank of 50 only counts in the full list when the city stops at 49.
+        tail, boundary = [50, 0, 50, 49], [3, 12, 50, 50]
+        fixtures = [dict(id=str(i), home="H", away="A", series={"A": series})
+                    for i, series in enumerate(([tail]*6 + [boundary]*6, [boundary]*6 + [tail]*6))]
+        rows = [r for r in fixture_rows(fixtures) if r["measure"] == "10_minus_pair_min"]
+        self.assertEqual([r["change_pp"] for r in rows], [100, -100])
+        estimate = summarize(rows)[0]
+        self.assertEqual(estimate["mean_change_pp"], 0)
+        self.assertEqual((estimate["ci95_low_pp"], estimate["ci95_high_pp"]), (-100, 100))
 
     def test_paired_uncertainty_uses_the_within_match_difference(self):
         # The underlying estimates vary together, but their paired difference is fixed.
