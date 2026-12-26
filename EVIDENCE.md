@@ -70,7 +70,7 @@ At full depth the count is 100 − 56 + 9 = 53. These observations describe this
 
 **Two different counts happen to equal 53.** There were 53 full-list mismatches across all cities after kickoff. Separately, İstanbul supplied 53 of the 100 top-ten mismatches. Of those 53 İstanbul observations, 25 had a local entry below tenth and 28 had no local entry for that label.
 
-The [headline ledger](outputs/headline_by_fixture.csv) traces the 100 top-ten mismatches to 16 fixtures and 54 distinct national snapshots. The remaining five fixtures had no post-kickoff mismatch, so their conditional shares are undefined. Keeping all 21 games, the raw fraction is 56/100. Omitting each game in turn gives 49.3% to 61.1%. Leaving out 19 January gives the low end, (56 − 19)/(100 − 25). This is a descriptive check on the headline count, separate from the test of the equally weighted change.
+The [headline ledger](outputs/headline_by_fixture.csv) traces the 100 post-kickoff top-ten mismatches to 16 fixtures and 54 distinct national snapshots. Pooling the pairs gives 56/100. Giving each of the 16 fixtures equal weight gives 53.05%, the arithmetic mean of their individual fractions (city_below_10 divided by mismatches). The five fixtures without a post-kickoff mismatch have no defined fraction. Omitting each game in turn gives 49.3% to 61.1% for the pooled share. Leaving out 19 January gives the low end, (56 − 19)/(100 − 25). These descriptive checks use the original label rule and address how the mix of fixtures affects the headline count.
 
 <details>
 <summary>What if both lists stop at the same rank?</summary>

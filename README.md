@@ -53,7 +53,7 @@ Each row uses the same **2,903 valid comparisons**. Pooling all post-kickoff pai
 <details>
 <summary>See all 21 matches and why the denominator matters</summary>
 
-**How much do two games contribute to the 56?** Rizespor and Konyaspor supplied 19 and 11 of the 56 lower ranks. Omitting Rizespor leaves 37/75 (49.3%). Omitting both leaves 26/63 (41.3%). I chose these two after counting their contributions. The 56/100 describes pooled pairs, and only eight of the 16 matches with mismatches had a majority below tenth. [Counts for each match](outputs/headline_by_fixture.csv)
+**How much do individual games contribute to the 56?** Weighting each of the 16 matches with a mismatch equally gives 53.1%, compared with 56% when pooling the pairs. Eight of the 16 matches had a majority below tenth. Rizespor and Konyaspor supplied 19 and 11 of the 56 lower ranks. Omitting both leaves 26/63 (41.3%). I chose these two after counting their contributions. [Counts for each match](outputs/headline_by_fixture.csv) · [Weighting and single-match exclusions](EVIDENCE.md#where-were-the-56)
 
 ![Before and after rates for each match. For six matches the top-ten rate rose and the full-list rate fell.](outputs/phase_disagreement.svg)
 
