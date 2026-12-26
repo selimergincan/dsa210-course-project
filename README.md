@@ -30,7 +30,7 @@ I play football. In my [pilot review](outputs/selim_pilot_responses.csv), “Siv
 
 I checked each match for the other 20 games’ labels. On 4 June, the national list ranked the derby label `#GSvFB` first and January’s reverse fixture label `#FBvGS` 27th. [See where both appeared](outputs/calendar_label_audit.csv)
 
-[Najafi and colleagues, Fig. 6](https://www.nature.com/articles/s41598-024-58006-w#Fig6) already found distinctive trends in İstanbul. My question concerns **where the same match label sits on two lists around kickoff**. I chose matches from the calendar, kept three whose labels never appeared in the paired lists, and changed the cutoff on the very same observations. [Comparison with 18 studies](PROJE_PROTOKOLU.md)
+[Najafi and colleagues, Fig. 6](https://www.nature.com/articles/s41598-024-58006-w#Fig6) found distinctive trends in İstanbul. This project uses the football calendar to choose when to look and follows one label per match across the national and city lists. Changing the cutoff on the same pair shows whether a top-ten miss comes from a lower rank or absence from the returned list. Three scheduled matches whose labels never appeared in the paired lists still contribute to the main comparison. [Comparison with 18 studies](PROJE_PROTOKOLU.md)
 
 ## Results
 

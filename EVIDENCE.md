@@ -42,6 +42,16 @@ The pre-analysis protocol also specified a descriptive rate among pairs where ei
 
 ### Where were the 56?
 
+**Does the time gap change the lower-rank share?** Keeping the original labels and the same snapshot selection, I varied the allowed gap in the [paired records](outputs/paired_windows.csv). I kept post-kickoff selected pairs with at least ten entries per list. Among pairs marked `country_only` at depth 10, `both` at full depth identifies a lower city rank.
+
+| Maximum gap | Eligible pairs | Türkiye only at depth 10 | Listed lower in the city |
+|---|---:|---:|---:|
+| 5 minutes | 1,274 | 89 | 51/89 (57.3%) |
+| 10 minutes | 1,456 | 100 | 56/100 (56.0%) |
+| 15 minutes | 1,490 | 101 | 56/101 (55.4%) |
+
+The smaller samples are subsets of the larger ones. The similar shares describe sensitivity to the gap in these records. The lists were collected at different times, so the label could still move between observations.
+
 Keep the original 100 national-only top-ten pairs fixed. In the [100-row table](outputs/headline_pairs.csv), `date` is the match date and both clocks use Türkiye time (UTC+3). A blank city rank means the label was absent from the returned list. Each row joins to `paired_windows.csv` by fixture, city, phase (`post`) and half hour (`bin` 1–6).
 
 | City rank | Pairs | What another reader would see |
