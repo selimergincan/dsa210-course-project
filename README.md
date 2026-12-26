@@ -18,7 +18,7 @@ The blue band marks the top ten. Each half hour contributes one pair of snapshot
 
 That day, İstanbul’s mismatches rose from **2 of 6** half hours to **4 of 6**. Looking at the full lists, all 12 intervals agreed. İstanbul was the only city where top-ten disagreement rose that day. The average across all cities fell from 22.50% to 9.72%.
 
-**Was the label missing or simply lower?** In [56 of the 100 post-kickoff mismatches](outputs/headline_pairs.csv), the city listed it below tenth. This share ranged from **42% to 56%** across four label rules. Under the original rule, 44 city lists lacked the label entirely and only five placed it 11th. [Follow the same 100 pairs](EVIDENCE.md#where-were-the-56)
+**What did the city’s top ten leave out?** In the 1,456 comparisons from kickoff, the match label made Türkiye’s top ten alone [100 times](outputs/headline_pairs.csv). I followed those same pairs into the full city lists. The label ranked below tenth in **56** and was absent from the returned list in **44**. Only five ranked exactly 11th. Across four label rules, **42% to 56%** of the qualifying city lists showed the label below tenth. [Follow the same 100 pairs](EVIDENCE.md#where-were-the-56)
 
 ![Reading to rank 20 brings the 15 April label into both lists, but brings the 6 April label into Türkiye’s list alone. Across 1,456 pairs, 18 mismatches disappear and nine appear.](outputs/rank-eleven.png)
 
@@ -46,7 +46,7 @@ Each row uses the same **2,903 valid comparisons**. Pooling all post-kickoff pai
 
 **How much of the gap reflects unequal list lengths?** Subtracting the full-list change from the top-ten change within each match gives a mean gap of **+6.66 points** (95% interval +0.58 to +13.66). Stopping both lists at the shorter length reduces the gap to **+3.74** (−0.91 to +9.15). That interval includes zero. These exploratory intervals have no adjustment for multiple comparisons. [Paired calculation](EVIDENCE.md#what-changes-when-list-depth-changes)
 
-**Does the label matter?** Using pre-match alternatives for two fixtures changes which pairs qualify. The share falls from 56/100 to 45/99. The average change in disagreement moves much less, from +3.39 to +3.33 percentage points. [Check the four label rules](EVIDENCE.md#does-the-headline-depend-on-the-label)
+**Does the label matter?** Using pre-match alternatives for two fixtures changes which pairs qualify. The share of those pairs where the city listed the label below tenth falls from 56/100 to 45/99. The estimated change in disagreement goes from +3.39 to +3.33 percentage points. [Check the four label rules](EVIDENCE.md#does-the-headline-depend-on-the-label)
 
 **How much does list length matter?** In 1,962 pairs, the lists differed in length. Before the Gaziantep match, `#GFKvFB` ranked 50th nationally. Adana returned 49 entries. At 49 on each side, the mismatch disappears. Across the study, most of the full-list decline disappears when we make this adjustment. [Paired depth comparisons](outputs/depth_contrasts.csv)
 
