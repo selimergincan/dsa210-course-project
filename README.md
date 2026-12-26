@@ -4,7 +4,7 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 **Fourth in Türkiye, eleventh in İstanbul.** On 15 April, the Fenerbahçe–Ankaragücü hashtag missed İstanbul’s Twitter top ten by a single place.
 
-Did city and national trends disagree more after kickoff? I tracked one label per game across **21 Fenerbahçe matches and 12 cities** in the [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW). A **mismatch** means only one list showed the label at the chosen depth.
+Did city and national trends disagree more after kickoff? I tracked one label per game across **21 Fenerbahçe matches and 12 cities** using the course’s lab-provided [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW). A **mismatch** means only one list showed the selected label at the chosen depth. Fans could discuss the same match under other names.
 
 **Across all games**, top-ten disagreement rose by an estimated **3.39 percentage points** on average. A small decline is also plausible. The April match below went the other way across the 12 cities.
 
