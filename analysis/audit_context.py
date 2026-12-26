@@ -225,7 +225,9 @@ def main():
     write_csv(OUT / "headline_sensitivity.csv", sensitivity)
     write_csv(OUT / "conditional_city_misses.csv", conditional)
     write_csv(OUT / "calendar_label_audit.csv", calendar_audit(pairs, names, labels))
-    write_csv(OUT / "national_neighbours.csv", neighbour_audit(pairs, names, labels, CITY_REGIONS))
+    ledger = []
+    write_csv(OUT / "national_neighbours.csv", neighbour_audit(pairs, names, labels, CITY_REGIONS, ledger))
+    write_csv(OUT / "neighbour_pairs.csv", ledger)
     write_csv(OUT / "list_context_by_city.csv", cities)
 
 

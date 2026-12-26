@@ -4,6 +4,7 @@ import csv
 import unittest
 from collections import Counter, defaultdict
 from pathlib import Path
+from statistics import mean
 
 
 def rows(filename):
@@ -13,6 +14,38 @@ def rows(filename):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_neighbour_rates_from_rank_flags(self):
+        ledger = rows("neighbour_pairs.csv")
+        eligible = {(r["fixture_id"], r["city"], r["bin"]): r for r in rows("paired_windows.csv")
+                    if r["phase"] == "post" and r["selection_status"] == "selected"
+                    and float(r["time_gap_minutes"]) <= 10 and r["cell_10"] in ("both", "country_only")}
+        self.assertEqual(len(ledger), 1122)
+        counts = Counter(r["country_record_id"] for r in ledger)
+        groups = defaultdict(list)
+        for r in ledger:
+            pair = eligible.pop((r["fixture_id"], r["city"], r["bin"]))
+            self.assertEqual(pair["country_record_id"], r["country_record_id"])
+            k = int(r["label_rank"])
+            flags = {i: int(r[f"miss_{i}"]) for i in range(1, 11) if r[f"miss_{i}"] != ""}
+            self.assertTrue(set(flags.values()) <= {0, 1})
+            miss = flags.pop(k)
+            self.assertEqual(miss, int(pair["cell_10"] == "country_only"))
+            adjacent = [v for i, v in flags.items() if abs(i-k) == 1]
+            scores = (miss, mean(adjacent), mean(flags.values()))
+            city = "Istanbul" if r["city"] == "Istanbul" else "other_cities"
+            groups["all_eligible", city].append(scores)
+            if counts[r["country_record_id"]] == 12:
+                groups["all_cities_paired", city].append(scores)
+        self.assertFalse(eligible)
+        self.assertEqual(Counter(near for miss, near, _ in groups["all_eligible", "Istanbul"] if miss),
+                         {1: 42, .5: 7, 0: 4})
+        for r in rows("national_neighbours.csv"):
+            sample = groups.pop((r["scope"], r["group"]))
+            self.assertEqual(len(sample), int(r["pairs"]))
+            for key, values in zip(("label_miss_pct", "nearest_miss_pct", "all_other_miss_pct"), zip(*sample)):
+                self.assertAlmostEqual(100*mean(values), float(r[key]))
+        self.assertFalse(groups)
+
     def test_candidate_vs_primary_pairs(self):
         windows = rows("paired_windows.csv")
         candidates = [r for r in windows if r["selection_status"] == "selected"]

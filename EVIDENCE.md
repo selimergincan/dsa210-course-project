@@ -186,6 +186,15 @@ In 16 of the 18 comparable games after kickoff, İstanbul missed the label more 
 
 ¹ Mean fraction missing among all other distinct names in each national top ten. The last two rows restrict the comparison to the same 71 national snapshots with valid pairs in all 12 cities. Local collection times can still differ.
 
+**Check the opening example.** In the [1,122 paired observations](outputs/neighbour_pairs.csv), filter to fixture `234962`, city `Istanbul`, bin `2`. For each national rank, 0 means the city included that name in its first ten, 1 means it missed it, and a blank skips an empty or repeated name. The three ranks around the label on 15 April give the following result.
+
+| Türkiye rank | 3 | 4 · #FBvANK | 5 |
+|---|---:|---:|---:|
+| In İstanbul’s top ten? | Yes | No | Yes |
+| Miss score | 0 | 1 | 0 |
+
+This pair contributes 1 for the label and (0 + 0)/2 = 0 for its neighbours. This example is unusual. In 42 of İstanbul’s 53 misses, all available neighbours were also missing. In seven cases only one of two neighbours was missing. In just four, all available neighbours were present. The [offline test](analysis/test_evidence.py) rebuilds all twelve percentages from the rank columns. Verifying the names behind those columns still requires the raw archives.
+
 The city gap persists for neighbouring names. Within İstanbul the match label is missed slightly more often than its neighbours and less often than all other names on average. Some of those names may also concern football. Neither benchmark isolates a football effect. This is an exploratory comparison with shared snapshots. [Counts and ranks](outputs/national_neighbours.csv) · [Calculation](analysis/audit_neighbours.py)
 
 ### How much else did the two lists share?
@@ -281,4 +290,4 @@ Here every city contributed six pairs per phase. The game therefore went from 2/
 
 The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
 
-**Reproduction record, 26 December 2026.** We verified the four saved file fingerprints, validated the 78 local archives and ran 70 Python tests. Starting with the local archives, the runner regenerated 38 files in temporary storage. All matched after normalizing line endings. The count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshot previews. This includes the May pairing audit, four conditional city comparisons per phase and the comparison with adjacent ranks. The full check used previously downloaded archives. The browser test opens each of the 100 pairs, confirms the two timestamps and ranks, then checks the same observation at a deeper cutoff. It also checks both directions of the change at rank 11.
+**Reproduction record, 26 December 2026.** We verified the four saved file fingerprints, validated the 78 local archives and ran 71 Python tests. Starting with the local archives, the runner regenerated 39 files in temporary storage. All matched after normalizing line endings. The count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshot previews. This includes the May pairing audit, four conditional city comparisons per phase and the comparison with adjacent ranks. The full check used previously downloaded archives. The browser test opens each of the 100 pairs, confirms the two timestamps and ranks, then checks the same observation at a deeper cutoff. It also checks both directions of the change at rank 11.

@@ -24,13 +24,15 @@ def compare_names(national, local, label):
     present = set(local[:10])
     distance = min(abs(i - position) for i in ranks.values())
     near = [name for name, i in ranks.items() if abs(i - position) == distance]
-    return dict(rank=position, label_missed=int(label not in present),
+    flags = {rank: int(name not in present) for name, rank in ranks.items()}
+    flags[position] = int(label not in present)
+    return dict(rank=position, label_missed=int(label not in present), flags=flags,
                 near_miss=mean(int(name not in present) for name in near),
                 all_miss=mean(int(name not in present) for name in ranks),
                 distance=distance, neighbours=len(near))
 
 
-def neighbour_audit(pairs, names, labels, cities):
+def neighbour_audit(pairs, names, labels, cities, ledger=None):
     """Also require all cities to share the same national timestamp as a sensitivity check."""
     coverage = defaultdict(set)
     scores = []
@@ -46,6 +48,10 @@ def neighbour_audit(pairs, names, labels, cities):
             check(score["label_missed"] == (row["cell_10"] == "country_only"), "City outcome changed")
             check(row["city"] not in coverage[key], "Repeated city at a national timestamp")
             coverage[key].add(row["city"])
+            if ledger is not None:
+                ledger.append(dict(fixture_id=row["fixture_id"], city=row["city"], bin=row["bin"],
+                                   country_record_id=key, label_rank=score["rank"],
+                                   **{f"miss_{i}": score["flags"].get(i, "") for i in range(1, 11)}))
             scores.append(dict(score, key=key, city=row["city"], fixture=row["fixture_id"]))
     output = []
     for scope in ("all_eligible", "all_cities_paired"):
