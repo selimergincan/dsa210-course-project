@@ -38,6 +38,19 @@ Each valid city–time pair falls into one of four cells depending on whether th
 
 The pre-analysis protocol also specified a descriptive rate among pairs where either first-10 list contained the label. Of 271 label-visible pairs before kickoff, 50 were mismatches (18.5%). After kickoff, 100 of 1,122 label-visible pairs were mismatches (8.9%). This pooled calculation counts raw city–time pairs, so some Turkey snapshots recur across cities. It complements the equal-weight main result but does not replace it.
 
+### Same matches and cities, different denominators
+
+Could the drop from 18.5% to 8.9% simply reflect which cities and matches enter the comparison? In this exploratory check, I kept the same 119 match–city combinations across 11 matches and used the same weights in both rows.
+
+| Pairs counted within each combination | Before | From kickoff | Change in percentage points |
+|---|---:|---:|---:|
+| All valid pairs | 9.22% | 13.36% | +4.14 |
+| Label in at least one top ten | 27.08% | 14.12% | −12.97 |
+
+The numerator stays the same within each period. Removing pairs where both top tens lacked the label raises the earlier rate much more. Changing the denominator alone can reverse the direction even with the same groups and weights. Visibility itself can change around kickoff. Selecting on it limits this comparison to a subset and cannot establish a causal effect.
+
+To reproduce from the [group counts](outputs/visibility_by_city_fixture_phase.csv), set both `minimum_list_length` and `depth` to 10. Of 252 combinations, 119 had positive `either_visible_bins` before kickoff and 216 from kickoff. Keep the 119 positive in both periods. Divide `mismatch_bins` first by `valid_bins`, then separately by `either_visible_bins`. Average cities equally within each match, then matches equally. Subtract before rounding. The primary estimate retains all 21 matches.
+
 **What changes below rank ten?** Before kickoff, scanning the full lists added 85 mismatches and resolved 34 others, taking the count from 50 to 101. After kickoff, all 100 top-ten mismatches had the label in Turkey's first ten only. **In 56 of those pairs the city list also carried the label further down.** Scanning the full lists resolved those 56 and added just 9, taking the count from 100 to 53. [Paired observations](outputs/paired_windows.csv) · [Counts by depth](outputs/visibility_by_depth_phase.csv)
 
 ### Where were the 56?

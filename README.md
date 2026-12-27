@@ -4,9 +4,9 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 **Fourth in Türkiye, eleventh in İstanbul.** On 15 April, the Fenerbahçe–Ankaragücü hashtag missed İstanbul’s Twitter top ten by a single place.
 
-Did city and national trends disagree more after kickoff? I tracked one label per game across **21 Fenerbahçe matches and 12 cities** using the course’s lab-provided [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW). A **mismatch** means only one list showed the selected label at the chosen depth. Fans could discuss the same match under other names.
+How often did just one of the two top tens show the match label in the three hours before kickoff and the three hours from kickoff? I tracked one label per game across **21 Fenerbahçe matches and 12 cities** using the course’s lab-provided [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW). A **mismatch** means only one list showed the selected label at the chosen depth. Fans could discuss the same match under other names.
 
-**Across all games**, top-ten disagreement rose by an estimated **3.39 percentage points** on average. A small decline is also plausible. The April match below went the other way across the 12 cities.
+**Across all games**, top-ten disagreement rose by an estimated **3.39 percentage points** on average. The 95% interval runs from −0.77 to +8.06 points, so a small decline is also plausible. The April match below went the other way across the 12 cities.
 
 **Where did the lists diverge?** When the label made Türkiye’s top ten after kickoff, İstanbul’s top ten missed it in **53/93** comparisons (57.0%). The other 11 cities missed it in **47/1,029** (4.6%). This [exploratory split](#city-check) also appeared for nearby topics.
 
@@ -60,6 +60,8 @@ Each row uses the same **2,903 valid comparisons**. Pooling all post-kickoff pai
 At the top ten, disagreement rose in 13 matches, fell in four and stayed unchanged in four. Only six matches showed both a top-ten rise and a full-list decline. The median match changed by +2.08 points at the top ten and 0.00 on the full lists. The full-list average of −3.27 points therefore deserves some context. The largest decline alone was −30.56 points against Gaziantep. [All match changes](outputs/depth_by_fixture.csv)
 
 The match label reached at least one top ten much more often after kickoff. Among just those visible pairs, the raw fraction of mismatches **fell** from 50/271 (18.5%) to 100/1,122 (8.9%). The main question counts every valid pair, including those where both lists lacked the label. [Counts and denominators](outputs/visibility_by_depth_phase.csv)
+
+**Can the denominator alone reverse the result?** Yes. In an [exploratory comparison of the same 119 match–city combinations](EVIDENCE.md#same-matches-and-cities-different-denominators), disagreement rose from 9.22% to 13.36% across all valid pairs. Counting only pairs where at least one top ten showed the label, it fell from 27.08% to 14.12%. Both calculations cover the same 11 matches with identical weights.
 
 </details>
 

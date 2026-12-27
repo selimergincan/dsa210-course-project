@@ -73,6 +73,8 @@ Birincil soru, ilk 10’daki eşit ağırlıklı ortalama uyuşmazlık farkını
 
 Etiketin en az bir tarafta göründüğü çiftler 271’den 1.122’ye çıktı. [Bu çiftler içindeki ham uyuşmazlık](outputs/visibility_by_depth_phase.csv) 50/271’den (%18,5) 100/1.122’ye (%8,9) indi. 252 maç–şehir grubunun ilk dönemde 133’ünde, ikinci dönemde 36’sında etiket hiç görünmediği için bu koşullu oran tanımsız. Ana hesap her iki tarafta da görünmeyenleri içeriyor ve şehirlerle maçlara eşit ağırlık veriyor.
 
+**Aynı maç ve şehirlerde yalnızca paydayı değiştirirsek ne olur?** [Keşifsel kontrolde](EVIDENCE.md#same-matches-and-cities-different-denominators) her iki dönemde de etiketin en az bir ilk 10 listesinde göründüğü 119 maç–şehir grubunu sabit tuttum. Bu 11 maçta şehirleri maç içinde, ardından maçları eşit ağırlıklandırdım. Tüm geçerli çiftlerde uyuşmazlık %9,22’den %13,36’ya çıktı. Etiketin iki ilk 10 listesinde de bulunmadığı çiftleri çıkarınca %27,08’den %14,12’ye indi. Pay aynı kaldı. İki listede de görünmeme durumu maç öncesinde daha yaygın olduğu için paydayı daraltmak ilk dönemin oranını daha çok yükseltti. Görünürlüğe göre seçilen bu alt grup ana analizdeki 21 maçın yerini tutmuyor.
+
 ## Liste derinliği ve belirsizlik
 
 **56/100 hangi karşılaştırmalardan geliyor?** Maç başladıktan sonraki 1.456 geçerli çiftte 100 uyuşmazlık, 16 maç ve 54 farklı Türkiye kaydına dayanıyor. Bunların 25’i 19 Ocak’taki Rizespor maçına ait. O maçta 19 kez etiket şehirde 10. sıranın altında kaldı. [Bu maçı çıkarınca](outputs/headline_by_fixture.csv) oran 37/75’e (%49,3), Konyaspor’u da çıkarınca 26/63’e (%41,3) iniyor. Bu iki maçı 56 örneğe en çok katkı yaptıkları için sonradan seçtik. 56/100 gözlenen çiftlerin ham oranıdır. Ana sonuçta ise 21 maça eşit ağırlık veriliyor.
