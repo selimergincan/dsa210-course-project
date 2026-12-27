@@ -195,6 +195,10 @@ async function check(page) {
   page.setDefaultTimeout(5000);
   const response = await page.goto(hostedUrl || pathToFileURL(path.resolve(__dirname,"../docs/index.html")).href);
   if (hostedUrl) assert.equal(response.status(), 200);
+  const repo = "https://github.com/selimergincan/dsa210-course-project";
+  assert.equal(await page.locator("a.repo").getAttribute("href"), repo);
+  assert.equal(await page.getByRole("link",{name:"Read the full study",exact:true}).getAttribute("href"),
+               repo+"/blob/main/README.md");
   await page.evaluate(() => document.fonts.ready);
   assert.ok(await page.evaluate(() => document.fonts.check("80px Anton") && document.fonts.check('16px "DM Sans"')));
   const text = selector => page.locator(selector).innerText();
