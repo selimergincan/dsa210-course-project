@@ -2,7 +2,7 @@
 
 Selim Ergincan · DSA 210 · Sabancı Üniversitesi · 28 Aralık 2026
 
-[İngilizce rapor](README.md) · [Tekrar üretim](EVIDENCE.md#rebuild) · [Ön analiz protokolü](outputs/protocol_pre_analysis.md) · [Dosya parmak izleri](outputs/pre_analysis_versions.json)
+[Etkileşimli siteyi aç](https://selimergincan.github.io/dsa210-course-project/) · [İngilizce rapor](README.md) · [Tekrar üretim](EVIDENCE.md#rebuild) · [Ön analiz protokolü](outputs/protocol_pre_analysis.md) · [Dosya parmak izleri](outputs/pre_analysis_versions.json)
 
 Bu belge sonuçlar alındıktan sonra güncellendi. İlk analiz 2 Aralık 2026’da yapıldı. O tarihte kaydedilen protokol, sözlük, fikstür ve analiz kodu ayrı tutuldu. Aşağıda önceden belirlenen ölçümle sonuçları gördükten sonra eklenen incelemeleri ayırıyorum.
 

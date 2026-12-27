@@ -181,6 +181,12 @@ async function check(page) {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("requestfailed", request => errors.push(request.url()));
+  if (hostedUrl) {
+    page.setDefaultNavigationTimeout(30000);
+    page.on("response", response => {
+      if (response.status() >= 400) errors.push(response.status()+" "+response.url());
+    });
+  }
   page.on("request", request => {
     if (/^https?:/.test(request.url()) && (!hostedRoot || !request.url().startsWith(hostedRoot))) {
       errors.push("Unexpected network dependency: " + request.url());

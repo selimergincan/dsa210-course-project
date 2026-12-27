@@ -2,6 +2,8 @@
 
 Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
+**[Open the interactive study · Etkileşimli siteyi aç →](https://selimergincan.github.io/dsa210-course-project/)**
+
 **Fourth in Türkiye, eleventh in İstanbul.** About 40 minutes into Fenerbahçe–Ankaragücü on 15 April, `#FBvANK` missed İstanbul’s Twitter top ten by one place. When a match label made Türkiye’s top ten but missed a city’s, where did it go?
 
 I tracked one label per game across **21 matches and 12 cities** in the course’s [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW). In the three hours from kickoff, [100 of 1,456 national–city pairs](outputs/headline_pairs.csv) fit that pattern. I read further down **those same 100 city lists**. **56 ranked the label below tenth and 44 did not list it.** The 56 represent 3.85% of all 1,456 pairs.
@@ -117,7 +119,7 @@ For 66 of the 100 post-kickoff mismatches, the national label was in the top ten
 
 ## Explorer
 
-The study and figures are readable here on GitHub. For the interactive version in English or Turkish, open `docs/index.html` from a local copy in a browser. All [site files](docs/) work offline.
+[Launch the explorer](https://selimergincan.github.io/dsa210-course-project/) and switch between **EN** and **TR** at the top. To use it offline, open `docs/index.html` from a local copy of the [site files](docs/).
 
 - Select **See the example**, then **Show top 20**. Both lists now contain `#FBvANK`. Under **How can rank 11 flip the result?**, open 6 April at the top ten and repeat the same step.
 - Select **100 top-ten misses** and choose **34+**. Open the 15 April example on the chart. İstanbul ranked the label 49th. Compare **Full lists** with **Equal length** to see what happens when Türkiye’s list ends at 48.
