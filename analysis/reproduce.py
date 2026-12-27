@@ -66,6 +66,8 @@ def rebuild(root, raw):
             stage(name)
         run("node", "analysis/audit_label_source_timing.cjs")
         stage("audit_context")
+        stage("audit_fixture_names")
+        stage("audit_pilot_labels")
         # Keep the five method-development games separate from the 21 study games.
         pilot = run(sys.executable, "-X", "utf8", "-B", "pilot/audit_pairing.py", "data/raw")
         (root / "outputs/may_pairing_audit.csv").write_bytes(pilot)
@@ -73,25 +75,27 @@ def rebuild(root, raw):
                     "euroleague_calendar_screen.csv"}
         files = {p.relative_to(ROOT) for p in OUT.iterdir()
                  if p.suffix in {".csv", ".json", ".svg"} and p.name not in excluded}
-        files.update(Path("docs") / f for f in ("data.js", "intervals.js", "timing.js"))
+        files.update(Path("docs") / f for f in ("data.js", "intervals.js", "timing.js", "names.js"))
         files.update(p.relative_to(root) for folder in ("docs", "outputs")
                      for p in (root / folder).iterdir() if p.is_file())
     else:
         copy_inputs(root, ["docs/data.js", "data/fixtures_2023_h1.csv", "data/match_labels.csv",
                            "outputs/paired_windows.csv", "outputs/timing_brackets.csv",
                            "outputs/visibility_by_city_fixture_phase.csv", "outputs/overall_summary.csv",
-                           "outputs/fixture_phase_summary.csv", "outputs/equal_depth_audit.csv"])
+                           "outputs/fixture_phase_summary.csv", "outputs/equal_depth_audit.csv",
+                           "outputs/fixture_name_ranks.csv"])
         stage("audit_depth_contrasts")
         stage("audit_cities")
         stage("audit_headline")
         stage("audit_transitions")
+        run(sys.executable, "-X", "utf8", "-B", "analysis/audit_fixture_names.py", "--offline")
         pairs = valid_pairs(read_csv(OUT / "paired_windows.csv"),
                             read_csv(OUT / "visibility_by_city_fixture_phase.csv"))
         write_csv(root / "outputs/headline_by_fixture.csv", per_fixture(pairs))
         files = {Path("outputs") / f for f in ("depth_contrasts.csv", "depth_by_fixture.csv",
                  "cutoff_profile.csv", "city_influence.csv", "headline_by_fixture.csv", "headline_pairs.csv",
-                 "top20_transitions.csv")}
-        files.add(Path("docs/intervals.js"))
+                 "top20_transitions.csv", "fixture_names.csv", "fixture_name_pairs.csv")}
+        files.update([Path("docs/intervals.js"), Path("docs/names.js")])
     compare(root, sorted(files))
 
 

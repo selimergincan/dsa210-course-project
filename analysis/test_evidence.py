@@ -3,6 +3,7 @@
 import csv
 import unittest
 from collections import Counter, defaultdict
+from fractions import Fraction
 from pathlib import Path
 from statistics import mean
 
@@ -14,6 +15,32 @@ def rows(filename):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_same_groups_two_denominators(self):
+        groups = defaultdict(list)
+        for r in rows("paired_windows.csv"):
+            if (r["selection_status"] == "selected" and float(r["time_gap_minutes"]) <= 10
+                    and int(r["minimum_list_length"]) >= 10):
+                groups[r["fixture_id"], r["city"], r["phase"]].append(r["cell_10"])
+        phases = ("pre", "post")
+        visible = [{(f, c) for (f, c, p), values in groups.items()
+                    if p == phase and set(values) - {"neither"}} for phase in phases]
+        eligible = visible[0] & visible[1]
+        matches = {f for f, _ in eligible}
+        self.assertEqual((len(visible[0]), len(visible[1]), len(eligible), len(matches)),
+                         (119, 216, 119, 11))
+        for conditional, expected in [
+                (False, [Fraction(73, 792), Fraction(529, 3960)]),
+                (True, [Fraction(13, 48), Fraction(559, 3960)])]:
+            rates = []
+            for phase in phases:
+                by_match = defaultdict(list)
+                for f, city in eligible:
+                    cells = groups[f, city, phase]
+                    n = len(cells) - (cells.count("neither") if conditional else 0)
+                    by_match[f].append(Fraction(sum(v.endswith("_only") for v in cells), n))
+                rates.append(mean(mean(v) for v in by_match.values()))
+            self.assertEqual(rates, expected)
+
     def test_neighbour_rates_from_rank_flags(self):
         ledger = rows("neighbour_pairs.csv")
         eligible = {(r["fixture_id"], r["city"], r["bin"]): r for r in rows("paired_windows.csv")

@@ -49,9 +49,9 @@ const SAME_DAY_EVIDENCE = {
     strict_label: "#GSvFB",
   },
   "248738": {
-    source_timing: "highlight-source timestamp unavailable; pre-match exact-label corroboration found",
-    source_timing_evidence: "The label dictionary cites an official atv highlights video; its exact publication time could not be confirmed from the cited YouTube page.",
-    pre_match_evidence: "A 11 June article published at 09:31 quotes Fenerbahçe's 10 June official squad post with #FBvİBFK, before the 20:45 kickoff.",
+    source_timing: "post-kickoff highlights source; pre-match exact-label corroboration found",
+    source_timing_evidence: "The atv video page lists datePublished and uploadDate as 2023-06-11T13:40:32-07:00 (23:40:32 TRT), after the 20:45 kickoff. Checked 28 December 2026.",
+    pre_match_evidence: "An 11 June article published at 09:31 quotes Fenerbahçe's 10 June official squad post with #FBvİBFK, before the 20:45 kickoff.",
     pre_match_source_url: "https://www.yenisafak.com/spor/kupada-final-gunu-4537569",
     strict_label: "#FBvİBFK",
   },
@@ -176,7 +176,7 @@ function main() {
     if (!timing) {
       if (label.label_type === "canonical_fixture_pair") {
         timing = "official fixture record; event schedule predates kickoff";
-        evidence = "Canonical pair is formed from the official fixture ledger; exact webpage publication timestamp is not used.";
+        evidence = "The fixture ledger joins short team names in official home-away order. The exact webpage publication timestamp is not used.";
       } else if (label.source_date < matchDate) {
         timing = "source calendar date precedes fixture date";
         evidence = "The archived label-source date is earlier than the local fixture date.";
@@ -306,7 +306,7 @@ function main() {
       interpretation: "Post hoc descriptive sensitivity; #FBvKNY replaces #FBvKON, and the Kayserispor-Fenerbahçe canonical pair replaces #KYSvFB.",
     },
     {
-      scenario: "exclude_two_fixtures_whose_cited_hashtag_source_is_post_kickoff",
+      scenario: "exclude_two_hashtags_without_verified_pre_kickoff_corroboration",
       n_fixtures: excludedPre.length,
       pre_mean_mismatch_rate: mean(excludedPre),
       post_mean_mismatch_rate: mean(excludedPost),

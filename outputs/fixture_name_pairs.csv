@@ -1,0 +1,8 @@
+fixture_id,date,bin,city,fixture_name,national_time_trt,city_time_trt,national_primary_rank,city_primary_rank,national_fixture_name_rank,city_fixture_name_rank
+234938,2023-03-19,1,Istanbul,Alanyaspor - Fenerbahçe,19:13:23,19:11:04,6,,18,19
+234938,2023-03-19,3,Istanbul,Alanyaspor - Fenerbahçe,20:13:03,20:09:58,1,,13,23
+247187,2023-04-06,4,Adana,Fenerbahçe - Kayserispor,22:12:36,22:14:09,9,,23,24
+247187,2023-04-06,4,Eskişehir,Fenerbahçe - Kayserispor,22:12:36,22:08:44,9,,23,21
+247187,2023-04-06,4,Istanbul,Fenerbahçe - Kayserispor,22:12:36,22:10:17,9,,23,24
+247187,2023-04-06,4,Konya,Fenerbahçe - Kayserispor,22:12:36,22:11:50,9,,23,20
+247187,2023-04-06,4,Mersin,Fenerbahçe - Kayserispor,22:12:36,22:13:23,9,,23,21

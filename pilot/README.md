@@ -1,6 +1,8 @@
 # Mayıs 2023 Fenerbahçe pilotu
 
-Mayıs’taki beş maçı etiket ve zaman eşleme kurallarını geliştirmek için kullandık. Bu karşılaşmalar ana analizdeki 21 maça dahil edilmedi. Pilot yalnızca maç başladıktan sonraki üç saati ve dört şehri kapsıyor.
+Mayıs’taki beş maçı etiket ve zaman eşleme kurallarını geliştirmek için kullandık. Bu karşılaşmalar ana analizdeki 21 maça dahil edilmedi. Zaman eşleme pilotunda maçın başlama anından itibaren üç saati ve dört şehri kullandık. Beş maç × dört şehir × altı yarım saat, 120 olası çift verdi.
+
+Ayrı bir [etiket incelemesinde](../analysis/prepare_pilot_blind_audit.py) aynı dört şehir ve Türkiye için hem maçtan önceki hem de başlama anından itibaren üçer saatteki bütün kayıtlardan aday ifadeleri seçtik. [Yanıtlar](../outputs/selim_pilot_responses.csv) bu ikinci çalışmaya ait. Seçilen örnekler, etiketlerin ne sıklıkta doğru eşleştiğini ölçmeye yetmez.
 
 ## Kaynak ve tekrar çalıştırma
 

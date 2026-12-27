@@ -1,0 +1,5 @@
+rule,depth,fixtures,fixtures_with_hit,pre_both,pre_country_only,pre_city_only,pre_neither,pre_changed_cells,pre_weighted_pct,post_both,post_country_only,post_city_only,post_neither,post_changed_cells,post_weighted_pct,change_pp,post_country_only_with_city_below_10
+primary,10,21,18,221,48,2,1176,0,3.373015873015873,1022,100,0,334,0,6.765873015873016,3.392857142857143,56
+primary,full,21,18,612,87,14,734,0,6.865079365079365,1081,53,0,322,0,3.5978835978835977,-3.267195767195767,
+plus_fixture_name,10,21,18,221,48,4,1174,2,3.505291005291005,1022,100,0,334,0,6.765873015873016,3.2605820105820107,63
+plus_fixture_name,full,21,19,869,68,8,502,259,5.092592592592593,1116,40,0,300,38,2.698412698412698,-2.3941798941798944,
