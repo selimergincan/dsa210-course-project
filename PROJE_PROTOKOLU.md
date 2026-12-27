@@ -14,7 +14,9 @@ Türkiye ve şehir gündemlerinde bir maçın etiketi ne sıklıkla yalnızca bi
 
 ![15 Nisan’da Türkiye ve İstanbul sıraları. Açık mavi şerit ilk 10’u gösteriyor.](outputs/matchday.png)
 
-15 Nisan’daki düşüşün tersine, 21 maçta ilk 10’daki uyuşmazlık oranı ortalama **3,39 yüzde puanı arttı**. %95 güven aralığı −0,77 ile +8,06 puan arasında. Küçük bir azalış da verilerle uyumlu. Başlama vuruşundan sonraki 1.456 çiftin 100’ünde etiket yalnızca Türkiye’de ilk 10’a girdi. Aynı 100 şehir listesinin 56’sında etiket daha aşağıdaydı, 44’ünde yoktu. Bu 56 kayıt tüm çiftlerin %3,85’ini oluşturuyor. Maç başına tek ifade kullanan dört etiket kuralında bu oran %42 ile %56 arasında değişti.
+**Maçlar başlayınca iki liste daha sık mı ayrıştı?** Etiket hangi tarafta olursa olsun, yalnızca bir listenin ilk 10’una girdiğinde uyuşmazlık saydık. Başlama vuruşundan önceki ve sonraki üçer saati karşılaştırdık. Her şehre ve maça eşit ağırlık verince 21 maçtaki ortalama değişim **+3,39 yüzde puanı** oldu. %95 güven aralığı −0,77 ile +8,06 puan arasında. Küçük bir azalış da verilerle uyumlu.
+
+**%56 ile %3,85 neden farklı?** Başlama vuruşundan itibaren [1.456 çiftin 100’ünde](outputs/headline_pairs.csv) etiket Türkiye’de ilk 10’a girdi, şehirde giremedi. Şehir listelerinin 56’sında etiket daha alt sıradaydı, 44’ünde hiç yoktu. Aynı 56 kayıt, **100 uyuşmazlığın %56’sını** ve **1.456 karşılaştırmanın %3,85’ini** oluşturuyor. Maç başına tek ifade seçen [dört ayrı kuralda](EVIDENCE.md#does-the-headline-depend-on-the-label) uyuşmazlıklar içindeki alt sıra payı %42 ile %56 arasında değişti.
 
 **Etiket yoksa maçın adı da mı yok?** 19 Mart’ta saat 19.11.04’te İstanbul listesinde `#ALYvFB` yoktu. Oysa `Alanyaspor - Fenerbahçe` aynı listede 19. sıradaydı. Özgün etiketi içermeyen [44 listenin yedisinde](outputs/fixture_name_pairs.csv) iki takımın adı birlikte geçiyordu. Bu yüzden bir etiketin görünmemesinden maçın şehirde konuşulmadığı sonucunu çıkaramayız.
 
