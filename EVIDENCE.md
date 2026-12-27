@@ -12,7 +12,7 @@ The primary question allowed a change in either direction. Did average disagreem
 
 Selim plays football and chose Fenerbahçe for this study. Given only *Sivas*, he could not tell which match it referred to. He marked *Fenerbahçe - Sivasspor* as match-specific. With city, time and list position hidden, the 11 distinct pilot labels yielded three match-specific judgments, one reference to another sporting branch and seven ambiguous cases. The dates in the response table come from matching the team names to the fixture calendar. We sampled 12 of 26 eligible names from a targeted pool and set aside one spelling variant seen in calibration. The three specific judgments map to two fixtures. Five judgments lack an explicit reason. This one-reader exercise illustrates ambiguity and cannot establish accuracy. The main dictionary stayed fixed. [Selection record](outputs/selim_pilot_blind_audit.metadata.json) · [Pilot responses](outputs/selim_pilot_responses.csv)
 
-During the Gezi Park protests, [Varol and colleagues, Table 3 and Fig. 3](https://varollab.com/data/publications/files/2014-websci-gezi.pdf) monitored the national and 12 city top tens. In the archive used here, [Najafi and colleagues, Fig. 6](https://www.nature.com/articles/s41598-024-58006-w#Fig6) identified İstanbul, Eskişehir and Diyarbakır as distinctive in their trending topics. This study fixes the dates by the football calendar and checks the **same pair of lists** at different depths. That separates a specific match label ranked below tenth from one absent from that city snapshot. [Comparison with 18 studies](PROJE_PROTOKOLU.md)
+During the Gezi Park protests, [Varol and colleagues, Table 3 and Fig. 3](https://varollab.com/data/publications/files/2014-websci-gezi.pdf) monitored the national and 12 city top tens. In the archive used here, [Najafi and colleagues, Fig. 6](https://www.nature.com/articles/s41598-024-58006-w#Fig6) identified İstanbul, Eskişehir and Diyarbakır as distinctive in their trending topics. [Van Horn and colleagues, pp. 9–10](https://dhq-static.digitalhumanities.org/pdf/000271.pdf#page=9) explain why a national appearance can precede a local one when observations stop at ten. Here the football calendar fixes the dates and the longer lists let us check the **same pair of snapshots** at different depths. That separates a specific match label ranked below tenth from one absent from that city snapshot. [Comparison with 18 studies](PROJE_PROTOKOLU.md)
 
 ### Can a label appear during another match?
 
@@ -77,6 +77,8 @@ Keep the original 100 national-only top-ten pairs fixed. In the [100-row table](
 | 21–33 | 8 | Reading the first 33 entries finds these eight too. |
 | 34 or deeper | 30 | Rizespor contributed 17 and Konyaspor 10. |
 | Absent | 44 | The archived city list ended without this label. |
+
+**Was it usually just one place?** Of the 56 lower ranks, 5 were at 11, 13 were at ranks 12–20 and 38 were at 21 or deeper (8 + 30). The paired lists need not be simultaneous. We cannot infer which location took up the topic first.
 
 **One match shows why the boundary matters.** On 15 April at 21:08:06 in İstanbul, `#FBvANK` was 11th. Later, at 23:16:00, it was 49th of 50. The paired national list at 23:17:34 ranked it second but ended at 48. The full lists agree. Truncating both at 48 drops the city entry. This is the only one of the 56 cases lost at the shorter length.
 

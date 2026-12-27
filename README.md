@@ -37,7 +37,9 @@ I play football. In my [pilot review](outputs/selim_pilot_responses.csv), “Siv
 
 The tag `#SVSvFB` appears in the dictionaries for both Sivas games. Even the order of teams can mislead. On 4 June, Türkiye ranked `#GSvFB` first and January’s reverse fixture tag `#FBvGS` 27th. [Check for shared labels](EVIDENCE.md#can-a-label-appear-during-another-match)
 
-[Najafi and colleagues, Fig. 6](https://www.nature.com/articles/s41598-024-58006-w#Fig6) found distinctive trends in İstanbul. This project uses the football calendar to choose when to look and follows one label per match across the national and city lists. Changing the cutoff on the same pair shows whether a top-ten miss comes from a lower rank or absence from the returned list. Even the [three matches whose labels never appeared](EVIDENCE.md#what-was-in-the-three-windows-with-no-label-hit) stayed in the main comparison. [Comparison with 18 studies](PROJE_PROTOKOLU.md)
+[Najafi and colleagues, Fig. 6](https://www.nature.com/articles/s41598-024-58006-w#Fig6) documented İstanbul’s distinctive trends in this archive. [Van Horn and colleagues, pp. 9–10](https://dhq-static.digitalhumanities.org/pdf/000271.pdf#page=9) suggested that a national trend might already rank 11th or lower in a city. Their US lists stopped at ten.
+
+The football calendar tells me when to look, even for the [three matches whose labels never appeared](EVIDENCE.md#what-was-in-the-three-windows-with-no-label-hit). The longer lists let me measure how far below tenth the label was in the very same city snapshot. Of the 56 lower ranks, **only 5 were exactly 11th**, like the opening example. Another 13 were 12th to 20th, and 38 were below 20th. [All 100 ranks and absences](EVIDENCE.md#where-were-the-56) · [Comparison with 18 studies](PROJE_PROTOKOLU.md)
 
 ## Results
 
