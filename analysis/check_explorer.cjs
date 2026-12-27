@@ -15,6 +15,40 @@ function report(file) {
   });
 }
 
+async function checkFixtureNames(page) {
+  const examples=report("fixture_name_pairs.csv");
+  const original=report("headline_pairs.csv").filter(r=>!r.city_rank);
+  const key=r=>[r.fixture_id,r.city,+r.bin+5].join("|");
+  const byKey=new Map(original.map(r=>[key(r),r]));
+  assert.equal(original.length,44);
+  assert.equal(examples.length,7);
+  assert.deepEqual(await page.evaluate(()=>window.FIXTURE_NAMES),
+    Object.fromEntries(examples.map(r=>[key(r),[+r.national_fixture_name_rank,+r.city_fixture_name_rank]])));
+  await page.locator("#names summary").click();
+  const select=page.locator("#name-case");
+  assert.equal(await select.locator("option").count(),7);
+  for (const [index,r] of examples.entries()) {
+    await select.selectOption({index});
+    const orig=byKey.get(key(r));
+    assert.deepEqual(await page.locator("#name-ranks tbody th").allTextContents(),[orig.label,r.fixture_name]);
+    assert.deepEqual(await page.locator("#name-ranks small").allTextContents(),[orig.national_time_trt,orig.city_time_trt]);
+    assert.deepEqual(await page.locator("#name-ranks td").allTextContents(),
+      ["#"+orig.national_rank,"Absent","#"+r.national_fixture_name_rank,"#"+r.city_fixture_name_rank]);
+    await page.locator("#name-chart").click();
+    assert.equal(await page.inputValue("#city"),r.city);
+    assert.equal(await page.inputValue("#fixture"),r.fixture_id);
+    const selected=page.locator("#chart button").nth(+r.bin+5);
+    assert.match(await selected.getAttribute("aria-label"),/Top 10/);
+    assert.ok(await selected.evaluate(el=>el===document.activeElement));
+    assert.deepEqual(await page.locator(".series strong").allTextContents(),["#"+orig.national_rank,"—"]);
+  }
+  await page.locator("#tr").click();
+  assert.equal(await select.inputValue(),"6");
+  assert.deepEqual(await page.locator("#name-ranks td").allTextContents(),["#9","Yok","#23","#21"]);
+  await page.locator("#en").click();
+  await page.locator("#open-example").click();
+}
+
 async function checkHeadline(page) {
   const pairs=report("headline_pairs.csv");
   assert.equal(pairs.length,100);
@@ -186,9 +220,19 @@ async function check(page) {
     await page.locator("#eleventh").screenshot({path:path.resolve(__dirname,"../outputs/rank-eleven.png"),
       style:".switch-examples small{display:none}#eleventh{border-radius:0}header{visibility:hidden}"});
   }
+  if (process.argv.includes("--preview") || process.argv.includes("--names-preview")) {
+    await page.setViewportSize({width:1120,height:900});
+    await page.locator("#names summary").click();
+    await page.locator("#name-case").selectOption("0");
+    await page.locator("#story").screenshot({path:path.resolve(__dirname,"../outputs/label-check.png"),
+      style:`header{visibility:hidden}#trace,#names summary,#name-case,.name-proof label,#name-chart,.city-jump{display:none}
+        .name-layout{padding-block:25px}.name-proof::before{content:"19 March · Alanyaspor – Fenerbahçe · TRT";font-weight:700}`});
+    await page.locator("#names summary").click();
+  }
   await checkTransitions(page);
   assert.equal(await page.locator("#story-grid i").count(),100);
   assert.equal(await page.locator("#story-grid i.absent").count(),44);
+  await checkFixtureNames(page);
   await checkHeadline(page);
   const gamesById=report("headline_by_fixture.csv");
   assert.equal(gamesById.length,21);
@@ -454,7 +498,7 @@ async function check(page) {
     }
   }
   assert.deepEqual(errors,[]);
-  console.log(checked+" matrix cells and 100 headline pairs verified. Both languages, "+widths.length+" widths, keyboard navigation and "+(hostedUrl?"hosted assets":"offline assets")+" passed.");
+  console.log(checked+" matrix cells, 100 headline pairs and 7 fixture names verified. Both languages, "+widths.length+" widths, keyboard navigation and "+(hostedUrl?"hosted assets":"offline assets")+" passed.");
 }
 
 (async()=>{

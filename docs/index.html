@@ -11,6 +11,7 @@
   <script defer src="data.js"></script>
   <script defer src="intervals.js"></script>
   <script defer src="timing.js"></script>
+  <script defer src="names.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -52,10 +53,10 @@
       <div class="wrap">
         <div class="eyebrow"><i></i><span data-tr="Fenerbahçe · Twitter gündemi · 2023">Fenerbahçe · Twitter trends · 2023</span></div>
         <h1><span data-tr="İLK 10’UN">BEYOND THE</span><br><em data-tr="ÖTESİNDE">TOP TEN</em></h1>
-        <p data-tr="15 Nisan’da, maç başladıktan yaklaşık 40 dakika sonra, Fenerbahçe–Ankaragücü etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. Şehrin ilk 10’una girmeyi tek sıra farkla kaçırdı.">About 40 minutes after kickoff on 15 April, the Fenerbahçe–Ankaragücü hashtag ranked 4th in Türkiye and 11th in İstanbul. It missed the city’s top ten by one place.</p>
+        <p data-tr="15 Nisan’da maç başladıktan yaklaşık 40 dakika sonra Fenerbahçe–Ankaragücü etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. Peki 21 maç boyunca şehirlerin ilk 10’u neleri dışarıda bıraktı?">About 40 minutes into the 15 April match, the Fenerbahçe–Ankaragücü hashtag ranked 4th in Türkiye and 11th in İstanbul. Across 21 matches, what did the cities’ top tens leave out?</p>
         <div class="actions">
           <a class="primary" id="open-example" href="#explorer"><span data-tr="Örneği gör">See the example</span><svg><use href="#down"/></svg></a>
-          <a class="ghost" href="#story" id="all-pairs"><span data-tr="100 karşılaştırma">All 100 pairs</span><svg><use href="#next"/></svg></a>
+          <a class="ghost" href="#story" id="all-pairs"><span data-tr="100 uyuşmazlık">100 top-ten misses</span><svg><use href="#next"/></svg></a>
         </div>
       </div>
     </section>
@@ -64,16 +65,34 @@
         <div>
           <div class="eyebrow"><i></i><span data-tr="21 maç · 12 şehir · Maçtan itibaren 3 saat">21 matches · 12 cities · 3 hours from kickoff</span></div>
           <h2 data-tr="İlk 10’un altında ne vardı?">What did the top ten hide?</h2>
-          <p data-tr="1.456 karşılaştırmanın 100’ünde maç etiketi Türkiye’de ilk 10’a girdi, şehirde giremedi. Bunların 56’sında etiket şehir listesinde daha aşağıdaydı. Dört farklı etiket kuralında bu oran %42 ile %56 arasında değişti.">In 100 of 1,456 comparisons, the match label made Türkiye’s top ten but missed the city’s. In 56 of those 100, it appeared further down the city list. This share ranged from 42% to 56% across four label rules.</p>
+          <p data-tr="1.456 çiftin 100’ünde maç etiketi Türkiye’de ilk 10’a girdi, şehirde giremedi. Aynı 100 şehir listesinin 56’sında etiket daha aşağıdaydı, 44’ünde hiç yoktu. Maç başına tek ifade seçen dört kuralda alt sıra oranı %42 ile %56 arasında değişti.">In 100 of 1,456 pairs, the match label made Türkiye’s top ten but missed the city’s. Reading down those same 100 city lists, I found the label below tenth in 56 and absent in 44. Across four rules using one label per game, the share below tenth ranged from 42% to 56%.</p>
           <a class="city-jump" href="#benchmark" data-tr="İstanbul diğer şehirlerden nasıl ayrıştı?">How did İstanbul differ from the other cities?</a>
         </div>
         <div>
           <div id="story-grid" aria-hidden="true"></div>
           <div class="story-key"><span><b id="below-count"></b> <span data-tr="10. sıranın altında">below rank 10</span></span><span><b id="absent-count"></b> <span data-tr="şehir listesinde yok">absent from the city list</span></span></div>
-          <small data-tr="Her kare bir şehir ve yarım saati gösteriyor. 100 kare 54 farklı Türkiye kaydına dayanıyor.">Each square represents one city in one half hour. The 100 squares share 54 national snapshots.</small>
+          <small data-tr="Her kare bir şehir ve yarım saati gösteriyor. 100 kare 54 Türkiye kaydına dayanıyor. 56 mavi kare 1.456 çiftin %3,85’ini oluşturuyor.">Each square represents one city in one half hour. The 100 squares share 54 national snapshots. The 56 blue squares account for 3.85% of all 1,456 pairs.</small>
           <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#where-were-the-56" data-tr="Maçlara göre dağılımı incele">See how the 100 pairs are spread across matches</a>
         </div>
       </div>
+      <details class="wrap" id="names">
+        <summary><span data-tr="Etiketin olmadığı 44 listede başka ne vardı?">What else appeared in the 44 lists?</span><svg><use href="#plus"/></svg></summary>
+        <div class="name-layout">
+          <div>
+            <div class="eyebrow" data-tr="Keşifsel kontrol · Aynı kayıtlar">Exploratory check · Same snapshots</div>
+            <h3 data-tr="44 listenin 7’sinde maçın adı vardı">7 of 44 listed the fixture by name</h3>
+            <p data-tr="21 maçın her birinde fikstürdeki iki takım adını ev sahibi önce gelecek şekilde birlikte aradım. Yedi eşleşme de 10. sıranın altındaydı. İkisi 19 Mart’a, beşi 6 Nisan’daki tek bir Türkiye kaydına ait.">For all 21 matches I also looked for the two team names together, home team first. All seven hits were below tenth. Two came from 19 March. The other five share one national snapshot on 6 April.</p>
+            <p data-tr="Kalan 37 listede iki ifadeyi de bulamadım. Başka bir yazım yine gözden kaçabilir. İlk 10’daki 100 uyuşmazlık aynı kaldı.">Neither expression appeared in the remaining 37 lists. Other wording could still be missed. The same 100 top-ten mismatches remained.</p>
+            <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#what-if-we-also-look-for-the-fixture-name" data-tr="21 maçta hesabı nasıl tekrarladık?">How we checked all 21 matches</a>
+          </div>
+          <div class="name-proof">
+            <label for="name-case" class="kicker" data-tr="7 çiftten birini seç · Türkiye saati">Choose one of 7 pairs · Local time</label>
+            <select id="name-case"></select>
+            <div id="name-ranks" aria-live="polite" aria-atomic="true"></div>
+            <button id="name-chart" class="text-link"><span data-tr="Özgün etiketi grafikte gör">See the original label on the chart</span><svg><use href="#down"/></svg></button>
+          </div>
+        </div>
+      </details>
       <details class="wrap" id="trace">
         <summary><span data-tr="Şehirde kaçıncı sıradaydı?">Explore the 100 pairs by city rank</span><svg><use href="#plus"/></svg></summary>
         <div class="trace-layout">
@@ -91,7 +110,7 @@
         </div>
         <p data-tr="Tüm listelerde görebildiğimiz son ortak sıra 33. Bu sıranın altındaki 30 kaydın 27’si Rizespor ve Konyaspor maçlarından geldi.">Rank 33 was the last position available on every list. The Rizespor and Konyaspor games accounted for 27 of the 30 cases below that line.</p>
         <p><a href="https://github.com/selimergincan/dsa210-course-project/blob/main/outputs/headline_pairs.csv" target="_blank" rel="noopener" data-tr="100 kaydın saatlerini, sıralarını ve liste uzunluklarını GitHub’da incele">Inspect all 100 timestamps, ranks and list lengths on GitHub</a></p>
-        <p><strong data-tr="Etiket seçimi önemli.">The label matters.</strong> <span data-tr="İki maçta maç öncesi kaynaklardan farklı ifadeler seçilirse karşılaştırmaya giren kayıtlar da değişiyor. Şehirde 10. sıranın altında görünenlerin oranı 56/100’den 45/99’a iniyor.">Using labels from pre-match sources for two games changes which pairs qualify. The share listed below tenth in the city falls from 56/100 to 45/99.</span> <a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#does-the-headline-depend-on-the-label" target="_blank" rel="noopener" data-tr="Dört kuralı karşılaştır">Compare all four rules</a></p>
+        <p><strong data-tr="Etiket seçimi önemli.">The label matters.</strong> <span data-tr="Konyaspor için maç öncesi paylaşımındaki #FBvKNY etiketini, 4 Mart için Kayserispor - Fenerbahçe adını kullandığımızda şehirde 10. sıranın altında görünenlerin oranı 56/100’den 45/99’a iniyor.">Substituting the pre-match hashtag #FBvKNY for Konyaspor and the fixture name Kayserispor - Fenerbahçe for 4 March lowers the share below tenth from 56/100 to 45/99.</span> <a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#does-the-headline-depend-on-the-label" target="_blank" rel="noopener" data-tr="Dört kuralı karşılaştır">Compare all four rules</a></p>
       </details>
     </div>
     <noscript><p class="wrap">Enable JavaScript for the explorer or <a href="https://github.com/selimergincan/dsa210-course-project#readme">read the full study on GitHub</a>.</p></noscript>
@@ -214,6 +233,7 @@
         <details class="conditional">
           <summary><span data-tr="Etiketin göründüğü çiftlerde uyuşmazlık neden azaldı?">Why did disagreement fall among pairs with a visible label?</span><svg><use href="#plus"/></svg></summary>
           <p data-tr="Maçtan önce çiftlerin 271’inde etiket ilk 10 listelerinden en az birinde görünüyordu. Başlama saatinden sonra bu sayı 1.122’ye çıktı. Uyuşmazlık sayısı 50’den 100’e yükselirken görünür çiftlerdeki payı %18,5’ten %8,9’a düştü. Bu ham sayımın paydasında, iki listede de etiketin görünmediği aralıklar yer almıyor. Ana hesap tüm geçerli aralıkları kullanıyor ve şehirlerle maçlara eşit ağırlık veriyor.">The number of pairs with the label in at least one top ten grew from 271 to 1,122. Mismatches doubled from 50 to 100, but their share of those visible pairs fell from 18.5% to 8.9%. This pooled count excludes pairs where both lists lacked the label. The main analysis includes all valid pairs and weights cities and matches equally.</p>
+          <p><a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#same-matches-and-cities-different-denominators" data-tr="Aynı 119 maç–şehir grubunda yalnızca paydayı değiştirince ne oluyor?">What happens if we change only the denominator in the same 119 match–city groups?</a></p>
         </details>
       </div>
     </section>
@@ -241,13 +261,13 @@
         <div>
           <div class="eyebrow"><i></i><span data-tr="Ek analiz · Başlama anından sonraki 3 saat">Exploratory · Three hours from kickoff</span></div>
           <h3 id="benchmark-title" data-tr="Fark maç etiketine mi özgü?">Was this specific to the match label?</h3>
-          <p data-tr="İstanbul’da 93 kayıt çiftinin 53’ünde maç etiketi ilk 10’a giremedi. Türkiye listesinde etiketin hemen üstündeki ve altındaki başlıklardan kaçı İstanbul’da ilk 10’un dışında kaldı?">İstanbul missed the match label in 53 of 93 pairs. In those 53, how many names immediately above or below it in Türkiye’s list also missed the city’s top ten?</p>
+          <p data-tr="İstanbul’un 121 geçerli çiftinin 93’ünde etiket Türkiye’de ilk 10’a girdi. Bunların 53’ünde İstanbul’da ilk 10’a giremedi. O 53 çiftte, Türkiye’nin ilk 10’unda etiketin hemen yanındaki başlıklardan kaçı İstanbul’un ilk 10’u dışında kaldı?">In 93 of İstanbul’s 121 valid pairs, Türkiye ranked the label in its top ten. İstanbul missed it in 53 of those 93. In those 53 cases, how many neighbours of the label in Türkiye’s top ten also missed İstanbul’s top ten?</p>
           <ul class="miss-split">
             <li><b>42</b> <span data-tr="Tüm komşular">All available</span></li>
             <li><b>7</b> <span data-tr="İkisinden biri">One of two</span></li>
             <li><b>4</b> <span data-tr="Hiçbiri">None</span></li>
           </ul>
-          <p data-tr="15 Nisan bu son dört örnekten biri. Türkiye’de 3. ve 5. sıradaki başlıklar İstanbul’un ilk 10’undaydı. Aralarındaki maç etiketi İstanbul’da 11. sıradaydı.">15 April was one of those four. Türkiye’s third and fifth names made İstanbul’s top ten. The match label between them ranked 11th locally.</p>
+          <p data-tr="15 Nisan’daki 21.10 Türkiye kaydı son dört örnekten biri. Türkiye’de 3. ve 5. sıradaki başlıklar İstanbul’un ilk 10’undaydı. Aralarındaki maç etiketi İstanbul’da 11. sıradaydı.">The national snapshot at 21:10 on 15 April was one of those four. Türkiye’s third and fifth names made İstanbul’s top ten. The match label between them ranked 11th locally.</p>
         </div>
         <table>
           <caption data-tr="Şehrin ilk 10’una giremeyenlerin oranı">Share missing from the city’s top ten</caption>

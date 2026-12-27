@@ -87,7 +87,9 @@
     const ranks = Array.isArray(s)
       ? "Türkiye " + (s[0] || t("absent","yok")) + ", " + name + " " + (s[1] || t("absent","yok")) + ", " + result(s,name)
       : name + ", " + reason(s);
-    return interval(i) + " " + dayNote(i) + ", " + ranks;
+    const scope=depth==="pair_min" && Array.isArray(s)
+      ? depthName(depth)+" ("+cutoff(s,0)+")" : depthName(depth);
+    return interval(i) + " " + dayNote(i) + ", " + scope + ", " + ranks;
   }
   function renderFilters() {
     function short(team) {
@@ -523,6 +525,31 @@
     cases.filter(({s})=>s[1]>=lo && s[1]<=hi).sort((a,b)=>
       a.f.kickoff.localeCompare(b.f.kickoff) || a.i-b.i || cities.indexOf(a.key)-cities.indexOf(b.key)));
   const displayCases=bands.flat();
+  // Only the original absences are eligible here. Keep the primary chart unchanged.
+  const nameCases=bands[3].map(entry=>{
+    const {f,key,i}=entry;
+    return {...entry, ranks:window.FIXTURE_NAMES[[f.id,key,i].join("|")]};
+  }).filter(entry=>entry.ranks);
+  let nameIndex=0;
+  function renderNameRanks() {
+    const {f,key,s,ranks}=nameCases[nameIndex];
+    const rank=value=>value ? "#"+value : t("Absent","Yok");
+    const heading=(region,time)=>`<th scope="col">${region}<small>${time}</small></th>`;
+    const line=(label,a,b)=>`<tr><th scope="row">${label}</th><td>${rank(a)}</td><td>${rank(b)}</td></tr>`;
+    $("name-ranks").innerHTML=`<table><thead><tr><th scope="col">${t("Search term","Aranan ifade")}</th>
+      ${heading("Türkiye",s[4])}${heading(cityName(key),s[5])}</tr></thead>
+      <tbody>${line(f.label,s[0],s[1])}${line(f.home+" - "+f.away,...ranks)}</tbody></table>`;
+  }
+  function renderNames() {
+    $("name-case").replaceChildren(...nameCases.map(({f,key,s},k)=>new Option(
+      [date(f),cityName(key),s[5]].join(" · "), k)));
+    $("name-case").selectedIndex=nameIndex;
+    renderNameRanks();
+  }
+  $("name-case").onchange=e=>{
+    nameIndex=e.target.selectedIndex;
+    renderNameRanks();
+  };
   const highlighted = [["234962",7],["234850",11],["234962",11],["234850",6]];
   const choices = bands.map((band,k)=>Math.max(0,band.findIndex(({f,key,i})=>
     key==="Istanbul" && f.id===highlighted[k][0] && i===highlighted[k][1])));
@@ -562,15 +589,16 @@
   $("all-pairs").onclick=e=>{
     e.preventDefault();
     $("trace").open=true;
-    $("story").scrollIntoView({block:"start"});
+    $("trace").scrollIntoView({block:"start"});
     $("trace").querySelector("summary").focus({preventScroll:true});
   };
-  $("see-pair").onclick=()=>{
-    const {f,key,i}=chosen();
+  function openPair({f,key,i}) {
     [id,city,slot,depth]=[f.id,key,i,"10"];
     renderMatch();
     showPlot();
-  };
+  }
+  $("see-pair").onclick=()=>openPair(chosen());
+  $("name-chart").onclick=()=>openPair(nameCases[nameIndex]);
   function selectOmission(key) {
     omitted = key;
     $("profile-city").value=key;
@@ -611,14 +639,18 @@
        t("With city, time and rank hidden, I marked three of 11 pilot labels as match-specific. They mapped to two games on the calendar. One label pointed to another sport and seven were ambiguous. This was a personal check. The main analysis used 19 sourced hashtags and two home–away pairings. Other phrases can go uncounted.",
          "Şehir, saat ve sıra gizliyken 11 pilot başlığın üçünü maça özgü buldum. Bunlar fikstürde iki maça karşılık geldi. Biri başka bir branşa aitti, yedisi belirsizdi. Bu kişisel bir değerlendirmeydi. Ana analizde 19 maç için kaynaklı hashtag, ikisi için takım eşleşmesi kullandık. Başka ifadeler gözden kaçabilir."),
        "/blob/main/outputs/selim_pilot_responses.csv",t("See Selim’s pilot responses","Selim’in pilot yanıtları")],
+      [t("How exact is a match?","İfadeler nasıl eşleştirildi?"),
+       t("I compared whole trend names after Unicode normalization, Turkish lowercasing and replacing punctuation with spaces. Extra spaces collapse. The dotted İ and the dotless I stay distinct. As an exploratory check, I also searched for the two short team names together in home–away order.",
+         "Unicode normalleştirmesi yaptım, Türkçe kurallarıyla küçük harfe çevirdim, noktalama işaretlerini boşlukla değiştirdim ve fazla boşlukları sildim. İ ve I ayrı kaldı. Başlığın tamamını eşleştirdim. Ek kontrolde iki takımın kısa adını ev sahibi önce gelecek şekilde birlikte aradım."),
+       "/blob/main/EVIDENCE.md#what-if-we-also-look-for-the-fixture-name",t("See the seven cases","Yedi örneği incele")],
       [t("What does the fixture calendar add?","Fikstür bu araştırmaya ne katıyor?"),
        t("Najafi and colleagues already found distinctive trends in İstanbul. I chose games by date, kept three whose labels never appeared and checked the same pairs of lists at different depths. That separates a label below tenth place from one absent from that city snapshot.",
          "Najafi ve arkadaşları İstanbul’un kendine özgü gündemini daha önce göstermişti. Maçları fikstürden seçtim. Etiketi hiç görünmeyen üç maç da hesapta kaldı. Aynı kayıtları farklı sıralarda keserek etiketin şehirde aşağıda mı kaldığını, yoksa o anki listede hiç mi yer almadığını ayırdım."),
        "https://www.nature.com/articles/s41598-024-58006-w#Fig6",t("Earlier research · Figure 6","Önceki araştırma · Şekil 6")],
       [t("Can the same hashtag appear at another game?","Aynı etiket başka bir maçta da görünebilir mi?"),
-       t("On 4 June, Türkiye’s 21:11 list ranked #GSvFB first and the January derby label #FBvGS 27th. I checked each game’s lists for the other 20 labels. This was the only overlap across games, confined to 11 snapshots in one half hour. The June label ranked first in all 11. The lists cannot tell us which game people meant.",
-         "4 Haziran saat 21.11’de Türkiye listesinde #GSvFB birinci, ocak derbisinde izlediğim #FBvGS ise 27. sıradaydı. Her maçın listelerinde diğer 20 etiketi aradım. Tek örtüşme bu derbide aynı yarım saatteki 11 kayıtta görüldü. Haziran etiketi 11’inde de birinciydi. Listelerden insanların hangi maçı kastettiğini bilemeyiz."),
-       "/blob/main/outputs/calendar_label_audit.csv",t("Check all 21 fixtures","21 maçı incele")],
+       t("On 4 June, Türkiye’s 21:11 list ranked #GSvFB first and the January derby label #FBvGS 27th. I checked each study game’s lists for the other 20 labels. This was the only overlap among those 21 games, confined to 11 snapshots in one half hour. The June label ranked first in all 11. The lists cannot tell us which game people meant.",
+         "4 Haziran saat 21.11’de Türkiye listesinde #GSvFB birinci, ocak derbisinde izlediğim #FBvGS ise 27. sıradaydı. Her maçın listelerinde diğer 20 etiketi aradım. Ana örneklemdeki tek örtüşme bu derbide aynı yarım saatteki 11 kayıtta görüldü. Haziran etiketi 11’inde de birinciydi. Listelerden insanların hangi maçı kastettiğini bilemeyiz."),
+       "/blob/main/EVIDENCE.md#can-a-label-appear-during-another-match",t("Check all 21 games and the five pilot tags","21 maçı ve beş pilot etiketini incele")],
       [t("How much did one game contribute to the 56?","56 karşılaştırmanın kaçı tek maçtan geldi?"),
        t("Rizespor supplied 19 of the 56 lower ranks and 25 of the 100 mismatches. Without it the fraction is 37/75. Omitting Konyaspor as well gives 26/63. These two games contributed the most lower ranks. All 21 games stay in the main estimate.",
          "19 Ocak’taki Rizespor maçında 25 uyuşmazlığın 19’unda etiket şehirde 10. sıranın altındaydı. Bu maç çıkarılınca oran 37/75’e, Konyaspor da çıkarılınca 26/63’e iniyor. Bu iki maç 56 örneğe en çok katkı yapanlardı. Ana tahminde 21 maçın tamamı var."),
@@ -652,6 +684,7 @@
     $("tr").setAttribute("aria-pressed",tr);
     staticCopy.forEach(([el,en,trText])=>el.textContent=t(en,trText));
     renderTrace();
+    renderNames();
     renderFlips();
     renderMatch();
     renderFindings();
