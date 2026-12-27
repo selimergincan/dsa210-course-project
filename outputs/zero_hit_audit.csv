@@ -1,0 +1,4 @@
+fixture_id,date,original,alternative,snapshots,pre_hits,post_hits,top10_hits,pre_pairs,post_pairs,pre_national_only,pre_city_only,post_national_only,post_city_only,post_city_below_10,match_change_pp
+2037607,2023-03-09,#SVLvFB,Sevilla - Fenerbahçe,149,49,0,0,69,68,0,0,0,0,0,0
+234955,2023-04-10,Fatih Karagümrük - Fenerbahçe,#FKGvFB,137,4,69,72,56,70,8,0,8,0,1,-3.472222222222223
+234982,2023-04-24,#FBvİST,#FBvIST,148,0,65,65,68,68,0,0,9,0,0,13.472222222222221

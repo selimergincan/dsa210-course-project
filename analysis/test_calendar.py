@@ -1,6 +1,7 @@
 import unittest
 
-from audit_calendar import calendar_audit
+from audit_calendar import calendar_audit, zero_hit_audit
+from audit_primary import OUT, read_csv
 from run_analysis import normalize_label
 
 
@@ -41,3 +42,38 @@ class CalendarAuditTests(unittest.TestCase):
         self.pairs[-1]["bin"] = "2"
         with self.assertRaisesRegex(ValueError, "different half hours"):
             self.audit()
+
+    def test_zero_hit_shared_snapshot_and_different_slot_counts(self):
+        pairs = [dict(fixture_id="a", city=c, phase=phase,
+                      country_record_id=phase, city_record_id=local)
+                 for c, phase, local in [("X", "pre", "a"), ("Y", "pre", "b"),
+                                         ("X", "post", "c"), ("Y", "post", "d"),
+                                         ("Y", "post", "e")]]
+        tag = normalize_label("#FBvIST")
+        names = {"pre": [], "post": [tag], "a": [], "b": [],
+                 "c": ["x"] * 10 + [tag, tag], "d": [tag], "e": []}
+        original = [dict(fixture_id="a", date="2023-04-24", label="#FBvİST", snapshots=7, own_full=0)]
+        row, = zero_hit_audit(pairs, names, original, {"a": "#FBvIST"}, ["X", "Y"])
+        self.assertEqual((row["post_hits"], row["top10_hits"]), (3, 2))
+        self.assertEqual((row["post_national_only"], row["post_city_below_10"]), (2, 1))
+        self.assertEqual(row["match_change_pp"], 75)  # mean of 1 and 1/2, not 2/3
+        with self.assertRaisesRegex(ValueError, "every zero-hit"):
+            zero_hit_audit(pairs, names, original, {})
+
+    def test_three_alternatives_leave_other_eighteen_unchanged(self):
+        games = {r["fixture_id"]: float(r["post_minus_pre_top10"]) * 100
+                 for r in read_csv(OUT / "fixture_phase_summary.csv")}
+        empty = {r["fixture_id"] for r in read_csv(OUT / "calendar_label_audit.csv")
+                 if int(r["own_full"]) == 0}
+        rows = read_csv(OUT / "zero_hit_audit.csv")
+        self.assertEqual({r["fixture_id"] for r in rows}, empty)
+        self.assertEqual(len(rows), 3)
+        for r in rows:
+            self.assertEqual(games[r["fixture_id"]], 0)
+            games[r["fixture_id"]] = float(r["match_change_pp"])
+        self.assertAlmostEqual(sum(games.values()) / len(games), 3.869047619)
+        cases = read_csv(OUT / "headline_pairs.csv")
+        self.assertTrue(all(r["fixture_id"] not in empty for r in cases))
+        total = len(cases) + sum(int(r["post_national_only"]) for r in rows)
+        lower = sum(bool(r["city_rank"]) for r in cases) + sum(int(r["post_city_below_10"]) for r in rows)
+        self.assertEqual((lower, total, sum(int(r["post_city_only"]) for r in rows)), (57, 117, 0))

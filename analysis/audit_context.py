@@ -8,7 +8,7 @@ Only counts, never the names of the other trends, leave this script.
 from collections import Counter, defaultdict
 from statistics import mean
 
-from audit_calendar import calendar_audit
+from audit_calendar import calendar_audit, zero_hit_audit
 from audit_neighbours import neighbour_audit
 from audit_cities import valid_pairs
 from audit_equal_depth import selected_names
@@ -224,7 +224,9 @@ def main():
     write_csv(OUT / "headline_by_fixture.csv", games)
     write_csv(OUT / "headline_sensitivity.csv", sensitivity)
     write_csv(OUT / "conditional_city_misses.csv", conditional)
-    write_csv(OUT / "calendar_label_audit.csv", calendar_audit(pairs, names, labels))
+    calendar = calendar_audit(pairs, names, labels)
+    write_csv(OUT / "calendar_label_audit.csv", calendar)
+    write_csv(OUT / "zero_hit_audit.csv", zero_hit_audit(pairs, names, calendar))
     ledger = []
     write_csv(OUT / "national_neighbours.csv", neighbour_audit(pairs, names, labels, CITY_REGIONS, ledger))
     write_csv(OUT / "neighbour_pairs.csv", ledger)
