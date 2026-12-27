@@ -1,6 +1,6 @@
 # Fenerbahçe maçlarında ilk 10’un ötesi
 
-Selim Ergincan · DSA 210 · Sabancı Üniversitesi · 24 Aralık 2026
+Selim Ergincan · DSA 210 · Sabancı Üniversitesi · 28 Aralık 2026
 
 [İngilizce rapor](README.md) · [Tekrar üretim](EVIDENCE.md#rebuild) · [Ön analiz protokolü](outputs/protocol_pre_analysis.md) · [Dosya parmak izleri](outputs/pre_analysis_versions.json)
 
@@ -14,7 +14,9 @@ Türkiye ve şehir gündemlerinde bir maçın etiketi ne sıklıkla yalnızca bi
 
 ![15 Nisan’da Türkiye ve İstanbul sıraları. Açık mavi şerit ilk 10’u gösteriyor.](outputs/matchday.png)
 
-15 Nisan’daki düşüşün tersine, 21 maçta ilk 10’daki uyuşmazlık oranı ortalama **3,39 yüzde puanı arttı**. %95 güven aralığı −0,77 ile +8,06 puan arasında. Küçük bir azalış da verilerle uyumlu. Başlama vuruşundan sonraki 100 uyuşmazlığın 56’sında şehir listesi de etiketi gösteriyordu, ancak daha aşağıda. Dört etiket kuralında bu oran %42 ile %56 arasında değişti.
+15 Nisan’daki düşüşün tersine, 21 maçta ilk 10’daki uyuşmazlık oranı ortalama **3,39 yüzde puanı arttı**. %95 güven aralığı −0,77 ile +8,06 puan arasında. Küçük bir azalış da verilerle uyumlu. Başlama vuruşundan sonraki 1.456 çiftin 100’ünde etiket yalnızca Türkiye’de ilk 10’a girdi. Aynı 100 şehir listesinin 56’sında etiket daha aşağıdaydı, 44’ünde yoktu. Bu 56 kayıt tüm çiftlerin %3,85’ini oluşturuyor. Maç başına tek ifade kullanan dört etiket kuralında bu oran %42 ile %56 arasında değişti.
+
+**Etiket yoksa maçın adı da mı yok?** 19 Mart’ta saat 19.11.04’te İstanbul listesinde `#ALYvFB` yoktu. Oysa `Alanyaspor - Fenerbahçe` aynı listede 19. sıradaydı. Özgün etiketi içermeyen [44 listenin yedisinde](outputs/fixture_name_pairs.csv) iki takımın adı birlikte geçiyordu. Bu yüzden bir etiketin görünmemesinden maçın şehirde konuşulmadığı sonucunu çıkaramayız.
 
 ## Veri ve özgün katkı
 
@@ -37,14 +39,16 @@ Mayıs pilotunda “Sivas” ifadesi tek başına hangi maçtan söz edildiğini
 
 **Bir maçın etiketi başka bir maçta da görünüyor mu?** Her maçın kayıtlarında diğer 20 maçın etiketlerini aradım. Aynı Türkiye kaydını yalnızca bir kez sayınca 3.153 liste kaldı. [21 maçın tamamında](outputs/calendar_label_audit.csv) tek bir çakışma buldum. 4 Haziran derbisinde aynı yarım saat içinde 11 listede hem `#GSvFB` hem de 8 Ocak derbisi için seçtiğim `#FBvGS` vardı. Haziran etiketi 11 listede de birinciydi. Ocak etiketi 23 ile 48. sıralar arasındaydı. Örneğin saat 21.11.44’te Türkiye listesinde sıraları 1 ve 27 idi. Bu örnekte ilk 10 sonucu değişmiyor. Yine de tek başına etiketten kullanıcıların hangi maçı kastettiğini çıkaramıyoruz. Bu ek kontrol yalnızca seçilen saat ve etiketleri kapsıyor.
 
+**Mayıs pilotunda kullanılan etiketler de kontrol edildi mi?** [Beş pilot etiketini 21 ana maçta aradım](outputs/pilot_label_overlap.csv). 29 Nisan lig ve 3 Mayıs kupa maçları için aynı ifade seçilmişti (`#SVSvFB`). Kalan 104 etiket–maç eşleşmesinde yalnızca 3 Ocak’ta farklı bir pilot etiketine rastladım. Dokuz listede `#FBvANT` 48–50. sıralarda, aynı listelerde o gün için seçilen `#ANTvFB` de vardı. Bu keşifsel kontrol, ifadelerin farklı fikstürlerde kullanılabildiğini gösteriyor. Hesaba Mayıs kaydı eklenmedi.
+
 ## Maçlar ve etiketler
 
 [28 fikstürün](data/fixtures_2023_h1.csv) ikisi hükmen sonuçlandı. Oynanan 26 maçın 19’u Süper Lig, beşi Türkiye Kupası ve ikisi UEFA Avrupa Ligi maçıydı. 3, 7, 18, 24 ve 30 Mayıs’taki beş maçta yöntemi geliştirdik. Ana analiz kalan 21 maçı kapsıyor.
 
-- Her maç için [tek etiket](data/match_labels.csv) belirledik. 19 maçta tarihli kaynağa dayanan hashtag, ikisinde TFF veya UEFA fikstüründeki ev sahibi ve deplasman takımlarının eşleşme adı kullanıldı. Tek takım adları, oyuncular ve genel tezahüratlar yeterli sayılmadı.
+- Her maç için [tek etiket](data/match_labels.csv) belirledik. 19 maçta tarihli kaynağa dayanan hashtag, ikisinde resmî ev sahibi ve deplasman sırasıyla fikstür tablosundaki kısa takım adları kullanıldı. Sponsor ve şirket unvanlarını almadık. Tek takım adları, oyuncular ve genel tezahüratlar yeterli sayılmadı.
 - Unicode NFC, Türkçeye göre küçük harfe çevirme, noktalama ve boşluk düzenlemesinden sonra tam eşleşme aradık. Aynı maçı anlatan başka ifadeler kaçabilir. Sevilla ve Fatih Karagümrük deplasmanları ile iç sahadaki İstanbulspor maçında özgün etiket hiçbir sırada bulunmadı. Üç maç da paydada kaldı.
-- [Mayıs pilotunda](pilot/README.md) ilk yöntem iki listeyi aralık ortasına göre ayrı ayrı seçti. 120 çiftin 119’unda iki kayıt bulundu, bunların 16’sında zaman farkı 10 dakikayı aştı. Türkiye kaydına en yakın şehir kaydını seçen yeni yöntemle 111 çift tüm koşulları sağladı.
-- [26 uygun adaydan 12 ifade](outputs/selim_pilot_blind_audit.metadata.json) seçildi. Önceden gördüğüm bir ifadenin farklı yazımı çıkarıldı. Şehir, zaman, dönem ve sonuç gizliyken [11 ifadeyi](outputs/selim_pilot_responses.csv) değerlendirdim. Üçünü maça özgü, birini başka branşla ilgili, yedisini belirsiz buldum. Üç özgül yanıt iki maça karşılık geliyor. Beş değerlendirmede gerekçe kaydı yok. Tek okuyucunun bu incelemesinden doğruluk oranı çıkarılamaz. Ana sözlüğü bu yanıtlara göre değiştirmedik.
+- [Mayıs pilotunda](pilot/README.md) başlama anından itibaren beş maç, dört şehir ve altışar yarım saat kullandık. İlk yöntem iki listeyi aralık ortasına göre ayrı ayrı seçti. 120 çiftin 119’unda iki kayıt bulundu, bunların 16’sında zaman farkı 10 dakikayı aştı. Türkiye kaydına en yakın şehir kaydını seçen yeni yöntemle 111 çift tüm koşulları sağladı.
+- Ayrı etiket incelemesinde aynı dört şehir ve Türkiye için maçtan önceki ve başlama anından itibaren üçer saati taradık. [26 uygun adaydan 12 ifade](outputs/selim_pilot_blind_audit.metadata.json) seçildi. Önceden gördüğüm bir ifadenin farklı yazımı çıkarıldı. Şehir, zaman, dönem ve sonuç gizliyken [11 ifadeyi](outputs/selim_pilot_responses.csv) değerlendirdim. Üçünü maça özgü, birini başka branşla ilgili, yedisini belirsiz buldum. Üç özgül yanıt iki maça karşılık geliyor. Beş değerlendirmede gerekçe kaydı yok. Tek okuyucunun bu incelemesinden doğruluk oranı çıkarılamaz. Ana sözlüğü bu yanıtlara göre değiştirmedik.
 
 ## Önceden belirlenen yöntem
 
@@ -95,9 +99,13 @@ Etiketin en az bir tarafta göründüğü çiftler 271’den 1.122’ye çıktı
 
 Yeni çıkan dokuz uyuşmazlığın tamamı **tek bir Türkiye kaydına** dayanıyor. 6 Nisan’da saat 21.43.55’te `#FBvKYS` Türkiye’de 11. sıradaydı. Eşleşen dokuz şehir listesinde ise ilk 20’de yoktu. Tek bir ülke kaydı dokuz karşılaştırmaya girdiği için bunları dokuz bağımsız bulgu gibi yorumlayamayız.
 
-Bu ek incelemede etiketleri seçmek için denediğimiz dört kuralda da çözülen çiftlerin tamamı İstanbul’da kaldı. Maç öncesi kaynaklara dayalı alternatiflerde sayı 18’den 17’ye indi. Her kuralda yeni çıkan dokuz uyuşmazlık yine tek Türkiye kaydına dayanıyordu. Kayserispor için alternatif etiket 4 Mart’taki lig maçına ait. 6 Nisan’daki kupa maçının etiketi aynı kaldı.
+Bu ek incelemede etiketleri seçmek için denediğimiz dört kuralda da çözülen çiftlerin tamamı İstanbul’da kaldı. Konyaspor etiketini ve Kayserispor ifadesini değiştirince sayı 18’den 17’ye indi. Her kuralda yeni çıkan dokuz uyuşmazlık yine tek Türkiye kaydına dayanıyordu. Kayserispor için alternatif etiket 4 Mart’taki lig maçına ait. 6 Nisan’daki kupa maçının etiketi aynı kaldı.
 
-**Etiketi değiştirince ne oluyor?** [Dört kuralı](outputs/headline_sensitivity.csv) aynı 1.456 çiftte denedik. Her kuralda yalnızca Türkiye’de ilk 10’a giren kayıtları yeniden seçtik. I ve İ harflerini eşdeğer sayınca şehirde daha aşağıda yer alanların oranı 56/109 oldu. Sadece Konyaspor ve Kayserispor maçlarında maç öncesi kaynaklara dayalı alternatifleri kullanınca ilk 100 çiftin 90’ı kaldı, dokuz yeni çift eklendi. Oran 45/99’a indi. Bu değişim Konyaspor etiketinden kaynaklandı. İki kural birlikte uygulandığında oran 45/108 oldu. Dolayısıyla “yarıdan fazla” ifadesi seçilen kurala bağlı. Bu kontrolleri ilk sonuçları gördükten sonra yaptık.
+**Maçın adını da ararsak ne değişiyor?** Sonuçları gördükten sonra [21 maçın tamamında](EVIDENCE.md#what-if-we-also-look-for-the-fixture-name) özgün ifadeye ek olarak fikstürdeki iki kısa takım adını ev sahibi önce gelecek şekilde birlikte aradım. Özgün etiketin bulunmadığı 44 şehir listesinin **7’sinde eşleşme adı** 19–24. sıralardaydı. İkisi 19 Mart’ta İstanbul’a, beşi 6 Nisan’da aynı Türkiye kaydıyla eşleşen beş şehre aitti. Kalan 37 listede iki ifade de yoktu. Bu dar kontrol başka yazımları kaçırabilir.
+
+İki ifadeden herhangi birini kabul edince [ilk 10’daki değişim](outputs/fixture_names.csv) +3,39’dan +3,26 yüzde puanına indi. Maç öncesinde iki çiftin sınıfı değişti. Başlama anından itibaren 1.456 çiftin ilk 10 sınıfları aynı kaldı. 100 uyuşmazlığın 56’sında özgün etiket, yedisinde yalnız maçın adı daha aşağıdaydı. Bu hesap keşifseldir.
+
+**Etiketi değiştirince ne oluyor?** [Dört kuralı](outputs/headline_sensitivity.csv) aynı 1.456 çiftte denedik. Her kuralda yalnızca Türkiye’de ilk 10’a giren kayıtları yeniden seçtik. I ve İ harflerini eşdeğer sayınca şehirde daha aşağıda yer alanların oranı 56/109 oldu. Konyaspor için maç öncesinde kullanılan `#FBvKNY` etiketini ve 4 Mart için `Kayserispor - Fenerbahçe` adını seçince ilk 100 çiftin 90’ı kaldı, dokuz yeni çift eklendi. Oran 45/99’a indi. Bu değişim Konyaspor etiketinden kaynaklandı. İki kural birlikte uygulandığında oran 45/108 oldu. Dolayısıyla “yarıdan fazla” ifadesi seçilen kurala bağlı. Bu kontrolleri ilk sonuçları gördükten sonra yaptık.
 
 | Kapsam | Önce | Başlama anından itibaren | Değişim (yüzde puanı) | %95 aralık |
 |---|---:|---:|---:|---:|
@@ -155,6 +163,7 @@ Başlama anından sonraki 100 uyuşmazlığın 66’sında etiket her iki Türki
 - **Eksikler.** Eksik ve dışlanan çiftlerin tamamını değişimi en çok azaltacak veya artıracak biçimde doldurunca [olası sınırlar](outputs/missing_pair_bounds.csv) ilk 10 için −0,99 ile +7,01, tam liste için −7,47 ile +0,53 puan. Bu uç senaryolar eksik çiftlerin yaratabileceği farkı gösteriyor. Bunları sonuçları gördükten sonra hesapladık.
 - **Etiket ve zaman.** [19 hashtag ile](outputs/label_type_sensitivity.csv) sonuç +3,60 puan. Tarihli kaynağın maçtan önce yayımlanması ilk koşullar arasında yoktu. [Kaynak zamanlarını denetleyince](outputs/label_source_timing_audit.csv) Konyaspor için maç öncesi farklı etiketi, Kayserispor için fikstür adını kullanarak yeniden hesapladık. [Sonuç](outputs/source_timing_sensitivity.csv) +3,33 puan. Bu iki maçı çıkarınca +2,86 puan.
 - **Yazım.** 24 Nisan’daki İstanbulspor maçı için [yayıncı paylaşımında](https://www.sporekrani.com/haberler/82436/bedava-canli-mac-izle-fenerbahce-istanbulspor-24-nisan-bein-link) `#FBvİST`, seçilen 65 ayrı arşiv listesinde ise `#FBvIST` yazıyor. Türkçe küçük harfe çevirme kuralımız bu ifadeleri ayrı tutuyor. Yazım duyarlılığını ölçmek için 21 maçın tüm başlık ve etiketlerine özgün normalleştirmeden sonra aynı ek dönüşümü uyguladık (`ı → i`, çıktıda `fold_i`). Yalnızca İstanbulspor maçında, başlama saatinden sonraki 68 çiftin sınıfı değişti. Bu çiftlerin 59’unda iki listede de, dokuzunda yalnız Türkiye listesinde etiket bulundu. Özgün sözlük ve ana hesap korundu. İlk 10, tam liste ve çift başına eşit uzunluk sonuçları sırasıyla +4,03, −2,63 ve +0,30 puana geldi. Sonuncunun yönü yazım kuralıyla değişiyor.
+- **Üç maçta neden hiç eşleşme yoktu?** Aynı listelerde `Sevilla - Fenerbahçe` 149 listenin 49’unda, `#FKGvFB` 137 listenin 73’ünde, `#FBvIST` 148 listenin 65’inde bulundu. 10 Nisan’da `#FKGvFB` başlama saatinden önce Türkiye’de 8. sıradaydı. Bu etiketi bağımsız bir maç öncesi kaynakta doğrulayamadım. [Yalnızca bu üç maçın ifadelerini değiştirince](EVIDENCE.md#what-was-in-the-three-windows-with-no-label-hit) ortalama fark +3,87 puana, alt sıra oranı 57/117’ye (%48,7) geldi. Üç ifadeyi sonuçları gördükten sonra seçtiğim için bu hesap keşifseldir.
 - **Diğer olaylar.** [EuroLeague takviminde](outputs/euroleague_calendar_screen.csv) 19 Ocak, 16 Mart ve 6 Nisan’da Fenerbahçe Beko’nun başlangıç saatleri futbol pencerelerinin içindeydi. Üç maç da tutuldu. Tarama diğer müsabakaları veya gündem olaylarını kapsamıyor.
 
 ## Literatür karşılaştırması
@@ -184,4 +193,4 @@ Yenilik iddiamızı 18 doğrudan veya yakın birincil çalışmayla karşılaşt
 
 ## Katkı ve tekrar üretim
 
-Vaka seçimi ve pilot yanıtları bana ait. Kaynak tarama, kod, hesap kontrolleri, yazım, arayüz ve kapak görselinde yapay zekâ desteği kullandım. [Kod ve çalıştırma sırası](EVIDENCE.md#rebuild) · [Görsel ve yazı tipi kaynakları](docs/assets/credits.md)
+Vaka seçimi ve pilot yanıtları bana ait. Kaynak tarama, kod, hesap kontrolleri, yazım, arayüz ve kapak görselinde yapay zekâ desteği kullandım. ChatGPT ile çalıştım, Claude’dan bağımsız inceleme istedim. [Kod ve çalıştırma sırası](EVIDENCE.md#rebuild) · [Görsel ve yazı tipi kaynakları](docs/assets/credits.md)

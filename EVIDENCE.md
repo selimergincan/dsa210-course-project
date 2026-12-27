@@ -22,6 +22,10 @@ Only one of the 420 combinations of a match and another fixture’s label produc
 
 This exploratory check covers only the selected times and names. The 420 combinations share lists. They cannot yield an independent error rate or tell us which fixture people meant. [All 21 windows](outputs/calendar_label_audit.csv) · [Calendar check](analysis/audit_calendar.py)
 
+**What about the five May hashtags?** As a separate exploratory check, I searched the same 3,153 lists for the five tags in the [pilot dictionary](pilot/fixtures.json). No May observations entered this calculation. Of 105 tag–window combinations, one reused the assigned expression. Both the 29 April league game and the 3 May cup game used `#SVSvFB` in their dictionaries. That tag appeared in 105 of 151 selected lists on 29 April. The string alone cannot distinguish the fixtures.
+
+Of the 104 combinations with a different expression, only one produced a hit. On 3 January, nine lists carried `#FBvANT` at ranks 48–50 alongside the assigned `#ANTvFB`. At 22:41:57 local time Türkiye ranked them 49th and second, respectively. None of the distinct pilot tags reached a study top ten. This is a check for shared wording. It cannot identify which match a user meant or establish that a pilot tag trended in May. [All 105 checks](outputs/pilot_label_overlap.csv) · [Code](analysis/audit_pilot_labels.py)
+
 ## How the counts are built
 
 **Reconstruct the sample.** The [paired records](outputs/paired_windows.csv) include all 3,024 planned slots. The field `selection_status = selected` marks 2,974 candidate pairs within 15 minutes, including observations for the wider timing check. For the primary result also require `time_gap_minutes <= 10` and `minimum_list_length >= 10`. The tighter time limit removes 71 pairs. All remaining lists pass the length check, leaving **1,447 before and 1,456 from kickoff**. All 12 cities meet the coverage rule for every game.
@@ -76,6 +80,24 @@ Keep the original 100 national-only top-ten pairs fixed. In the [100-row table](
 
 **One match shows why the boundary matters.** On 15 April at 21:08:06 in İstanbul, `#FBvANK` was 11th. Later, at 23:16:00, it was 49th of 50. The paired national list at 23:17:34 ranked it second but ended at 48. The full lists agree. Truncating both at 48 drops the city entry. This is the only one of the 56 cases lost at the shorter length.
 
+### What if we also look for the fixture name?
+
+At 19:11:04 on 19 March, İstanbul’s list lacked `#ALYvFB` but ranked `Alanyaspor - Fenerbahçe` 19th. The paired Türkiye snapshot at 19:13:23 ranked the hashtag sixth and the name 18th. This lets us test a specific limitation of tracking a single expression.
+
+**Exploratory rule.** After seeing the primary results, I revisited the [pilot’s two ways of naming a match](pilot/README.md). For every study game, join the [fixture table’s](data/fixtures_2023_h1.csv) short team names in home–away order. Look for either the original label or this name on each list independently. The two sides can match different expressions. The two fixtures already using the team names gain no new term. Keep the same timestamps, list order and city and match weights.
+
+| Among the original 100 post-kickoff top-ten mismatches | City lists |
+|---|---:|
+| Original label present below tenth, regardless of any other wording | 56 |
+| Original label absent, ordered fixture name present below tenth | 7 |
+| Neither expression on the returned list | 37 |
+
+All seven additional city entries came from **two fixtures and three national snapshots**. On 19 March, İstanbul showed the name at ranks 19 and 23. On 6 April, five cities shared the same 22:12:36 Türkiye snapshot. Their ranks ranged from 20 to 24. These are clustered examples of alternative wording. They cannot estimate how often another expression was missed across football generally.
+
+The broader rule gave 63/100 below tenth with either expression. None of the 1,456 post-kickoff top-ten classifications changed. Before kickoff, two pairs went from neither list to city only, in Konya on 6 April and Mersin on 11 June. The mean top-ten change was **+3.26 points** (3.51% to 6.77%) against **+3.39** with the original label. At full depth, the number of games with at least one hit rose from 18 to 19. The additional game was Sevilla away. The original dictionary, full sample and primary interval stay fixed.
+
+[Seven timestamped pairs](outputs/fixture_name_pairs.csv) · [Ranks in 3,153 lists](outputs/fixture_name_ranks.csv) · [Both rules and depths](outputs/fixture_names.csv) · [Calculation](analysis/audit_fixture_names.py)
+
 ### How did 100 become 91?
 
 Reading ten more entries on both sides changed 27 classifications in opposite directions. These are raw counts for the same 1,456 pairs in the three hours from kickoff. The primary estimate also uses the pre-kickoff period and weights cities and matches equally.
@@ -120,23 +142,45 @@ Either direction is possible for the complete schedule under these extreme assum
 
 ## Fixtures, pilot and analysis
 
-**What changed after the pilot?** In the five May matches, I first chose each list independently near the middle of each half hour. Of 119 available pairs, 16 were more than ten minutes apart. I then chose the city observation nearest the selected national one in that same half hour. With the ten-minute limit and the list length requirement, 111 of 120 slots qualified. The new rule can pick a different city snapshot, which explains why the count exceeds 119 − 16. [Pilot comparison by city](outputs/may_pairing_audit.csv) · [Pilot protocol](pilot/README.md)
+**Why leave May out?** The same five games informed two decisions. For the label review I sampled candidate names from three hours before and three hours from kickoff in Türkiye and four cities. For pairing I used only the three hours from kickoff (5 matches × 4 cities × 6 half hours = 120 slots). Holding out those games in all cities kept method development separate from the study results.
+
+**What changed after the pilot?** I first chose each list independently near the middle of each half hour. Of 119 available pairs, 16 were more than ten minutes apart. I then chose the city observation nearest the selected national one in that same half hour. With the ten-minute limit and the list length requirement, 111 of 120 slots qualified. The new rule can pick a different city snapshot, which explains why the count exceeds 119 − 16. [Pilot comparison by city](outputs/may_pairing_audit.csv) · [Pilot protocol](pilot/README.md)
 
 The project uses the course’s research-data option. The source is the lab-provided **#Secim2023** archive, Harvard Dataverse v8. Its 78 monthly files cover Turkey and 12 cities from January through June 2023. We joined it to official fixture records and dated match-label sources. Of the 28 fixtures listed, 26 were played. Five May matches were used to develop the method, leaving 21 for the main analysis. The dictionary uses a sourced match hashtag for 19 fixtures and a canonical home–away pairing for two. The hashtag-only estimate was +3.60 points across 19 fixtures. A label can miss other ways fans discussed a match. [Pinned archive](https://doi.org/10.7910/DVN/QJA1ZW) · [Fixtures](data/fixtures_2023_h1.csv) · [Label sources](data/match_labels.csv) · [Label sensitivity](outputs/label_type_sensitivity.csv)
 
-Under the original spelling rule, three fixtures had no matches for the chosen label at any rank. These were Sevilla away, Fatih Karagümrük away and İstanbulspor at home. A spelling difference explains the İstanbulspor case. The [broadcast source](https://www.sporekrani.com/haberler/82436/bedava-canli-mac-izle-fenerbahce-istanbulspor-24-nisan-bein-link) used `#FBvİST`, while the archive contained `#FBvIST`.
+**Exact matching.** The [normalizer](analysis/run_analysis.py) converts Unicode to NFC, lowercases with Turkish I → ı and İ → i, replaces punctuation (including # and the hyphen) with spaces and collapses whitespace. The whole normalized trend name must match. A single team name or a substring does not qualify. The two fallback labels use short team names in official home–away order. Sponsor and corporate suffixes in the official match cards are omitted.
+
+**Why use team names twice?** The club used the same slogan, `#FenerinMaçıVar`, in previews quoted for [Karagümrük on 10 April](https://trsondakika.com/spor/karagumruk-fenerbahce-maci-ne-zaman-saat-kacta-hangi-kanalda) and [Başakşehir on 19 April](https://trsondakika.com/spor/basaksehir-fenerbahce-maci-ne-zaman-saat-kacta-hangi-kanalda). That phrase cannot distinguish opponents. These examples illustrate why we wanted a match-specific expression. Other posts may use other tags.
+
+**Spelling.** For İstanbulspor the [broadcast source](https://www.sporekrani.com/haberler/82436/bedava-canli-mac-izle-fenerbahce-istanbulspor-24-nisan-bein-link) used `#FBvİST`, while the archive contained `#FBvIST`.
 
 As a post hoc check we treated dotted and dotless i as equivalent across **all 21 fixtures**. Only İstanbulspor changed. The top-ten estimate became +4.03 points, the full-list estimate −2.63, and the shorter-list estimate +0.30. The last estimate is close to zero under either spelling rule, and even its direction depends on that choice. We retained the original dictionary for the main analysis. [Spelling check, rows marked `fold_i`](outputs/equal_depth_audit.csv)
 
 For each of the 12 half-hour intervals per match, we chose the national snapshot nearest the midpoint, then the city snapshot nearest that national observation within the same interval. If two records were equally close we used the earlier one. A pair needed a gap of at most ten minutes and at least ten entries on each list. A match needed at least eight cities with four of six intervals in both phases. All 12 cities qualified for all 21 matches. Reducing the maximum gap to five minutes changed the estimate to +3.58 points across 20 matches. At 15 minutes it was +3.23 points across 21. [Fixture-level results](outputs/fixture_phase_summary.csv) · [Timing sensitivity](outputs/tolerance_sensitivity.csv)
 
+### What was in the three windows with no label hit?
+
+In three games the original expression never appeared at any rank. All three stayed in the primary estimate. After seeing those zeros, I looked for one alternative per game in the same lists. Each national snapshot counts once in the middle columns even when several cities share it.
+
+| Match | Original expression | Alternative | Lists with alternative / selected lists | Of those, in top ten | Additional national-only pairs from kickoff |
+|---|---|---|---:|---:|---:|
+| 9 March | `#SVLvFB` | Sevilla - Fenerbahçe | 49/149 | 0 | 0 |
+| 10 April | Fatih Karagümrük - Fenerbahçe | `#FKGvFB` | 73/137 | 72 | 8 |
+| 24 April | `#FBvİST` | `#FBvIST` | 65/148 | 65 | 9 |
+
+The first and last alternatives come from the fixture-name and spelling checks. I found `#FKGvFB` while scanning the archive for short tags with `vFB` or `FBv`. It ranked eighth in Türkiye at 20:21:11, before the 20:30 kickoff. I could not verify it in an independent pre-match source. These choices depend on what appeared in the data and cannot validate a better dictionary.
+
+**What if we substitute just those three expressions?** Keep the other 18 labels fixed. Of the 17 extra national-only pairs, one had the alternative below tenth in the city. The lower-rank share becomes **57/117 (48.7%)**. There are still no city-only pairs from kickoff. The equal-weight change becomes **+3.87 points**. To repeat it, replace the three zeros in the [match changes](outputs/fixture_phase_summary.csv) with the [alternative changes](outputs/zero_hit_audit.csv) divided by 100, then average all 21 matches. [Code](analysis/audit_calendar.py) · [Check the calculation](analysis/test_calendar.py)
+
 <details>
 <summary>What changes if a match label must have a pre-kickoff source?</summary>
 
 
+In the frozen dictionary, `source_date` can refer to the quoted post. The page carrying it may be later. For example, the [Sevilla source](https://www.sporekrani.com/haberler/82341/bedava-canli-mac-izle-sevilla-fenerbahce-9-mart-exxen-link) quotes the club’s 8 March post in a 9 March article. The [11 June highlights](https://www.youtube.com/watch?v=pyqfw1ltsQg) list publication at 23:40:32 Türkiye time, after the 20:45 kickoff. A [separate report](https://www.yenisafak.com/spor/kupada-final-gunu-4537569) quotes the club using the same hashtag on 10 June.
+
 The frozen label rule required a dated source but did not require that the source itself predate kickoff. A post hoc audit found that the cited sources for `#FBvKON` and `#KYSvFB` document an official result post and an in-play goal post, respectively. A pre-match beIN post used the alternate `#FBvKNY` for Fenerbahçe–Konyaspor. For Kayserispor–Fenerbahçe, no exact pre-kickoff hashtag was verified in the targeted search, so the strict sensitivity uses the canonical fixture pair. The same exact `#GSvFB` and `#FBvİBFK` labels were independently verified in pre-match sources, so those labels stay the same. The original dictionary and primary estimate remain frozen.
 
-**What if we exclude both kinds of fixture at once?** I removed the two fixtures with canonical home–away names (IDs 234955 and 234973) and the two flagged above (247199 and 234919). With the original labels on the remaining 17 fixtures, the mean change was **+3.03 percentage points**. Of their 86 post-kickoff national-only top-ten pairs, **43 (50.0%)** showed the label further down the city list. The first calculation averages `post_minus_pre_top10` across the remaining rows. The second sums `city_below_10` and divides by the sum of `mismatches`. This is an exploratory exclusion of fixtures selected by label provenance. All retained fixtures still use one exact label, and other wording for the same match can appear in a list independently of that label. [Fixture estimates](outputs/fixture_phase_summary.csv) · [Headline counts](outputs/headline_by_fixture.csv)
+**What if we exclude both kinds of fixture at once?** I removed the two fixtures with canonical home–away names (IDs 234955 and 234973) and the two for which I could not verify pre-kickoff use of the original hashtag (247199 and 234919). With the original labels on the remaining 17 fixtures, the mean change was **+3.03 percentage points**. Of their 86 post-kickoff national-only top-ten pairs, **43 (50.0%)** showed the label further down the city list. The first calculation averages `post_minus_pre_top10` across the remaining rows. The second sums `city_below_10` and divides by the sum of `mismatches`. This is an exploratory exclusion of fixtures selected by label provenance. All retained fixtures still use one exact label, and other wording for the same match can appear in a list independently of that label. [Fixture estimates](outputs/fixture_phase_summary.csv) · [Headline counts](outputs/headline_by_fixture.csv)
 
 Rechecking the selected raw snapshots with those stricter source choices gives a descriptive point estimate of **+3.33 percentage points** across 21 fixtures. Excluding the two fixtures under their original labels gives **+2.86 points** across 19 fixtures. These are post hoc sensitivity estimates. The pre-specified primary 95% match-clustered interval remains −0.77 to +8.06 points and includes zero. The result is not evidence of a reliable increase and is not causal. The source-level record and reproducible calculation are in [the timing audit](outputs/label_source_timing_audit.csv) and [the sensitivity table](outputs/source_timing_sensitivity.csv). Sources include the [post-match Fenerbahçe–Konyaspor result source](https://www.republika.rs/sport/fudbal/416729/nastavlja-se-raspadanje-konje-stanojevic-i-dalje-bez-gola-i-pobede-na-kormilu-orlova), [pre-match #FBvKNY beIN source](https://www.sporekrani.com/haberler/82311/bedava-canli-mac-izle-fenerbahce-konyaspor-25-subat-bein-link), [KYSvFB goal source](https://www.fcupdate.nl/voetbalnieuws/2023/03/absolute-wereldgoal-kadioglu-helpt-fenerbahce-aan-overwinning), [pre-match #GSvFB source](https://www.sporekrani.com/haberler/82509/bein-link-galatasaray-fenerbahce-4-haziran-canli-mac-izle), and [pre-match #FBvİBFK source](https://www.yenisafak.com/spor/kupada-final-gunu-4537569).
 
@@ -150,12 +194,12 @@ Yes. In this exploratory check we held the same 2,903 pairs fixed and changed th
 |---|---:|---:|---:|---:|
 | Original | 100 | 0 | 56/100 (56.0%) | +3.39 |
 | Merge I and İ | 100 | 9 | 56/109 (51.4%) | +4.03 |
-| Pre-match alternatives for two games | 90 | 9 | 45/99 (45.5%) | +3.33 |
+| Konyaspor pre-match hashtag and 4 March fixture name | 90 | 9 | 45/99 (45.5%) | +3.33 |
 | Both alternatives together | 90 | 18 | 45/108 (41.7%) | +3.97 |
 
-The pre-match substitutions above change the count through the Konyaspor fixture. With `#FBvKON`, the city listed the label below tenth in 11 of 12 qualifying pairs. With `#FBvKNY`, none of 11 qualifying pairs had a lower local entry. The Kayserispor fixture contributed zero under either rule. This shows why the share above one half depends on the chosen labels. The last column instead averages within-city changes equally across cities and matches, keeping all 21 games. The alternatives use the same archives and provide no independent replication. [Counts and changes](outputs/headline_sensitivity.csv) · [Calculation](analysis/audit_context.py)
+The two substitutions above change the count through the Konyaspor fixture. With `#FBvKON`, the city listed the label below tenth in 11 of 12 qualifying pairs. With `#FBvKNY`, none of 11 qualifying pairs had a lower local entry. The Kayserispor fixture contributed zero under either rule. This shows why the share above one half depends on the chosen labels. The last column instead averages within-city changes equally across cities and matches, keeping all 21 games. The alternatives use the same archives and provide no independent replication. [Counts and changes](outputs/headline_sensitivity.csv) · [Calculation](analysis/audit_context.py)
 
-The top-20 comparison also varies with the rule. All resolved pairs still come from İstanbul, 18 under the original labels and 17 under the pre-match substitutions, with either spelling rule. In all four cases the nine new mismatches share one national observation. The substituted Kayserispor label concerns 4 March. The 6 April cup match retains `#FBvKYS`.
+The top-20 comparison also varies with the rule. All resolved pairs still come from İstanbul, 18 under the original labels and 17 under the two substitutions, with either spelling rule. In all four cases the nine new mismatches share one national observation. The substituted Kayserispor label concerns 4 March. The 6 April cup match retains `#FBvKYS`.
 
 ## How much does one match matter?
 
@@ -257,7 +301,7 @@ Across all cities, changes ranged from +1.83 points at rank 15 to +7.08 at rank 
 
 ## Rebuild
 
-**Offline verification.** The [short commands](README.md#reproduce) use only Python’s standard library and the committed [paired records](outputs/paired_windows.csv), [city summaries](outputs/visibility_by_city_fixture_phase.csv), [rank export](docs/data.js) and reference tables. The [runner](analysis/reproduce.py) checks the four saved fingerprints and rebuilds eight files in temporary storage. The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions, and links the 100 headline pairs to timestamps and ranks. Other outputs cover counts by match, top-20 transitions, city exclusions, 33 cutoffs, five depth estimates and three paired contrasts. Checking exact ranks against the archive, alternative labels and other trend names requires the full check.
+**Offline verification.** The [short commands](README.md#reproduce) use only Python’s standard library and the committed [paired records](outputs/paired_windows.csv), [city summaries](outputs/visibility_by_city_fixture_phase.csv), [rank export](docs/data.js) and reference tables. The [runner](analysis/reproduce.py) checks the four saved fingerprints and rebuilds 11 files in temporary storage. The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions, and links the 100 headline pairs to timestamps and ranks. Other outputs cover counts by match, top-20 transitions, city exclusions, 33 cutoffs, five depth estimates and three paired contrasts. The [second-expression ranks](outputs/fixture_name_ranks.csv) also let the runner rebuild the expanded rates, the seven examples and the explorer’s name table. Verifying the rank ledgers against the original lists requires the full check.
 
 **Full verification.** From the repository root, use Python 3.13 and Node.js. The downloader checks each archive against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page, check [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Skip the first command if all 78 archives are already in `data/raw/`.
 
@@ -289,13 +333,15 @@ python analysis/audit_primary.py
 python analysis/prepare_pilot_blind_audit.py
 node analysis/audit_label_source_timing.cjs
 python analysis/audit_context.py
+python analysis/audit_fixture_names.py
+python analysis/audit_pilot_labels.py
 ```
 
 </details>
 
 To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. The source-timing script rechecks selected records with the alternative labels. It does not re-fetch news articles.
 
-The [explorer export](analysis/build_explorer_data.py) reads ranks from the paired archive timestamps and checks the outcomes and weighted rates against the analysis CSVs. The optional [browser checks](analysis/check_explorer.cjs) use Node.js, Playwright and Chrome. Run `node analysis/check_explorer.cjs` to exercise the offline interface. Append `--preview` to regenerate the four GitHub screenshots or `--rank-preview` for the rank-11 comparison alone. Set `BROWSER_CHANNEL=msedge` to use Edge instead. [Artwork and font credits](docs/assets/credits.md)
+The [explorer export](analysis/build_explorer_data.py) reads ranks from the paired archive timestamps and checks the outcomes and weighted rates against the analysis CSVs. The optional [browser checks](analysis/check_explorer.cjs) use Node.js, Playwright and Chrome. With Chrome installed, run `npm install --no-save --package-lock=false playwright@1.62.1` once if Playwright is missing, then `node analysis/check_explorer.cjs` from the project root. Append `--preview` to regenerate the five GitHub screenshots, `--names-preview` for the naming check alone or `--rank-preview` for the rank-11 comparison alone. Set `BROWSER_CHANNEL=msedge` to use Edge instead. [Artwork and font credits](docs/assets/credits.md)
 
 <details>
 <summary>Check one match by hand · Antalyaspor–Fenerbahçe, 3 January</summary>
@@ -315,4 +361,4 @@ Here every city contributed six pairs per phase. The game therefore went from 2/
 
 The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
 
-**Reproduction record, 26 December 2026.** We verified the four saved file fingerprints, validated the 78 local archives and ran 71 Python tests. Starting with the local archives, the runner regenerated 39 files in temporary storage. All matched after normalizing line endings. The count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshot previews. This includes the May pairing audit, four conditional city comparisons per phase and the comparison with adjacent ranks. The full check used previously downloaded archives. The browser test opens each of the 100 pairs, confirms the two timestamps and ranks, then checks the same observation at a deeper cutoff. It also checks both directions of the change at rank 11.
+**Reproduction record, 28 December 2026.** We verified the four saved file fingerprints, validated the 78 local archives and ran 81 Python tests. Starting with the local archives, the runner regenerated 45 files in temporary storage. All matched after normalizing line endings. The count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshot previews. The 45 files include the May pairing audit, the three zero-hit windows, four conditional city comparisons per phase and the comparison with adjacent ranks. The full check used previously downloaded archives. The browser test opens each of the 100 pairs, confirms the two timestamps and ranks, then checks the same observation at a deeper cutoff. It also checks all seven fixture-name examples against their original chart positions and both directions of the change at rank 11.
