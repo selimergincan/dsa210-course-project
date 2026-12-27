@@ -1,0 +1,4 @@
+group,headline_pairs,eligible_pairs,fixtures,national_snapshots,one_missed_neighbour,two_missed_neighbours,label_below_10,score_zero,score_half,score_one,neighbour_score_sum,label_below_pct,neighbour_below_pct,label_minus_neighbour_pp
+all,100,71,16,51,50,21,36,16,6,49,52.0,50.70422535211268,73.2394366197183,-22.535211267605632
+Istanbul,53,49,16,49,28,21,23,8,6,35,38.0,46.93877551020408,77.55102040816327,-30.612244897959183
+other_cities,47,22,5,8,22,0,13,8,0,14,14,59.09090909090909,63.63636363636363,-4.545454545454546
