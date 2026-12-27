@@ -88,7 +88,7 @@ The label reached at least one top ten much more often from kickoff. Among those
 <details>
 <summary>Did other missing topics also appear further down?</summary>
 
-In 71 of the 100 pairs, the city’s top ten missed the label and at least one adjacent topic from Türkiye’s top ten. Further down those same city lists, I found the label in 36 of 71 (50.7%). The mean share of missing neighbours found lower down was 73.2%, giving each pair equal weight. Most of the gap came from İstanbul. [Exploratory comparison and worked example](EVIDENCE.md#what-else-was-below-tenth)
+In 71 of the 100 pairs, the city’s top ten missed the label and at least one adjacent topic from Türkiye’s top ten. Further down those same city lists, I found the label in 36 of 71 (50.7%). The mean share of missing neighbours found lower down was 73.2%, giving each pair equal weight. Most of the gap came from İstanbul. The other 29 pairs contained 20 lower ranks, so this narrower comparison cannot replace 56/100. [Exploratory comparison and worked example](EVIDENCE.md#what-else-was-below-tenth)
 
 </details>
 
