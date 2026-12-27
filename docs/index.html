@@ -95,6 +95,7 @@
       </details>
       <details class="wrap" id="trace">
         <summary><span data-tr="Şehirde kaçıncı sıradaydı?">Explore the 100 pairs by city rank</span><svg><use href="#plus"/></svg></summary>
+        <p class="trace-intro" data-tr="Maç başladıktan sonraki 1.456 çiftin 100’ünde etiket Türkiye’de ilk 10’a girdi, şehirde giremedi. Bu 100 şehir listesinin 56’sında etiket daha aşağıdaydı, 44’ünde yoktu.">In 100 of 1,456 pairs from kickoff, the label made Türkiye’s top ten but missed the city’s. The same city lists showed it lower down in 56 cases and omitted it in 44.</p>
         <div class="trace-layout">
           <fieldset>
             <legend data-tr="Sıra aralığı seç">Choose a city rank range</legend>
@@ -279,6 +280,21 @@
         </table>
         <p class="benchmark-note"><span data-tr="İstanbul diğer başlıklarda da ayrışıyor. Bazıları futbolla ilgili olabilir. İki komşu varsa ortalamalarını aldık. Her kayıt çifti bir kez sayıldı.">The city gap also appears for nearby names. Some may concern football. We averaged two neighbours when both were available and counted each pair once.</span> <a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#did-the-city-also-miss-nearby-names" target="_blank" rel="noopener" data-tr="Aynı saatleri karşılaştır">Compare shared timestamps</a></p>
       </section>
+      <details class="wrap recovery" id="recovery">
+        <summary><span data-tr="İlk 10’a giremeyen komşu başlıkları daha aşağıda bulduk mu?">Did the missing neighbours show up further down?</span><svg><use href="#plus"/></svg></summary>
+        <p data-tr="100 çiftin 71’inde hem maç etiketi hem de Türkiye’de hemen yanındaki en az bir başlık şehrin ilk 10’u dışında kaldı. Aynı şehir listesinde 10. sıradan sonrasına baktım.">In 71 of the 100 pairs, the city’s top ten missed both the match label and at least one adjacent topic from Türkiye’s top ten. I checked the rest of those same city lists.</p>
+        <table>
+          <caption data-tr="Keşifsel karşılaştırma · Şehirde 10. sıranın altında bulunanların payı">Exploratory comparison · Share found below tenth in the city</caption>
+          <thead><tr><th scope="col" data-tr="Örneklem">Sample</th><th scope="col" data-tr="Çift">Pairs</th><th scope="col" data-tr="Maç etiketi">Match label</th><th scope="col" data-tr="Komşular">Neighbours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-tr="Tümü">All</th><td>71</td><td data-tr="%50,7">50.7%</td><td data-tr="%73,2">73.2%</td></tr>
+            <tr><th scope="row">İstanbul</th><td>49</td><td data-tr="%46,9">46.9%</td><td data-tr="%77,6">77.6%</td></tr>
+            <tr><th scope="row" data-tr="Diğer şehirler">Other cities</th><td>22</td><td data-tr="%59,1">59.1%</td><td data-tr="%63,6">63.6%</td></tr>
+          </tbody>
+        </table>
+        <p data-tr="Maç etiketi 71 listenin 36’sında vardı. Komşular için her çiftte yalnızca ilk 10’a giremeyenleri saydım. İki komşudan biri daha aşağıda bulunduysa o çiftin puanı ½ oldu. Farkın çoğu İstanbul’dan geliyor. Bazı komşu başlıklar da futbolla ilgili olabilir.">The match label appeared in 36 of 71 lists. For each pair I averaged only the neighbours that missed the city’s top ten. Finding one of two further down scored ½. Most of the gap came from İstanbul. Some neighbours may also concern football.</p>
+        <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#what-else-was-below-tenth" data-tr="71 çiftin hesabını incele">Trace the 71 pairs</a>
+      </details>
       <details class="wrap city-context">
         <summary><span data-tr="Maç etiketini çıkarınca gündemler ne kadar benziyor?">How similar were the lists without the match label?</span><svg><use href="#plus"/></svg></summary>
         <p data-tr="İki listeden de maç etiketini çıkardık. Kalan ilk dokuz farklı başlıktan kaç tanesi ortaktı?">We removed the match label from each list. How many of the first nine remaining distinct names did the two lists share?</p>

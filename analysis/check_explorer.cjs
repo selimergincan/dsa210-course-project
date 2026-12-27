@@ -221,7 +221,7 @@ async function check(page) {
     await page.screenshot({path:path.resolve(__dirname,"../outputs/matchday.png"),
       clip:{x:0,y:0,width:1120,height:Math.floor(y)}});
     await page.locator("#city-check").screenshot({path:path.resolve(__dirname,"../outputs/city-check.png"),
-      style:"#profile,.city-context{display:none!important}"});
+      style:"#profile,.city-context,.recovery{display:none!important}"});
     await page.locator("#profile").screenshot({path:path.resolve(__dirname,"../outputs/cutoffs.png")});
     await page.emulateMedia({media:"screen"});
   }
@@ -271,6 +271,15 @@ async function check(page) {
   assert.deepEqual(await page.locator("#benchmark td b").allTextContents(),benchValues.map(n=>n+"%"));
   assert.deepEqual(await page.locator("#benchmark td small").allTextContents(),benchCounts.map(([a,b])=>a+" / "+Number(b).toLocaleString("en-US")));
   assert.match(await text(".story-grid p"),/42% to 56%/);
+  const recovery=report("neighbour_recovery_summary.csv");
+  assert.deepEqual(recovery.map(r=>r.group),["all","Istanbul","other_cities"]);
+  const recovered=tr=>recovery.flatMap(r=>[r.eligible_pairs,...[r.label_below_pct,r.neighbour_below_pct].map(v=>{
+    const n=Number(v).toFixed(1);
+    return tr ? "%"+n.replace(".",",") : n+"%";
+  })]);
+  await click("#recovery summary");
+  assert.deepEqual(await page.locator("#recovery td").allTextContents(),recovered(false));
+  assert.match(await text("#trace .trace-intro"),/100 of 1,456.*56.*44/);
   const context=report("list_context_by_city.csv");
   assert.equal(context.length,24);
   assert.ok(context.every(r=>+r.changed_cells===0));
@@ -468,6 +477,8 @@ async function check(page) {
   assert.deepEqual(await page.locator("#benchmark td b").allTextContents(),benchValues.map(n=>"%"+n.replace(".",",")));
   await checkBases();
   assert.match(await text(".story-grid p"),/%42 ile %56/);
+  assert.deepEqual(await page.locator("#recovery td").allTextContents(),recovered(true));
+  assert.match(await text("#trace .trace-intro"),/1\.456.*100.*56.*44/);
   assert.deepEqual(await page.locator(".city-context td").allTextContents(),contextNumbers.map(s=>s.replace(".",",")));
   await click("#open-example");
   assert.equal(await text("#quick-depth"),"İlk 20’yi göster");

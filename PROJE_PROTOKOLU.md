@@ -2,7 +2,7 @@
 
 Selim Ergincan · DSA 210 · Sabancı Üniversitesi · 28 Aralık 2026
 
-[Etkileşimli siteyi aç](https://selimergincan.github.io/dsa210-course-project/) · [İngilizce rapor](README.md) · [Tekrar üretim](EVIDENCE.md#rebuild) · [Ön analiz protokolü](outputs/protocol_pre_analysis.md) · [Dosya parmak izleri](outputs/pre_analysis_versions.json)
+[Etkileşimli siteyi aç](https://selimergincan.github.io/dsa210-course-project/) · [İngilizce rapor](README.md) · [Tekrar üretim](EVIDENCE.md#rebuild) · [30 Kasım tasarımı](https://github.com/selimergincan/dsa210-course-project/blob/99c5e1bfc559110a94b75fe92b390a16fe410fed/PROJE_PROTOKOLU.md) · [2 Aralık’ta saklanan metin](outputs/protocol_pre_analysis.md) · [Dosya parmak izleri](outputs/pre_analysis_versions.json)
 
 Bu belge sonuçlar alındıktan sonra güncellendi. İlk analiz 2 Aralık 2026’da yapıldı. O tarihte kaydedilen protokol, sözlük, fikstür ve analiz kodu ayrı tutuldu. Aşağıda önceden belirlenen ölçümle sonuçları gördükten sonra eklenen incelemeleri ayırıyorum.
 
@@ -56,9 +56,11 @@ Mayıs pilotunda “Sivas” ifadesi tek başına hangi maçtan söz edildiğini
 
 ## Önceden belirlenen yöntem
 
+21 maçın tamamı Türkiye saatiyle 19.00 ile 23.00 arasında başladı. Bu karşılaştırmayla maçla ilişkili değişimleri akşam boyunca gündemde olağan biçimde yaşanan değişimlerden ayıramıyoruz.
+
 **Mayıs pilotu eşleştirme kuralını nasıl değiştirdi?** Türkiye ve şehir kayıtlarını ayrı ayrı yarım saatin orta noktasına göre seçince 119 çiftin 16’sında zaman farkı 10 dakikayı aştı. Sonra aynı yarım saat içindeki şehir kayıtları arasından Türkiye kaydına en yakın olanı seçtik. Böylece bazı aralıklar için farklı bir şehir kaydı bulabildik. Zaman ve uzunluk koşullarıyla [120 aralığın 111’i](outputs/may_pairing_audit.csv) geçerli kaldı. Bu beş maç ana örneklemin dışında tutuldu.
 
-[30 Kasım tarihli Git kaydı](https://github.com/selimergincan/dsa210-course-project/tree/99c5e1bfc559110a94b75fe92b390a16fe410fed) ile [2 Aralık’taki ilk sonuç kaydı](https://github.com/selimergincan/dsa210-course-project/commit/67ea7d86285b405a468e7fbb598afcb8f2574a96) arasında fikstür, etiket sözlüğü ve ana analiz kodu değişmedi. Protokol metni bu sürede genişletildi. Git geçmişi proje içindeki kararların sırasını gösteriyor. Harici bir ön kayıt yapılmadı.
+[30 Kasım tarihli Git kaydı](https://github.com/selimergincan/dsa210-course-project/tree/99c5e1bfc559110a94b75fe92b390a16fe410fed) ile [2 Aralık’taki ilk sonuç kaydı](https://github.com/selimergincan/dsa210-course-project/commit/67ea7d86285b405a468e7fbb598afcb8f2574a96) arasında fikstür, etiket sözlüğü ve ana analiz kodu değişmedi. 2 Aralık’ta saklanan protokolün başlığında 30 Kasım tarihi kaldı. Metne kaynaklar ve pilot inceleme notları eklendi. İki yönlü ana soru ve eşleştirme kuralı aynı kaldı. Git geçmişi proje içindeki kararların sırasını gösteriyor. Harici bir ön kayıt yapılmadı.
 
 Birincil soru, ilk 10’daki eşit ağırlıklı ortalama uyuşmazlık farkının sıfırdan farklı olup olmadığıydı. İki yönü de değerlendirdik.
 
@@ -144,6 +146,8 @@ Her maçın ilk 10 değişiminden aynı maçın tam liste değişimini çıkard�
 **Maç etiketi dışındaki gündem.** Her iki listeden o maç için seçilen etiketi çıkardık. Yazımları aynı kuralla düzenledikten sonra kalan ilk dokuz farklı, boş olmayan başlıktan kaçının iki tarafta da göründüğünü saydık. [Ortak başlık sayısı](outputs/list_context_by_city.csv) İstanbul’da 5,76’dan 3,06’ya, diğer 11 şehrin ortalamasında 7,80’den 8,15’e geldi. Başka futbol ifadeleri listede kalabilir. Bu ek kontrol, farkın nedenini belirlemiyor.
 
 **Tekrar eden başlıklar.** Ana analiz arşivdeki sıra numarasını korur. İlk 10 girdi yerine ilk 10 farklı ve boş olmayan başlığı aldığımızda 2.903 çiftin hiçbirinde seçili etiketin görünürlük sınıfı değişmedi. [Hesaplama](analysis/audit_context.py)
+
+**İlk 10’a giremeyen komşu başlıklar da alt sıralarda mıydı?** 100 çiftin 71’inde hem maç etiketi hem de Türkiye’de hemen yanındaki en az bir başlık şehrin ilk 10’una giremedi. Aynı 71 şehir listesinde maç etiketini 36 kez (%50,7) daha aşağıda buldum. İlk 10’a giremeyen komşular için çift başına ortalama %73,2 çıktı. İki komşudan biri daha aşağıda bulunuyorsa çifte ½ puan verdim. Farkın büyük kısmı İstanbul’dan geliyor. Bu [keşifsel karşılaştırmadaki 71 çift](EVIDENCE.md#what-else-was-below-tenth) 51 farklı Türkiye kaydına dayanıyor.
 
 ## Sıra sınırını ve şehirleri birlikte değiştirdiğimizde
 
