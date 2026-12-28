@@ -1,0 +1,62 @@
+﻿# What changes when Fenerbahçe sits out?
+
+[See the two comparisons](https://selimergincan.github.io/dsa210-course-project/#other-clubs) · [Plan saved before the counts](https://github.com/selimergincan/dsa210-course-project/blob/c68fbb4f387adda32e76af94aa47dcb76e623b21/extension/PLAN.md) · [All 151 predictions](coverage.csv) · [Türkçe](../PROJE_PROTOKOLU.md#fenerbahçe-oynamadığında)
+
+**One pattern carried over.** When a match hashtag reached Türkiye’s top ten, it missed İstanbul’s top ten more often than it missed other cities’. In 33 games without Fenerbahçe, the difference was **+35.73 percentage points**. Lower ranks accounted for 17.60 points and absences from the returned list for 18.13.
+
+**The next half hour looked different.** When both sides missed the hashtag and had a valid next pair, the fraction reaching the local top ten was **56.67% in İstanbul and 59.96% elsewhere**. The large separation seen in the original sample shrank to 3.29 points here. Only 15 games contribute, so the small observed gap cannot establish equal rates.
+
+This exploratory comparison uses the same January–June 2023 archive. It asks what happened **given national visibility**. The [primary study](../README.md#results) still compares all eligible times before and after kickoff in 21 Fenerbahçe matches. No games or labels were added to it.
+
+## Two questions, two denominators
+
+| Question and sample | Games | Shared national records | İstanbul | Other cities | Gap in points |
+|---|---:|---:|---:|---:|---:|
+| Missed the city top ten · without FB | 33 | 149 | 47.98% | 12.25% | **+35.73** |
+| Missed the city top ten · original FB | 18 | 93 | 58.24% | 4.37% | +53.87 |
+| Entered next half hour after shared miss · without FB | 15 | 23 | 56.67% | 59.96% | **−3.29** |
+| Entered next half hour after shared miss · original FB | 7 | 11 | 28.57% | 86.05% | −57.48 |
+
+[Full comparison](comparison.csv) · [Per game](games.csv) · [All 149 shared starts](starts.csv)
+
+Each national record has one İstanbul observation and at least seven other eligible cities. For each record I averaged the other cities, then averaged records within games and gave games equal weight. The next-bin comparison keeps just the cities that missed together with İstanbul and have a valid pair in the very next half hour, with at least one such comparator. The label can leave Türkiye’s top ten. These matched, equal-game rates answer a narrower question than the [pooled counts of 6/40 and 36/45](../EVIDENCE.md#what-happened-in-the-next-half-hour).
+
+For example, on **5 January** `#TSvGRS` ranked 4th, 4th and 5th nationally in the last three bins. İstanbul omitted it each time. Of the 11 other cities, four, three and five missed it respectively. The game contributes 100% − 36.36% = **+63.64 points**. Two days later `#BJKvKAS` made İstanbul’s top ten at all six starts, giving **−10.61 points**. Across all 33 games, 24 gaps were positive, six negative and three zero.
+
+Raw counts help audit the weights. Of 149 İstanbul observations, 66 missed (30 lower, 36 absent). Other cities missed 169 of 1,596 (56 lower, 113 absent). For the next interval the raw entry counts were 9/23 and 41/91. Dividing those totals gives more weight to games with more observations.
+
+## How 151 games became 33
+
+1. The [TFF schedule](fixtures.csv) gave 199 fixtures. Remove 29 awards and 19 played Fenerbahçe matches. For the other **151** predict one exact hashtag per game from the [club codes](codes.csv). The [source log](sources.csv) has direct examples of 40 predictions. Some posts use different codes. In particular, Galatasaray used `#GSvAG` and the broadcaster used `#GSvANK` for the same game. Keep the fixed prediction throughout.
+2. Of 906 post-kickoff national slots, 896 have a record. The predicted string appeared anywhere in **42 games**, and in the top ten in **34** (157 slots, 30 overlap groups, 16 clubs). Those counts passed the [coverage rules](PLAN.md) before the city analysis. A string absent from a list says little about the match under other names.
+3. For each match, require four valid bins per phase in the same city and eight such cities. İstanbul had just three valid post-kickoff pairs for Galatasaray–Başakşehir on 8 May, costing all six starts. Two other starts lacked a valid İstanbul pair. On 4 March the gap was 604 seconds against a 600-second limit. On 21 May the city record was missing. That leaves **149 starts in 33 games, 29 groups and 16 clubs**, above the three thresholds again.
+
+## How far does the result travel?
+
+Beşiktaş or Galatasaray played in **25 of the 33** games. The comparison describes the particular nationally visible strings in this archive. It cannot estimate a typical league match, isolate club effects, or measure how quickly people reacted. The original study includes cups and uses its own sourced labels. Differences in magnitudes across the two samples need not reflect differences between fans.
+
+| Check on the miss gap | Games | Gap in points |
+|---|---:|---:|
+| Exact prediction corroborated in the source log | 24 | +35.44 |
+| No overlap with any Fenerbahçe game, including pilots and cups | 32 | +36.08 |
+| Outside May | 29 | +34.26 |
+| İstanbul club playing | 26 | +34.58 |
+| No İstanbul club playing | 7 | +40.00 |
+| Remove participating provinces from the comparator cities | 33 | +35.76 |
+| No window overlap with another study fixture | 4 | +35.32 |
+
+Omitting each club in turn gave +32.40 to +38.62 points. These splits are descriptive, especially the four isolated games. Keeping overlapping six-hour windows together gives a **95% bootstrap interval of +21.35 to +50.93 points**. Dropping one overlap group at a time gives +32.37 to +39.25. The bootstrap samples 29 groups with replacement 10,000 times, weighting games equally within each draw (sorted group IDs, Python `Random(20261228).choices`, one-based ranks 250 and 9,750). It cannot capture uncertainty about missed spellings, collection order or common news across dates.
+
+## Reproduce
+
+Run from the repository root with Python 3.13. All checks below leave the published files untouched. The first three work offline with the included tables.
+
+```sh
+python -m unittest discover -s extension
+python extension/study.py
+python extension/reference.py
+```
+
+[National ranks](national.csv) cover both phases for all games. [City ranks](cities.csv) cover the 34 candidates. Bins −6 to −1 precede kickoff and 1 to 6 follow it. A rank of zero means absence from an observed list. A blank means no selected record. Use the match ID as well as the time because simultaneous games can share a list. In [starts.csv](starts.csv) each denominator counts other cities and a blank follow-up indicates no eligible shared comparison.
+
+To check the original sources, run `python extension/tff.py --check` with network access. After the [archive download and verification](../EVIDENCE.md#rebuild), run `python extension/study.py --national` for the screen or `python extension/study.py --raw` for the full comparison. The latter verifies both rank tables against the archives before comparing the summaries. Add `--write` only to regenerate the derived tables. The [plan](PLAN.md), [selection code](study.py) and [calculations](report.py) are separate from the original pipeline.
