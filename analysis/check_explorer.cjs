@@ -49,7 +49,39 @@ async function checkFixtureNames(page) {
   await page.locator("#open-example").click();
 }
 
+async function checkFollowup(page) {
+  const ledger=report("followup_pairs.csv").filter(r=>r.label_rule==="original" && r.spelling==="original");
+  const rows=ledger.filter(r=>r.next_status==="valid");
+  assert.equal(rows.length,85);
+  assert.equal(ledger.filter(r=>r.next_status==="end").length,14);
+  assert.equal(ledger.filter(r=>!+r.city_rank && +r.other_post_seen).length,44);
+  const counts=[true,false].map(local=>{
+    const group=rows.filter(r=>(r.city==="Istanbul")===local);
+    return group.filter(r=>+r.next_top10).length+" / "+group.length;
+  });
+  assert.deepEqual(await page.locator("#follow-bars span:not([aria-hidden])").allTextContents(),counts);
+  assert.deepEqual(await page.locator("#follow-bars strong").allTextContents(),["15%","80%"]);
+  assert.deepEqual(await page.locator("#follow-example b").allTextContents(),["#4","#2","#11","#11","#33","#2"]);
+  assert.deepEqual(await page.locator("#follow-example small").allTextContents(),
+    ["21:10:25","21:32:07","21:08:06","21:38:19","21:08:52","21:39:05"]);
+  for (const [city,a,b] of [["Istanbul",11,11],["Izmir",33,2]]) {
+    for (const [i,value] of [a,b].entries()) {
+      await page.locator('#follow-example [data-city="'+city+'"][data-slot="'+(7+i)+'"]').click();
+      assert.equal(await page.inputValue("#fixture"),"234962");
+      assert.equal(await page.inputValue("#city"),city);
+      assert.deepEqual(await page.locator(".series strong").allTextContents(),[i?"#2":"#4","#"+value]);
+      assert.ok(await page.locator("#chart button").nth(i+7).evaluate(el=>el===document.activeElement));
+    }
+  }
+  await page.locator("#tr").click();
+  assert.deepEqual(await page.locator("#follow-bars strong").allTextContents(),["%15","%80"]);
+  await page.locator("#en").click();
+  await page.locator("#open-example").click();
+  return ledger;
+}
+
 async function checkHeadline(page) {
+  const followup=await checkFollowup(page);
   const pairs=report("headline_pairs.csv");
   assert.equal(pairs.length,100);
   const variants=report("headline_sensitivity.csv");
@@ -70,7 +102,7 @@ async function checkHeadline(page) {
   assert.equal(await page.locator("#pair-proof b").innerText(),"#FBvANK");
   // Exercise the same interactions for each published row without 100 scroll animations.
   const groups=["11-20","21-33","34+","absent"].map(g=>pairs.filter(r=>r.city_rank_group===g));
-  const visited=await page.evaluate(groups=>{
+  const visited=await page.evaluate(({groups,followup})=>{
     const $=sel=>document.querySelector(sel);
     const all=sel=>Array.from(document.querySelectorAll(sel));
     const select=$("#pair");
@@ -84,6 +116,19 @@ async function checkHeadline(page) {
         const times=all("#pair-proof small").map(n=>n.textContent);
         const ranks=all("#pair-proof strong").map(n=>n.textContent);
         const square=all("#story-grid i")[count++];
+        const audit=followup.find(x=>x.fixture_id===r.fixture_id && x.city===r.city && x.bin===r.bin);
+        const line=all("#pair-timeline div span");
+        const noteAfter=$("#pair-timeline>span").textContent;
+        if(line.length!==6 || !line[+r.bin-1].matches("[aria-current]") ||
+           line[+r.bin-1].querySelector("b").textContent!==(r.city_rank?"#"+r.city_rank:"—"))
+          throw Error("Wrong starting half hour "+count);
+        if(audit.next_status==="valid"){
+          const rank=+audit.next_city_rank;
+          if(line[+r.bin].querySelector("b").textContent!==(rank?"#"+rank:"—") ||
+             !noteAfter.includes(rank?(+audit.next_top10?"in the top ten":"outside the top ten"):"Absent"))
+            throw Error("Wrong next half hour "+count);
+        } else if(!noteAfter.startsWith(audit.next_status==="end"?"Last interval":"No valid pair"))
+          throw Error("Mislabeled exclusion "+count);
         if(!square.matches(".current") || square.matches(".absent")!==!r.city_rank ||
             $("#pair-proof b").textContent!==r.label || times[0]!==r.national_time_trt ||
             times[1]!==r.city_time_trt || ranks[0]!==r.national_rank+" / "+r.national_length ||
@@ -92,16 +137,28 @@ async function checkHeadline(page) {
         if($("#fixture").value!==r.fixture_id || $("#city").value!==r.city ||
             all("#chart button").indexOf(document.activeElement)!==+r.bin+5 ||
             $(".status strong").textContent!=="Türkiye only") throw Error("Wrong chart "+count);
-        $("#quick-depth").click();
         const expected=r.city_rank && +r.city_rank<=20?"20":"full";
+        const note=$("#quick-note").textContent;
+        const decision=expected==="20"?"Top 20 Agreement":"Full lists "+(r.city_rank?"Agreement":"Mismatch");
+        const verifyDecision=active=>{
+          const parts=all("#quick-decisions span:not([aria-hidden])");
+          if($("#quick-check").hidden || $("#quick-note").textContent!==note ||
+              parts[0].textContent!=="Top 10 Mismatch" || parts[1].textContent!==decision ||
+              all("#quick-decisions [aria-current=true]").length!==1 ||
+              parts[active].getAttribute("aria-current")!=="true") throw Error("Wrong quick comparison "+count);
+        };
+        verifyDecision(0);
+        $("#quick-depth").click();
+        verifyDecision(1);
         if($("#depth [aria-pressed=true]").dataset.depth!==expected ||
             $(".status strong").textContent!==(r.city_rank?"Both lists":"Türkiye only"))
           throw Error("Wrong second depth "+count);
         $("#quick-depth").click();
+        verifyDecision(0);
       }
     }
     return count;
-  },groups);
+  },{groups,followup});
   assert.equal(visited,100);
   const selected=await page.inputValue("#pair");
   await page.locator("#tr").click();
@@ -165,8 +222,13 @@ async function checkTransitions(page) {
       assert.equal(await page.locator(".status strong").innerText(),status[k]);
       assert.ok(await page.locator("#chart button").nth(slot).evaluate(el=>el===document.activeElement));
       const toggle=page.locator("#quick-depth");
+      const decisions=i===0?["Top 10 Mismatch","Top 20 Agreement"]:["Top 10 Agreement","Top 20 Mismatch"];
+      const active=page.locator("#quick-decisions [aria-current=true]");
+      assert.deepEqual(await page.locator("#quick-decisions span:not([aria-hidden])").allTextContents(),decisions);
+      assert.equal(await active.textContent(),decisions[k]);
       assert.equal(await toggle.getAttribute("data-next"),k===0?"20":"10");
       await toggle.click();
+      assert.equal(await active.textContent(),decisions[1-k]);
       assert.equal(await page.locator(".status strong").innerText(),status[1-k]);
       await toggle.click();
       assert.equal(await page.locator(".status strong").innerText(),status[k]);
@@ -232,10 +294,12 @@ async function check(page) {
   }
   if (process.argv.includes("--preview") || process.argv.includes("--names-preview")) {
     await page.setViewportSize({width:1120,height:900});
+    await page.locator("#story").screenshot({path:path.resolve(__dirname,"../outputs/followup.png"),
+      style:"header{visibility:hidden}#names,#trace,.city-jump,#followup .follow-hint{display:none}.story-grid{display:none}.follow-example button b{text-decoration:none}"});
     await page.locator("#names summary").click();
     await page.locator("#name-case").selectOption("0");
     await page.locator("#story").screenshot({path:path.resolve(__dirname,"../outputs/label-check.png"),
-      style:`header{visibility:hidden}#trace,#names summary,#name-case,.name-proof label,#name-chart,.city-jump{display:none}
+      style:`header{visibility:hidden}#followup,#trace,#names summary,#name-case,.name-proof label,#name-chart,.city-jump{display:none}
         .name-layout{padding-block:25px}.name-proof::before{content:"19 March · Alanyaspor – Fenerbahçe · TRT";font-weight:700}`});
     await page.locator("#names summary").click();
   }
@@ -482,8 +546,14 @@ async function check(page) {
   assert.deepEqual(await page.locator(".city-context td").allTextContents(),contextNumbers.map(s=>s.replace(".",",")));
   await click("#open-example");
   assert.equal(await text("#quick-depth"),"İlk 20’yi göster");
+  assert.deepEqual(await page.locator("#quick-decisions span:not([aria-hidden])").allTextContents(),
+    ["İlk 10 Uyumsuz","İlk 20 Uyumlu"]);
   await click("#quick-depth");
   assert.equal(await text("#quick-depth"),"İlk 10’a dön");
+  assert.equal(await text("#quick-decisions [aria-current=true]"),"İlk 20 Uyumlu");
+  await click('[data-depth="full"]');
+  assert.equal(await text("#quick-decisions [aria-current=true]"),"Tam listeler Uyumlu");
+  await click("#quick-depth");
   await page.selectOption("#fixture","2037607");
   assert.match(await text("#contrast"),/\+6,66.*\+0,58.*\+13,66/);
   assert.deepEqual(await deltas(),["+4,03","−2,63","+0,30"]);

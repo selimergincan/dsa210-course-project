@@ -8,13 +8,23 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 [Van Horn and colleagues](https://dhq-static.digitalhumanities.org/pdf/000271.pdf#page=9) suggested this could happen, but their US lists stopped at ten. I paired the football calendar with longer lists from the course’s [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW) to measure it directly.
 
-I tracked one label per game across **21 matches and 12 cities**. In the three hours from kickoff, [100 of 1,456 comparisons](outputs/headline_pairs.csv) fit that pattern. Reading further down those same 100 city lists, **I found the label in 56. It was absent from 44.** Those 56 represent 3.85% of all 1,456 pairs.
+Across **21 matches and 12 cities**, [100 of 1,456 pairs](outputs/headline_pairs.csv) fit that pattern in the three hours from kickoff. **İstanbul accounted for 53 of the 100.** In the same city lists, I found the label below tenth in 56 and absent in 44. Those 56 represent 3.85% of all 1,456 pairs.
 
-[Results](#results) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
+**What happened next?** In the next half hour the label made the city’s top ten in **6 of 40** eligible İstanbul cases and **36 of 45** elsewhere. This [exploratory follow-up](EVIDENCE.md#what-happened-in-the-next-half-hour) uses 85 pairs. Fourteen misses fell in the last interval and one lacked a valid next pair.
+
+[Primary result](#results) · [Next half hour](#one-snapshot-two-cities) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
 
 ![At 21:10 Türkiye ranked #FBvANK fourth. About two minutes earlier İstanbul ranked it eleventh. The top-ten mismatch rate rose in İstanbul and fell across the 12 cities on average.](outputs/matchday.png)
 
-**One game, two directions.** The blue band marks the top ten. On 15 April, the two top tens disagreed in **2 of 6** half hours before kickoff and **4 of 6** from kickoff in İstanbul. The 12-city average fell from 22.50% to 9.72% that day. The [primary comparison](#results) averages all 21 games.
+**One game, two directions.** The blue band marks the top ten. On 15 April, the two top tens disagreed in **2 of 6** half hours before kickoff and **4 of 6** from kickoff in İstanbul. The 12-city average fell from 22.50% to 9.72% that day. Across all 21 games the [primary estimate](#results) was **+3.39 percentage points** (95% interval −0.77 to +8.06). The direction remains uncertain.
+
+## One snapshot, two cities
+
+At 21:10 on 15 April, the national list paired with both İstanbul and İzmir. Neither city ranked `#FBvANK` in its top ten. In the next half hour, İstanbul still ranked the label 11th. İzmir moved it from 33rd to 2nd.
+
+[![Next half hour after a local miss. İstanbul 6/40, other cities 36/45. On 15 April the national rank went from fourth to second while İstanbul stayed at 11 and İzmir went from 33 to 2.](outputs/followup.png)](https://selimergincan.github.io/dsa210-course-project/#followup)
+
+Could different games explain the gap? I compared **11 national snapshots** where İstanbul and at least one other city both missed the label and had a valid next pair. Giving each snapshot equal weight, the next-interval rates were **18.2% and 73.4%**. These snapshots cover just seven matches. The difference held under [four label rules](EVIDENCE.md#what-happened-in-the-next-half-hour). We cannot tell how fast people reacted.
 
 ## What did the city list actually show?
 
@@ -22,14 +32,14 @@ At 19:11 on 19 March, İstanbul’s list lacked `#ALYvFB` but ranked **Alanyaspo
 
 ![Of 100 local top-ten misses, 56 listed the label lower down. Seven of the remaining 44 listed the two teams together. In the 19 March example the hashtag was sixth nationally and absent locally, while the fixture name was 18th and 19th.](outputs/label-check.png)
 
-[Seven of those 44 lists](outputs/fixture_name_pairs.csv) contained the fixture name, all from two games. The other 37 lacked both expressions. Other wording could still appear, so the lists cannot tell us how much people discussed the match. Adding the fixture name left the same 100 post-kickoff top-ten mismatches. Two more city-only cases before kickoff brought the [estimated change to +3.26 points](EVIDENCE.md#what-if-we-also-look-for-the-fixture-name).
+[Seven of those 44 lists](outputs/fixture_name_pairs.csv) contained the fixture name, all from two games. The other 37 lacked both expressions. In **all 44 cases** the same city listed the original label in another half hour of that three-hour window, sometimes only earlier. One missing entry tells us little about how much people discussed the game. Adding the fixture name left the same 100 post-kickoff top-ten mismatches and gave an [exploratory change of +3.26 points](EVIDENCE.md#what-if-we-also-look-for-the-fixture-name).
 
 <details>
 <summary>Why does reading ten more entries create nine new mismatches?</summary>
 
 ![Reading to rank 20 brings the 15 April label into both lists, but brings the 6 April label into Türkiye’s list alone. Across 1,456 pairs, 18 mismatches disappear and nine appear.](outputs/rank-eleven.png)
 
-All 18 resolved pairs came from **İstanbul across 11 matches**. The nine new mismatches shared **one national snapshot** paired with nine cities. [How 100 became 91](EVIDENCE.md#how-did-100-become-91)
+All 18 resolved pairs came from **İstanbul across 11 matches**. The nine new mismatches shared **one national snapshot** paired with nine cities. On 6 April those nine city lists omitted the hashtag but ranked the fixture name 18th to 24th. [How 100 became 91](EVIDENCE.md#how-did-100-become-91)
 
 </details>
 
@@ -85,17 +95,14 @@ The label reached at least one top ten much more often from kickoff. Among those
 
 **Why 53/121 and 53/93?** Of 121 valid İstanbul pairs, 93 contained the label in Türkiye’s top ten. Within these 93, İstanbul missed the match label 57.0% of the time and neighbouring national names 52.7% of the time. In the other 11 cities pooled, those figures were 4.6% (47/1,029) and 3.8%. The broader city gap makes a football-specific explanation hard to defend. Some nearby names may also concern football. [See the same comparison at 71 shared timestamps](EVIDENCE.md#did-the-city-also-miss-nearby-names)
 
-<details>
-<summary>Did other missing topics also appear further down?</summary>
+[Where the missing neighbours ranked](EVIDENCE.md#what-else-was-below-tenth) · [Complete city tables](outputs/list_context_by_city.csv)
 
-In 71 of the 100 pairs, the city’s top ten missed the label and at least one adjacent topic from Türkiye’s top ten. Further down those same city lists, I found the label in 36 of 71 (50.7%). The mean share of missing neighbours found lower down was 73.2%, giving each pair equal weight. Most of the gap came from İstanbul. The other 29 pairs contained 20 lower ranks, so this narrower comparison cannot replace 56/100. [Exploratory comparison and worked example](EVIDENCE.md#what-else-was-below-tenth)
-
-</details>
+**What about other evenings?** I removed the chosen label and counted how many of the first nine remaining distinct topics İstanbul and Türkiye shared. Comparing the same hours one week earlier or later was possible for 20 games. Overlap fell by 2.57 topics on match evenings and 0.75 on comparison evenings. The [exploratory difference of −1.82 topics](EVIDENCE.md#did-overlap-also-fall-on-other-evenings) cannot separate football from other events.
 
 <details>
 <summary>Does the result depend on choosing exactly ten entries?</summary>
 
-Every list had at least 33 entries. With all 12 cities, the estimated change was positive at every fixed cutoff from 1 to 33. Only the omission of İstanbul produced any negative estimates, at ranks 7–9 and 14–15. The estimates reuse the same observations. This exploratory check cannot establish 33 independent effects.
+Every list had at least 33 entries. With all 12 cities, the estimated change was positive at every fixed cutoff from 1 to 33. Only the omission of İstanbul produced any negative estimates, at ranks 7–9 and 14–15. The 33 exploratory estimates reuse the same observations.
 
 ![The blue line stays above zero at every shared cutoff. The dashed line for the other 11 cities dips below zero near ranks 8 and 15.](outputs/cutoffs.png)
 
@@ -123,13 +130,13 @@ For 66 of the 100 post-kickoff mismatches, the national label was in the top ten
 [Launch the explorer](https://selimergincan.github.io/dsa210-course-project/) and switch between **EN** and **TR** at the top. To use it offline, open `docs/index.html` from a local copy of the [site files](docs/).
 
 - Select **See the example**, then **Show top 20**. Both lists now contain `#FBvANK`. Under **How can rank 11 flip the result?**, open 6 April at the top ten and repeat the same step.
-- Select **100 top-ten misses** and choose **34+**. Open the 15 April example on the chart. İstanbul ranked the label 49th. Compare **Full lists** with **Equal length** to see what happens when Türkiye’s list ends at 48.
+- Select **100 top-ten misses** to follow any city across six half hours. Choose **34+**. Open the 15 April example on the chart. İstanbul ranked the label 49th. Compare **Full lists** with **Equal length** to see what happens when Türkiye’s list ends at 48.
 - Open **What else appeared in the 44 lists?** Choose İstanbul at 19:11:04 on 19 March to compare the hashtag with the fixture name at the same two times.
 - In **Findings**, try the İstanbulspor spelling check. Then select a city in the bar chart to omit it. The city check always uses the original top ten.
 
 ## Reproduce
 
-From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 12 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
+From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 15 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
 
 ```bash
 python -m unittest discover -s analysis

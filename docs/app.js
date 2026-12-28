@@ -263,11 +263,19 @@
     timingCheck(s);
     const valid = Array.isArray(s);
     const addedAt20=valid && outcome(s,"10")==="neither" && outcome(s,"20")==="country_only";
-    const nextDepth=valid && (addedAt20 || outcome(s,"20")==="both") ? "20" : "full";
+    const nextDepth=valid && depth!=="full" && (addedAt20 || outcome(s,"20")==="both") ? "20" : "full";
     const canCompare=valid && ["10",nextDepth].includes(depth) && (addedAt20 || outcome(s,"10")==="country_only");
     $("quick-check").hidden=!canCompare;
     if(canCompare) {
       $("quick-note").textContent="Türkiye #"+s[0]+" · "+cityName(city)+" "+(s[1]?"#"+s[1]:t("absent","listesinde yok"));
+      // Keep both decisions in rank order. The readout already announces the ranks.
+      const decisions=$("quick-decisions");
+      for(const [node,k] of [[decisions.firstElementChild,"10"],[decisions.lastElementChild,nextDepth]]) {
+        const state=mismatch(s,k)?t("Mismatch","Uyumsuz"):t("Agreement","Uyumlu");
+        node.innerHTML="<b>"+depthName(k)+"</b> "+state;
+        if(k===depth) node.setAttribute("aria-current","true");
+        else node.removeAttribute("aria-current");
+      }
       $("quick-depth").dataset.next=depth==="10"?nextDepth:"10";
       $("quick-depth").textContent=depth!=="10"?t("Back to top 10","İlk 10’a dön"):
         nextDepth==="20"?t("Show top 20","İlk 20’yi göster"):t("Show full lists","Tam listeleri göster");
@@ -521,6 +529,50 @@
   // at a different depth must never swap new mismatches into these 100.
   const cases = fixtures.flatMap(f=>cities.flatMap(key=>f.series[key].flatMap((s,i)=>
     i>=6 && outcome(s,"10")==="country_only" ? [{f,key,i,s}] : [])));
+  function renderFollowup() {
+    const follow = cases.filter(({f,key,i})=>Array.isArray(f.series[key][i+1]));
+    $("follow-bars").innerHTML=[true,false].map(local=>{
+      const rows=follow.filter(({key})=>(key==="Istanbul")===local);
+      const hits=rows.filter(({f,key,i})=>{
+        const rank=f.series[key][i+1][1];
+        return rank>0 && rank<=10;
+      }).length;
+      const pct=Math.round(100*hits/rows.length);
+      return '<div><b>'+(local?"İstanbul":t("Other cities","Diğer şehirler"))+'</b>'+
+        '<span aria-hidden="true"><i style="width:'+pct+'%"></i></span><span>'+hits+' / '+rows.length+
+        '</span><strong>'+t(pct+"%","%"+pct)+'</strong></div>';
+    }).join("");
+    // The two cities share both national records. Read every rank from the paired slots.
+    const [game,start]=flips[0], f=fixtures.find(g=>g.id===game);
+    $("follow-example").innerHTML=["","Istanbul","Izmir"].map(key=>{
+      const label=key?cityName(key):"Türkiye", side=key?1:0;
+      return '<tr><th scope="row">'+label+'</th>'+[start,start+1].map(i=>{
+        const s=f.series[key||"Istanbul"][i], rank=s[side], time=s[4+side];
+        const value='<b>#'+rank+'</b><small>'+time+'</small>';
+        const aria=[label,"#"+rank,time,t("Open chart","Grafiği aç")].join(", ");
+        return '<td>'+(key?'<button data-city="'+key+'" data-slot="'+i+'" aria-label="'+aria+'">'+value+'</button>':value)+'</td>';
+      }).join("")+'</tr>';
+    }).join("");
+  }
+  $("follow-example").onclick=e=>{
+    const button=e.target.closest("button[data-city]");
+    if(button) openPair({f:fixtures.find(f=>f.id===flips[0][0]),key:button.dataset.city,i:+button.dataset.slot});
+  };
+  function renderTimeline({f,key,i}) {
+    const slots=f.series[key], next=slots[i+1];
+    const caption=cityName(key)+" · "+t("Rank every half hour","Yarım saatlik sıralar");
+    const row=slots.slice(6).map((s,j)=>{
+      const value=Array.isArray(s)?s[1]||0:null;
+      const cell=value===null?"×":value?"#"+value:"—";
+      const current=i===j+6?' aria-current="true"':"";
+      return '<span'+current+'><small>+'+(30*j)+'</small><b>'+cell+'</b></span>';
+    }).join("");
+    const status=i===11?t("Last interval in the study window.","İncelemenin son aralığı."):
+      !Array.isArray(next)?t("No valid pair in the next interval.","Sonraki aralıkta geçerli çift yok."):
+      t("Next half hour · ","Sonraki yarım saat · ")+next[5]+" · "+
+        (next[1]?("#"+next[1]+(next[1]<=10?t(" in the top ten"," ilk 10’da"):t(" outside the top ten"," ilk 10 dışında"))):t("Absent","Listede yok"));
+    $("pair-timeline").innerHTML='<b>'+caption+'</b><div>'+row+'</div><span>'+status+'</span>';
+  }
   const bands = [[11,20],[21,33],[34,Infinity],[0,0]].map(([lo,hi])=>
     cases.filter(({s})=>s[1]>=lo && s[1]<=hi).sort((a,b)=>
       a.f.kickoff.localeCompare(b.f.kickoff) || a.i-b.i || cities.indexOf(a.key)-cities.indexOf(b.key)));
@@ -558,6 +610,7 @@
   $("story-grid").innerHTML=displayCases.map(({s})=>s[1]?"<i></i>":"<i class='absent'></i>").join("");
   function renderProof() {
     const entry=chosen(), {s,f,key}=entry;
+    renderTimeline(entry);
     const row=(name,side)=>'<div><span class="series-name '+(side?"local":"")+'">'+name+
       '</span><small>'+s[4+side]+'</small><strong>'+(s[side]||"—")+' / '+s[2+side]+'</strong></div>';
     $("pair-proof").innerHTML='<b>'+f.label+'</b> · '+t("Rank / list length","Sıra / liste uzunluğu")+
@@ -683,6 +736,7 @@
     $("en").setAttribute("aria-pressed",!tr);
     $("tr").setAttribute("aria-pressed",tr);
     staticCopy.forEach(([el,en,trText])=>el.textContent=t(en,trText));
+    renderFollowup();
     renderTrace();
     renderNames();
     renderFlips();

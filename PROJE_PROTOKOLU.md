@@ -14,11 +14,15 @@ Türkiye ve şehir gündemlerinde bir maçın etiketi ne sıklıkla yalnızca bi
 
 ![15 Nisan’da Türkiye ve İstanbul sıraları. Açık mavi şerit ilk 10’u gösteriyor.](outputs/matchday.png)
 
-**Maçlar başlayınca iki liste daha sık mı ayrıştı?** Etiket hangi tarafta olursa olsun, yalnızca bir listenin ilk 10’una girdiğinde uyuşmazlık saydık. Başlama vuruşundan önceki ve sonraki üçer saati karşılaştırdık. Her şehre ve maça eşit ağırlık verince 21 maçtaki ortalama değişim **+3,39 yüzde puanı** oldu. %95 güven aralığı −0,77 ile +8,06 puan arasında. Küçük bir azalış da verilerle uyumlu.
+**Maçlar başlayınca ilk 10’daki uyuşmazlık nasıl değişti?** Etiket hangi tarafta olursa olsun, yalnızca bir listenin ilk 10’una girdiğinde uyuşmazlık saydık. Başlama vuruşundan önceki ve sonraki üçer saati karşılaştırdık. Her şehre ve maça eşit ağırlık verince 21 maçtaki ortalama değişim **+3,39 yüzde puanı** oldu. %95 güven aralığı −0,77 ile +8,06 puan arasında. Küçük bir azalış da verilerle uyumlu.
 
 **%56 ile %3,85 neden farklı?** Başlama vuruşundan itibaren [1.456 çiftin 100’ünde](outputs/headline_pairs.csv) etiket Türkiye’de ilk 10’a girdi, şehirde giremedi. Şehir listelerinin 56’sında etiket daha alt sıradaydı, 44’ünde hiç yoktu. Aynı 56 kayıt, **100 uyuşmazlığın %56’sını** ve **1.456 karşılaştırmanın %3,85’ini** oluşturuyor. Maç başına tek ifade seçen [dört ayrı kuralda](EVIDENCE.md#does-the-headline-depend-on-the-label) uyuşmazlıklar içindeki alt sıra payı %42 ile %56 arasında değişti.
 
-**Etiket yoksa maçın adı da mı yok?** 19 Mart’ta saat 19.11.04’te İstanbul listesinde `#ALYvFB` yoktu. Oysa `Alanyaspor - Fenerbahçe` aynı listede 19. sıradaydı. Özgün etiketi içermeyen [44 listenin yedisinde](outputs/fixture_name_pairs.csv) iki takımın adı birlikte geçiyordu. Bu yüzden bir etiketin görünmemesinden maçın şehirde konuşulmadığı sonucunu çıkaramayız.
+**Bir sonraki yarım saatte ne oldu?** 100 çiftin 53’ü İstanbul’a aitti. 14 çift son aralıktaydı, birinde sonraki kayıt çifti geçersizdi. Kalan 85 çiftte aynı etiket bir sonraki aralıkta İstanbul’da **6/40**, diğer şehirlerde **36/45** kez ilk 10’daydı. 15 Nisan’da aynı iki Türkiye kaydıyla eşleşen İstanbul’da etiket 11. sırada kalırken İzmir’de 33. sıradan 2. sıraya çıktı. [Bu dört sıralamayı grafikte aç](https://selimergincan.github.io/dsa210-course-project/#followup)
+
+Bu keşifsel karşılaştırmada diğer şehirlerin 45 çifti yalnızca yedi maç ve 12 Türkiye kaydından geliyor. Her iki grubun da aynı Türkiye kaydıyla eşleşip şehirde ilk 10’u kaçırdığı ve bir sonraki gözlemin geçerli olduğu 11 ortak kayda eşit ağırlık verince oranlar %18,2 ve %73,4 oldu. [Dört etiket kuralında](EVIDENCE.md#what-happened-in-the-next-half-hour) fark aynı yönde. Bu kayıtlar insanların ne hızla tepki verdiğini göstermiyor.
+
+**Etiket yoksa maçın adı da mı yok?** 19 Mart’ta saat 19.11.04’te İstanbul listesinde `#ALYvFB` yoktu. Oysa `Alanyaspor - Fenerbahçe` aynı listede 19. sıradaydı. Özgün etiketi içermeyen [44 listenin yedisinde](outputs/fixture_name_pairs.csv) iki takımın adı birlikte geçiyordu. 44 örneğin tamamında, aynı şehirdeki başka bir geçerli yarım saatte özgün etiket listede yer aldı. Bu inceleme başlama anından itibaren üç saatle sınırlı. Mevcut kayıtlara göre 18’inde yalnızca önce, 19’unda yalnızca sonra, yedisinde de her iki tarafta görüldü. Bu yüzden bir etiketin görünmemesinden maçın şehirde konuşulmadığı sonucunu çıkaramayız.
 
 ## Veri ve özgün katkı
 
@@ -103,11 +107,13 @@ Etiketin en az bir tarafta göründüğü çiftler 271’den 1.122’ye çıktı
 
 15 Nisan örneğindeki gibi, etiketin iki listede de görünmeye başladığı 18 çiftin tamamı İstanbul’a ve 11 farklı maça ait. Bunların 13’ünde şehir kaydından hemen önceki ve sonraki uygun Türkiye kayıtlarında da etiket ilk 10’daydı. Beşinde iki tarafı birden kontrol edemedik.
 
-Yeni çıkan dokuz uyuşmazlığın tamamı **tek bir Türkiye kaydına** dayanıyor. 6 Nisan’da saat 21.43.55’te `#FBvKYS` Türkiye’de 11. sıradaydı. Eşleşen dokuz şehir listesinde ise ilk 20’de yoktu. Tek bir ülke kaydı dokuz karşılaştırmaya girdiği için bunları dokuz bağımsız bulgu gibi yorumlayamayız.
+Yeni çıkan dokuz uyuşmazlığın tamamı **tek bir Türkiye kaydına** dayanıyor. 6 Nisan’da saat 21.43.55’te `#FBvKYS` Türkiye’de 11. sıradaydı. Eşleşen dokuz şehir listesinde ise ilk 20’de yoktu. Aynı kayıtlarda `Fenerbahçe - Kayserispor` Türkiye’de 22., dokuz şehirde 18–24. sıralardaydı. Bu dokuz çift ilk 10’daki 100 uyuşmazlığın dışında. Tek bir ülke kaydı dokuz karşılaştırmaya girdiği için bunları dokuz bağımsız bulgu gibi yorumlayamayız.
 
 Bu ek incelemede etiketleri seçmek için denediğimiz dört kuralda da çözülen çiftlerin tamamı İstanbul’da kaldı. Konyaspor etiketini ve Kayserispor ifadesini değiştirince sayı 18’den 17’ye indi. Her kuralda yeni çıkan dokuz uyuşmazlık yine tek Türkiye kaydına dayanıyordu. Kayserispor için alternatif etiket 4 Mart’taki lig maçına ait. 6 Nisan’daki kupa maçının etiketi aynı kaldı.
 
 **Maçın adını da ararsak ne değişiyor?** Sonuçları gördükten sonra [21 maçın tamamında](EVIDENCE.md#what-if-we-also-look-for-the-fixture-name) özgün ifadeye ek olarak fikstürdeki iki kısa takım adını ev sahibi önce gelecek şekilde birlikte aradım. Özgün etiketin bulunmadığı 44 şehir listesinin **7’sinde eşleşme adı** 19–24. sıralardaydı. İkisi 19 Mart’ta İstanbul’a, beşi 6 Nisan’da aynı Türkiye kaydıyla eşleşen beş şehre aitti. Kalan 37 listede iki ifade de yoktu. Bu dar kontrol başka yazımları kaçırabilir.
+
+Hashtag kullandığımız 19 maçta, iki ifadeden en az birinin geçtiği şehir listelerinin maç öncesinde 251/809’unda, başlama anından itibaren 35/1.069’unda yalnızca maçın adını bulduk. [Bu 286 kaydın 284’ünde](outputs/name_by_phase.csv) ad 10. sıranın altındaydı. Maç adını eklediğimizde ilk 10 sonucunun çok az değişmesinin nedeni burada görülebiliyor.
 
 İki ifadeden herhangi birini kabul edince [ilk 10’daki değişim](outputs/fixture_names.csv) +3,39’dan +3,26 yüzde puanına indi. Maç öncesinde iki çiftin sınıfı değişti. Başlama anından itibaren 1.456 çiftin ilk 10 sınıfları aynı kaldı. 100 uyuşmazlığın 56’sında özgün etiket, yedisinde yalnız maçın adı daha aşağıdaydı. Bu hesap keşifseldir.
 
@@ -144,6 +150,8 @@ Her maçın ilk 10 değişiminden aynı maçın tam liste değişimini çıkard�
 İki dönemde de 125 ayrı Türkiye kaydı vardı. İlk 50 uyuşmazlıkta 13, sonraki 100 uyuşmazlıkta 54 farklı Türkiye kaydı kullanıldı. İki dönemde de tüm geçerli çiftlerde ortanca mutlak zaman farkı 140 saniyeydi. Başlama anından sonra İstanbul kaydı 121 çiftin 108’inde, İzmir kaydı 122 çiftin 103’ünde Türkiye kaydından önce geldi. İzmir’de dört uyuşmazlık vardı. Kayıt sırasından şehirlerin hangisinin önce tepki verdiği çıkarılamaz. Gündem sıraları taraftar sayısı, tweet hacmi veya nedensel etki ölçmez.
 
 **Maç etiketi dışındaki gündem.** Her iki listeden o maç için seçilen etiketi çıkardık. Yazımları aynı kuralla düzenledikten sonra kalan ilk dokuz farklı, boş olmayan başlıktan kaçının iki tarafta da göründüğünü saydık. [Ortak başlık sayısı](outputs/list_context_by_city.csv) İstanbul’da 5,76’dan 3,06’ya, diğer 11 şehrin ortalamasında 7,80’den 8,15’e geldi. Başka futbol ifadeleri listede kalabilir. Bu ek kontrol, farkın nedenini belirlemiyor.
+
+**Benzer akşamlarda da ortak başlık sayısı düştü mü?** İstanbul sonucunu gördükten sonra, karşılaştırma akşamlarının sonuçlarını hesaplamadan önce [seçim kuralını kaydettim](analysis/evening_plan.md). Bir hafta önce veya sonra, aynı saatte, Fenerbahçe’nin oynamadığı günlerde her iki akşamda da geçerli olan yarım saatleri karşılaştırdım. Yeterli kaydı olan 20 maçta ortak başlık sayısı maç akşamlarında ortalama 2,57, diğer akşamlarda 0,75 azaldı. Değişimler arasındaki ortalama fark −1,82 başlık. 20 maçın 17’sinde maç akşamındaki değişim daha düşüktü. [32 karşılaştırma](outputs/evening_pairs.csv) 27 ayrı tarihe dayanıyor. Tarihler tekrarlanıyor ve başka olaylar da gündemi etkileyebilir. Bu keşifsel sonuçtan nedensellik çıkaramayız. [Hesap ve dışlamalar](EVIDENCE.md#did-overlap-also-fall-on-other-evenings)
 
 **Tekrar eden başlıklar.** Ana analiz arşivdeki sıra numarasını korur. İlk 10 girdi yerine ilk 10 farklı ve boş olmayan başlığı aldığımızda 2.903 çiftin hiçbirinde seçili etiketin görünürlük sınıfı değişmedi. [Hesaplama](analysis/audit_context.py)
 

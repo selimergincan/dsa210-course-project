@@ -53,7 +53,7 @@
       <div class="wrap">
         <div class="eyebrow"><i></i><span data-tr="Fenerbahçe · Twitter gündemi · 2023">Fenerbahçe · Twitter trends · 2023</span></div>
         <h1><span data-tr="İLK 10’UN">BEYOND THE</span><br><em data-tr="ÖTESİNDE">TOP TEN</em></h1>
-        <p data-tr="15 Nisan’da maç başladıktan yaklaşık 40 dakika sonra Fenerbahçe–Ankaragücü etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. Peki 21 maç boyunca şehirlerin ilk 10’u neleri dışarıda bıraktı?">About 40 minutes into the 15 April match, the Fenerbahçe–Ankaragücü hashtag ranked 4th in Türkiye and 11th in İstanbul. Across 21 matches, what did the cities’ top tens leave out?</p>
+        <p data-tr="15 Nisan’da Fenerbahçe–Ankaragücü etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. 21 maçta etiket 100 kez Türkiye’de ilk 10’a girip şehirde giremedi. Bu 100 kaydın 53’ü İstanbul’dandı.">On 15 April the Fenerbahçe–Ankaragücü hashtag ranked 4th in Türkiye and 11th in İstanbul. Across 21 matches, İstanbul accounted for 53 of the 100 times a match label made Türkiye’s top ten but missed a city’s.</p>
         <div class="actions">
           <a class="primary" id="open-example" href="#explorer"><span data-tr="Örneği gör">See the example</span><svg><use href="#down"/></svg></a>
           <a class="ghost" href="#story" id="all-pairs"><span data-tr="100 uyuşmazlık">100 top-ten misses</span><svg><use href="#next"/></svg></a>
@@ -75,6 +75,24 @@
           <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#where-were-the-56" data-tr="Maçlara göre dağılımı incele">See how the 100 pairs are spread across matches</a>
         </div>
       </div>
+      <article class="wrap follow" id="followup" aria-labelledby="follow-title">
+        <div>
+          <div class="eyebrow"><i></i><span data-tr="Keşifsel inceleme · Aynı şehir, aynı etiket">Exploratory · The next half hour in the same city</span></div>
+          <h2 id="follow-title" data-tr="Sonraki yarım saatte ilk 10’da mıydı?">Did the label reach the city’s top ten?</h2>
+          <div id="follow-bars"></div>
+          <p data-tr="100 çiftin 14’ü son aralıktaydı. Birinde hemen sonraki çift geçersizdi. Diğer şehirlerdeki 45 çift yalnızca 7 maça ve 12 Türkiye kaydına dayanıyor.">Of 100 misses, 14 fell in the final half hour and one lacked a valid next pair. The 45 pairs outside İstanbul came from just 7 games and 12 national snapshots.</p>
+          <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#what-happened-in-the-next-half-hour" data-tr="Aynı Türkiye kayıtlarını ve dört etiket kuralını karşılaştır">Compare shared national snapshots and four label rules</a>
+        </div>
+        <div class="follow-example">
+          <h3 data-tr="15 Nisan · Aynı iki Türkiye kaydı">15 April · Same two national snapshots</h3>
+          <p data-tr="#FBvANK İstanbul’da 11. sırada kaldı. İzmir’de 33. sıradan 2. sıraya çıktı.">#FBvANK stayed 11th in İstanbul. In İzmir it moved from 33rd to 2nd.</p>
+          <table>
+            <thead><tr><th scope="col" data-tr="Liste · TSİ">List · Local time</th><th scope="col">21:00–21:30</th><th scope="col">21:30–22:00</th></tr></thead>
+            <tbody id="follow-example"></tbody>
+          </table>
+          <small class="follow-hint" data-tr="Grafikte görmek için bir şehir sırası seç.">Select a city rank to open it on the chart.</small>
+        </div>
+      </article>
       <details class="wrap" id="names">
         <summary><span data-tr="Etiketin olmadığı 44 listede başka ne vardı?">What else appeared in the 44 lists?</span><svg><use href="#plus"/></svg></summary>
         <div class="name-layout">
@@ -82,7 +100,7 @@
             <div class="eyebrow" data-tr="Keşifsel kontrol · Aynı kayıtlar">Exploratory check · Same snapshots</div>
             <h3 data-tr="44 listenin 7’sinde maçın adı vardı">7 of 44 listed the fixture by name</h3>
             <p data-tr="21 maçın her birinde iki takım adını ev sahibi önce gelecek şekilde birlikte aradım. Bu 44 listedeki yedi eşleşme de 10. sıranın altındaydı. İkisi 19 Mart’a, beşi 6 Nisan’daki tek bir Türkiye kaydına ait.">For all 21 matches I also looked for the two team names together, home team first. All seven hits in these 44 lists were below tenth. Two came from 19 March. The other five share one national snapshot on 6 April.</p>
-            <p data-tr="Kalan 37 listede iki ifadeyi de bulamadım. Başka bir yazım gözden kaçabilir. Maç başladıktan sonra ilk 10’da yine aynı 100 çiftte uyuşmazlık vardı.">Neither expression appeared in the remaining 37 lists. Other wording could still be missed. The same 100 top-ten mismatches remained after kickoff.</p>
+            <p data-tr="Kalan 37 listede iki ifadeyi de bulamadım. Ancak 44 kaydın tamamında aynı şehir, maçın ilk üç saatindeki başka bir aralıkta özgün etiketi listeledi. Başka yazımlar gözden kaçabilir.">Neither expression appeared in the other 37 lists. In all 44 cases the city listed the original label in a different half hour within the same three hours from kickoff. Other wording could still be missed.</p>
             <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#what-if-we-also-look-for-the-fixture-name" data-tr="21 maçta hesabı nasıl tekrarladık?">How we checked all 21 matches</a>
           </div>
           <div class="name-proof">
@@ -105,7 +123,8 @@
             <label for="pair" class="kicker" data-tr="Bir kayıt seç · Şehir saati">Pick a pair · City time</label>
             <select id="pair"></select>
             <div id="pair-proof" aria-live="polite" aria-atomic="true"></div>
-            <p class="axis-note" data-tr="İki saat de Türkiye saatidir (UTC+3). Çizgi, etiketin şehir listesinde hiçbir sırada bulunmadığını gösterir.">Both clocks use Türkiye time (UTC+3). A dash means the label was absent at every rank in the city list.</p>
+            <div id="pair-timeline" aria-live="polite" aria-atomic="true"></div>
+            <p class="axis-note" data-tr="Her kutu başlama anından itibaren yarım saati gösterir. Koyu çerçeve seçili aralığı işaretler. Çizgi listede yok, × geçerli çift yok demektir. Saatler TSİ.">Each box covers half an hour from kickoff. The outline marks the selected interval. A dash means absent, × means no valid pair. Times are local (UTC+3).</p>
             <button id="see-pair" class="text-link"><span data-tr="Grafikte göster">See on chart</span><svg><use href="#down"/></svg></button>
           </div>
         </div>
@@ -150,7 +169,13 @@
             <div id="chart" role="group" aria-labelledby="chart-title" aria-describedby="chart-keys"></div>
             <span id="chart-keys" class="sr-only" data-tr="Yarım saati değiştirmek için sağ ve sol okları, ilk ve son aralık için Home ve End tuşlarını kullan.">Use left and right arrows to change the half hour, or Home and End to jump to the first and last intervals.</span>
             <div id="selection"></div>
-            <div id="quick-check" hidden><span id="quick-note" aria-live="polite"></span><button id="quick-depth"></button></div>
+            <div id="quick-check" hidden>
+              <div>
+                <span id="quick-note" aria-hidden="true"></span>
+                <div id="quick-decisions"><span></span><span aria-hidden="true">→</span><span></span></div>
+              </div>
+              <button id="quick-depth"></button>
+            </div>
             <div class="axis-note" id="plot-help"></div>
             <div id="phase-counts" aria-live="polite"></div>
           </div>
@@ -306,7 +331,8 @@
             <tr><th scope="row" data-tr="Diğer 11 şehrin ortalaması">Other 11 cities, mean</th><td data-tr="7,80">7.80</td><td data-tr="8,15">8.15</td></tr>
           </tbody>
         </table>
-        <p data-tr="İstanbul’un gündemi başka başlıklarda da ayrışıyordu. Başka futbol ifadeleri kalmış olabilir. Bu ek karşılaştırma farkın nedenini göstermez.">İstanbul also differed on other names. Some may still concern football. This exploratory comparison cannot explain the cause.</p>
+        <p data-tr="Bu düşüş başka akşamlarda da var mıydı? 20 maç için bir hafta önce veya sonra aynı saatleri karşılaştırabildim. Aynı geçerli aralıklarda ortak başlık sayısı maç akşamlarında 2,57, Fenerbahçe’nin oynamadığı akşamlarda 0,75 azaldı. 1,82 başlık farkın nedenini bu karşılaştırmayla belirleyemeyiz.">Did overlap fall on other evenings too? For 20 matches I could compare the same hours a week earlier or later. In the matched intervals, overlap fell by 2.57 topics on match nights and by 0.75 on evenings without a Fenerbahçe game. This comparison cannot explain the 1.82-topic difference.</p>
+        <p><a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#did-overlap-also-fall-on-other-evenings" data-tr="Keşifsel karşılaştırma ve 42 adayın seçim kuralları">Exploratory comparison and selection of the 42 candidate evenings</a></p>
       </details>
       <div class="wrap" id="profile">
         <div class="eyebrow"><i></i><span data-tr="Ek analiz · Özgün yazım">Exploratory · Original spelling</span></div>
