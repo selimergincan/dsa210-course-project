@@ -7,6 +7,9 @@ across lists. No additional spelling variants or team names are accepted.
 Run after summarize_visibility.py. Use --offline to rebuild from the rank
 ledger. A blank rank means absent from the returned list, never a missing
 snapshot. Only the two target ranks are exported per selected snapshot.
+The phase comparison uses the 19 fixtures with a hashtag as the primary
+label. The other two use the fixture name itself, so the two expressions
+cannot be distinguished for those matches.
 """
 
 import argparse
@@ -111,6 +114,65 @@ def audit(pairs, fixtures, ledger):
     return summary, sorted(examples, key=lambda r: (r["date"], int(r["bin"]), r["city"]))
 
 
+def name_by_phase(pairs, ledger):
+    """Among city lists with either expression, how often is the name alone visible?
+
+    Count each valid city list once. A national record can accompany several
+    cities. The matched percentage averages eligible cities within each game,
+    then games equally, requiring a nonzero denominator in both phases.
+    """
+    records = {r["record_id"]: r for r in ledger}
+    counts = {p: Counter() for p in PHASES}
+    games = {p: set() for p in PHASES}
+    name_games = {p: set() for p in PHASES}
+    groups = {p: defaultdict(list) for p in PHASES}
+    seen = set()
+    for p in pairs:
+        if p["label_type"] != "official_match_hashtag":
+            continue
+        phase, f = p["phase"], p["fixture_id"]
+        city_key = p["city_record_id"]
+        check(city_key not in seen, "Repeated city snapshot in the phase comparison")
+        seen.add(city_key)
+        games[phase].add(f)
+        local, national = records[city_key], records[p["country_record_id"]]
+        tag, name = bool(local["primary_rank"]), bool(local["fixture_name_rank"])
+        cell = ("neither", "name_only", "hashtag_only", "both")[2 * tag + name]
+        counts[phase][cell] += 1
+        if tag or name:
+            groups[phase][f, p["city"]].append(not tag)
+        if cell == "name_only":
+            name_games[phase].add(f)
+            counts[phase]["below_10"] += int(local["fixture_name_rank"]) > 10
+            counts[phase]["national_name"] += bool(national["fixture_name_rank"])
+            counts[phase]["national_tag"] += bool(national["primary_rank"])
+
+    shared = groups["pre"].keys() & groups["post"].keys()
+    matched = defaultdict(list)
+    for f, city in sorted(shared):
+        matched[f].append(city)
+    rows = []
+    for phase in PHASES:
+        n = counts[phase]
+        either = n["hashtag_only"] + n["both"] + n["name_only"]
+        data = groups[phase]
+        matched_rates = [mean(mean(data[f, city]) for city in cities) for f, cities in matched.items()]
+        rows.append(dict(
+            phase=phase, hashtag_fixtures=len(games[phase]), city_lists=n["neither"] + either,
+            neither=n["neither"], hashtag_only=n["hashtag_only"], both=n["both"],
+            name_only=n["name_only"], either=either,
+            name_only_pct=100 * n["name_only"] / either if either else "",
+            name_only_below_10=n["below_10"], name_only_fixtures=len(name_games[phase]),
+            name_only_with_national_name=n["national_name"],
+            name_only_without_national_hashtag=n["name_only"] - n["national_tag"],
+            name_only_with_national_hashtag=n["national_tag"],
+            matched_groups=len(shared), matched_fixtures=len(matched),
+            matched_either=sum(len(data[key]) for key in shared),
+            matched_name_only=sum(sum(data[key]) for key in shared),
+            matched_name_only_pct=100 * mean(matched_rates) if matched_rates else ""))
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Read the committed snapshot ranks")
@@ -131,6 +193,7 @@ def main():
         write_csv(path, ledger)
     write_csv(OUT / "fixture_names.csv", summary)
     write_csv(OUT / "fixture_name_pairs.csv", examples)
+    write_csv(OUT / "name_by_phase.csv", name_by_phase(pairs, ledger))
     # The explorer already has all original ranks and both timestamps.
     # Export only the new ranks for original absences with an exact name hit.
     export = {f"{r['fixture_id']}|{r['city']}|{int(r['bin']) + 5}":

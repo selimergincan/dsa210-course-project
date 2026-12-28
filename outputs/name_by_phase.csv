@@ -1,0 +1,3 @@
+phase,hashtag_fixtures,city_lists,neither,hashtag_only,both,name_only,either,name_only_pct,name_only_below_10,name_only_fixtures,name_only_with_national_name,name_only_without_national_hashtag,name_only_with_national_hashtag,matched_groups,matched_fixtures,matched_either,matched_name_only,matched_name_only_pct
+pre,19,1323,514,320,238,251,809,31.025957972805934,249,7,251,230,21,185,17,764,206,25.05718954248366
+post,19,1317,248,809,225,35,1069,3.2740879326473338,35,2,35,19,16,185,17,961,35,3.21078431372549

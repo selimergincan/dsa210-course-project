@@ -97,7 +97,7 @@ def rebuild(root, raw):
         files = {Path("outputs") / f for f in ("depth_contrasts.csv", "depth_by_fixture.csv",
                  "cutoff_profile.csv", "city_influence.csv", "headline_by_fixture.csv", "headline_pairs.csv",
                  "top20_transitions.csv", "fixture_names.csv", "fixture_name_pairs.csv",
-                 "neighbour_recovery_summary.csv")}
+                 "name_by_phase.csv", "neighbour_recovery_summary.csv")}
         files.update([Path("docs/intervals.js"), Path("docs/names.js")])
     compare(root, sorted(files))
 
