@@ -4,19 +4,21 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 **[Open the interactive study · Etkileşimli siteyi aç →](https://selimergincan.github.io/dsa210-course-project/)**
 
-**Fourth in Türkiye, eleventh in İstanbul.** About 40 minutes into Fenerbahçe–Ankaragücü on 15 April, `#FBvANK` missed İstanbul’s Twitter top ten by one place. When a match label made Türkiye’s top ten but missed a city’s, was it still on the list?
+**Fourth in Türkiye, eleventh in İstanbul.** About 40 minutes into Fenerbahçe–Ankaragücü on 15 April, `#FBvANK` missed İstanbul’s Twitter top ten by one place. What would we learn by reading further down that city list, then checking the next half hour?
 
-[Van Horn and colleagues](https://dhq-static.digitalhumanities.org/pdf/000271.pdf#page=9) suggested this could happen, but their US lists stopped at ten. I paired the football calendar with longer lists from the course’s [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW) to measure it directly.
+[Van Horn and colleagues](https://dhq-static.digitalhumanities.org/pdf/000271.pdf#page=9) suggested a national trend might sit just below a city’s top ten. Their US lists stopped at ten. I used the fixture calendar and longer lists from the course’s [#Seçim2023 archive](https://doi.org/10.7910/DVN/QJA1ZW) to track the same label across ranks and time.
 
-Across **21 matches and 12 cities**, [100 of 1,456 pairs](outputs/headline_pairs.csv) fit that pattern in the three hours from kickoff. **İstanbul accounted for 53 of the 100.** In the same city lists, I found the label below tenth in 56 and absent in 44. Those 56 represent 3.85% of all 1,456 pairs.
+**[Primary result](#results)** · I counted a mismatch when just one top ten included the label. Across 21 matches and 12 cities, the average mismatch rate changed by **+3.39 percentage points** between the three hours before kickoff and the three hours that followed (95% interval −0.77 to +8.06). The direction remains uncertain.
+
+**What did the city list show?** From kickoff, all [100 mismatches across 1,456 pairs](outputs/headline_pairs.csv) went the same way. The label made Türkiye’s top ten but missed the city’s. **İstanbul accounted for 53 of the 100.** In the same city lists, I found the label below tenth in 56 and absent in 44. Those 56 represent 3.85% of all 1,456 pairs.
 
 **What happened next?** In the next half hour the label made the city’s top ten in **6 of 40** eligible İstanbul cases and **36 of 45** elsewhere. This [exploratory follow-up](EVIDENCE.md#what-happened-in-the-next-half-hour) uses 85 pairs. Fourteen misses fell in the last interval and one lacked a valid next pair.
 
-[Primary result](#results) · [Next half hour](#one-snapshot-two-cities) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
+[Next half hour](#one-snapshot-two-cities) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
 
 ![At 21:10 Türkiye ranked #FBvANK fourth. About two minutes earlier İstanbul ranked it eleventh. The top-ten mismatch rate rose in İstanbul and fell across the 12 cities on average.](outputs/matchday.png)
 
-**One game, two directions.** The blue band marks the top ten. On 15 April, the two top tens disagreed in **2 of 6** half hours before kickoff and **4 of 6** from kickoff in İstanbul. The 12-city average fell from 22.50% to 9.72% that day. Across all 21 games the [primary estimate](#results) was **+3.39 percentage points** (95% interval −0.77 to +8.06). The direction remains uncertain.
+**One game, two directions.** The blue band marks the top ten. On 15 April, the two top tens disagreed in **2 of 6** half hours before kickoff and **4 of 6** from kickoff in İstanbul. The 12-city average fell from 22.50% to 9.72% that day. [Compare the 21 matches](#results)
 
 ## One snapshot, two cities
 
