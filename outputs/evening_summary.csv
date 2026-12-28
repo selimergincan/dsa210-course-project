@@ -1,0 +1,2 @@
+candidates,outside_period,played_fixture,insufficient_common_bins,included,unique_dates,reused_dates,eligible_games,games_with_both_dates,status,negative,tied,positive,match_pre,match_post,comparison_pre,comparison_post,match_change,comparison_change,contrast
+42,1,8,1,32,27,5,20,12,reported,17,0,3,5.6275,3.055833333333333,5.487916666666667,4.740833333333334,-2.5716666666666668,-0.7470833333333333,-1.8245833333333332

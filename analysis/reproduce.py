@@ -66,6 +66,8 @@ def rebuild(root, raw):
             stage(name)
         run("node", "analysis/audit_label_source_timing.cjs")
         stage("audit_context")
+        stage("audit_followup")
+        stage("audit_evenings")
         stage("audit_recovery")
         stage("audit_fixture_names")
         stage("audit_pilot_labels")
@@ -84,20 +86,22 @@ def rebuild(root, raw):
                            "outputs/paired_windows.csv", "outputs/timing_brackets.csv",
                            "outputs/visibility_by_city_fixture_phase.csv", "outputs/overall_summary.csv",
                            "outputs/fixture_phase_summary.csv", "outputs/equal_depth_audit.csv",
-                           "outputs/fixture_name_ranks.csv", "outputs/neighbour_recovery.csv"])
+                           "outputs/fixture_name_ranks.csv", "outputs/neighbour_recovery.csv",
+                           "outputs/followup_pairs.csv", "outputs/evening_pairs.csv"])
         stage("audit_depth_contrasts")
         stage("audit_cities")
         stage("audit_headline")
         stage("audit_transitions")
-        run(sys.executable, "-X", "utf8", "-B", "analysis/audit_fixture_names.py", "--offline")
-        run(sys.executable, "-X", "utf8", "-B", "analysis/audit_recovery.py", "--offline")
+        for name in ("audit_fixture_names", "audit_recovery", "audit_followup", "audit_evenings"):
+            run(sys.executable, "-X", "utf8", "-B", f"analysis/{name}.py", "--offline")
         pairs = valid_pairs(read_csv(OUT / "paired_windows.csv"),
                             read_csv(OUT / "visibility_by_city_fixture_phase.csv"))
         write_csv(root / "outputs/headline_by_fixture.csv", per_fixture(pairs))
         files = {Path("outputs") / f for f in ("depth_contrasts.csv", "depth_by_fixture.csv",
                  "cutoff_profile.csv", "city_influence.csv", "headline_by_fixture.csv", "headline_pairs.csv",
                  "top20_transitions.csv", "fixture_names.csv", "fixture_name_pairs.csv",
-                 "name_by_phase.csv", "neighbour_recovery_summary.csv")}
+                 "name_by_phase.csv", "neighbour_recovery_summary.csv",
+                 "followup_summary.csv", "evening_summary.csv")}
         files.update([Path("docs/intervals.js"), Path("docs/names.js")])
     compare(root, sorted(files))
 
