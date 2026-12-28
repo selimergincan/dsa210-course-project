@@ -429,6 +429,11 @@ button.game-row:hover,button.game-row:focus-visible{background:#193659}
 .clubs p+p{margin-top:10px}
 .club-figure{min-width:0;font-variant-numeric:tabular-nums}
 .club-figure small{display:block;font-size:13px;margin-top:14px}
+#club-bars table{width:100%;margin-top:16px;border-collapse:collapse;font-size:14px}
+#club-bars caption{text-align:left;font-weight:700;margin-bottom:6px}
+#club-bars :is(th,td){font-size:14px;padding:5px 0;text-align:right;white-space:normal;border-bottom:1px solid var(--line)}
+#club-bars th:first-child{text-align:left;max-width:9em}
+@media(max-width:410px){#club-bars :is(th,td){font-size:13px}}
 #club-bars p{font-size:14px;margin-top:14px}
 #club-bars h3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1px 8px;font-size:16px;line-height:1.3;margin:16px 0 5px}
 #club-bars h3 span{font-size:13px;font-weight:500;color:var(--muted)}

@@ -139,7 +139,7 @@ If we ask about **any later valid bin**, 10/41 İstanbul starts and 45/45 elsewh
 
 The [separate league comparison](extension/README.md) covers all 151 other played Süper Lig games in the same six months, including May. The [plan](extension/PLAN.md) fixed the strings, thresholds and estimands before the new counts. The 21-game design stays intact.
 
-At 149 national top-ten observations across 33 eligible games, the equal-game miss gap was +35.73 points. Of those, 17.60 came from lower ranks and 18.13 from absences. The next-bin difference was much smaller than in the original seven games. See the [shared starts](extension/starts.csv) and [equal-game comparison](extension/comparison.csv) for both denominators. The published source examples cover only part of the calendar. A predicted string can miss the wording in use.
+At 149 national top-ten observations across 33 eligible games, the equal-game miss gap was +35.73 points. Of those, 17.60 came from lower ranks and 18.13 from absences. The next-bin gap was 28.73 points across all eligible pairs, and 3.29 points after requiring shared misses and weighting each game equally. [Why those estimates differ](extension/README.md#why-the-next-half-hour-depends-on-the-denominator). See the [shared starts](extension/starts.csv) and [equal-game comparison](extension/comparison.csv) for both denominators. The published source examples cover only part of the calendar. A predicted string can miss the wording in use.
 
 ### What if we also look for the fixture name?
 

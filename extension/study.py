@@ -196,12 +196,19 @@ def run():
     if args.raw:
         output("cities.csv", rows, args.write)
     cities = index(rows, candidates, base.CITY_REGIONS)
-    measures = outcomes(pair_cities(candidates, national, cities))
+    pairs = pair_cities(candidates, national, cities)
+    measures = outcomes(pairs)
     if not qualify(games, {k for k, _, _ in measures["miss"]}):
         print("Matched coverage too thin. Stop before interpreting the gap.")
         return
     from report import compare
     tables = compare(games, measures, read(HERE / "codes.csv"), read(HERE / "sources.csv"))
+    from entry import reconcile
+    from reference import read_pairs
+    original = read_pairs()
+    tables["entry.csv"] = (
+        reconcile("without_FB", pairs, measures["next_top10"], {k: g["group"] for k, g in games.items()})
+        + reconcile("original_FB", original, outcomes(original)["next_top10"], {k: k for k, _, _ in original}))
     for filename, table in tables.items():
         output(filename, table, args.write)
     print("Wrote" if args.write else "Verified", len(tables["starts.csv"]), "shared snapshots.")

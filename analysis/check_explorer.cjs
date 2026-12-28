@@ -34,7 +34,14 @@ async function checkClubs(page) {
       assert.deepEqual(await area.locator("#club-bars h3 span").allTextContents(),
         samples.map(r=>tr?r.games+" maç · "+r.starts+" ortak kayıt":r.games+" games · "+r.starts+" shared snapshots"));
       const message=await area.locator("#club-bars p").last().textContent();
-      if(!next) for(const r of rows.slice(0,3)) {
+      if(next) {
+        const entry=report("../extension/entry.csv").filter(r=>r.rule==="all_pairs");
+        assert.deepEqual(await area.locator("#club-bars td").allTextContents(),
+          entry.flatMap(r=>[r.istanbul_hits+"/"+r.istanbul_total,r.other_hits+"/"+r.other_total]));
+        for(const r of [entry[0],samples[0]]) {
+          assert.ok(message.includes(Math.abs(+r.gap_pp).toFixed(2).replace(".",tr?",":".")));
+        }
+      } else for(const r of rows.slice(0,3)) {
         assert.ok(message.includes((+r.gap_pp).toFixed(2).replace(".",tr?",":".")));
       }
     }

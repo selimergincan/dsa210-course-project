@@ -24,6 +24,23 @@ def start(game="a", b=1):
 
 
 class StudyTests(unittest.TestCase):
+    def test_pooled_entry_includes_unshared_local_misses(self):
+        from entry import contributions, partition
+        pairs = start() | start("b")
+        pairs["a", 2, CITY] = cell("neither")
+        pairs["a", 2, OTHERS[0]] = cell("city_only")
+        pairs["b", 2, CITY] = cell("both")
+        shared = outcomes(pairs)["next_top10"]
+        full, excluded = partition(pairs, shared)
+        self.assertEqual(contributions(full, False), {"a": (0, 1, 1, 1), "b": (1, 1, 0, 0)})
+        self.assertEqual(excluded, {("b", 1, "shared"): {CITY: 1}})
+        self.assertEqual(set(full), set(shared) | set(excluded))
+
+    def test_missing_side_has_no_contrast(self):
+        from entry import contrast
+        self.assertIsNone(contrast([(1, 1, 0, 0)]))
+        self.assertAlmostEqual(contrast([(0, 1, 1, 1), (1, 1, 0, 0)]), -50)
+
     def test_awards_require_withdrawn_loser_correct_date_missing_time_and_score(self):
         self.assertEqual(status("2023-02-04", "19:00", "3672", "3604", ("0", "3")), "played")
         self.assertEqual(status("2023-03-05", "", "3672", "3604", ("0", "3")), "awarded")

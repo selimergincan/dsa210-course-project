@@ -96,6 +96,9 @@ def compare(games, measures, codes, sources):
         if team != "3592":
             keep = {k for k in selected if team not in games[k]["teams"]}
             add("omit_" + info["code"], "miss", only(starts, keep))
+    # Added after inspection to describe how much the two most frequent clubs contribute.
+    outside = {k for k in selected if not {"3590", "3604"}.intersection(games[k]["teams"])}
+    add("posthoc_without_BJK_and_GS", "miss", only(starts, outside))
     snapshots = []
     for s in sorted(starts, key=lambda s: (s[2], s[0])):
         k, b, stamp = s

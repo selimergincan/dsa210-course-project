@@ -14,7 +14,7 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 **What happened next?** In the next half hour the label made the city’s top ten in **6 of 40** eligible İstanbul cases and **36 of 45** elsewhere. This [exploratory follow-up](EVIDENCE.md#what-happened-in-the-next-half-hour) uses 85 pairs. Fourteen misses fell in the last interval and one lacked a valid next pair.
 
-**Does it carry over?** In a [separate study of 151 league matches without Fenerbahçe](#when-fenerbahçe-sits-out), 33 allowed a direct comparison. The label missed İstanbul’s top ten more often than other cities’. The large difference in what happened next shrank to three points.
+**Does it carry over?** In a [separate study of 151 league matches without Fenerbahçe](#when-fenerbahçe-sits-out), 33 allowed a direct comparison. The label missed İstanbul’s top ten more often than other cities’. In the next half hour, **12/51** eligible İstanbul misses and **81/155** elsewhere reached the local top ten. The gap was much smaller when both sides had missed together.
 
 [Next half hour](#one-snapshot-two-cities) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
 
@@ -37,7 +37,7 @@ Could different games explain the gap? I compared **11 national snapshots** wher
 I built one hashtag per game from dated club codes. Of **151 other Süper Lig matches**, 42 had a national hit in the three hours from kickoff, 34 reached the national top ten and 33 had enough paired city observations. I compared İstanbul with other cities at the same national snapshot, then averaged snapshots within games and gave games equal weight.
 
 - **At the time** the label missed İstanbul’s top ten in 47.98% of these opportunities versus 12.25% elsewhere. The **35.73-point gap** split almost evenly between lower ranks and absences. It was 35.44 points in the 24 games with independent evidence for the exact hashtag.
-- **One half hour later**, among cities that missed together, entry rates were 56.67% and 59.96% across 15 games. Under the same weighting the original seven games gave 28.57% and 86.05%. The large gap in subsequent entry did not carry over at that size.
+- **One half hour later**, counting all eligible pairs gives 23.53% in İstanbul and 52.26% elsewhere, a **28.73-point gap**. Requiring both sides to miss at the same start leaves 23 of 51 İstanbul cases. Giving each of the 15 remaining games equal weight yields 56.67% and 59.96%, a **3.29-point gap**. Under that same rule the original seven games gave 28.57% and 86.05%. [Compare the denominators](extension/README.md#why-the-next-half-hour-depends-on-the-denominator)
 
 This is exploratory. Beşiktaş or Galatasaray played in 25 of the 33 games. The period and archive are the same. The original before/after result stays separate.
 

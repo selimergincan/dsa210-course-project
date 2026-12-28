@@ -1,0 +1,9 @@
+sample,rule,games,istanbul_hits,istanbul_total,other_hits,other_total,istanbul_pct,other_pct,gap_pp,groups,draws,lower_pp,upper_pp
+without_FB,all_pairs,28,12,51,81,155,23.529412,52.258065,-28.728653,25,10000,-50.259740,-7.087660
+without_FB,shared_pairs,15,9,23,41,91,39.130435,45.054945,-5.924510,,,,
+without_FB,excluded_pairs,22,3,28,40,64,10.714286,62.500000,-51.785714,,,,
+without_FB,shared_equal_game,15,9,23,41,91,56.666667,59.960317,-3.293651,13,10000,-26.111111,20.089286
+original_FB,all_pairs,14,6,40,36,45,15.000000,80.000000,-65.000000,14,9999,-83.015873,-49.805068
+original_FB,shared_pairs,7,2,11,35,43,18.181818,81.395349,-63.213531,,,,
+original_FB,excluded_pairs,12,4,29,1,2,13.793103,50.000000,-36.206897,,,,
+original_FB,shared_equal_game,7,2,11,35,43,28.571429,86.054422,-57.482993,7,10000,-86.054422,-28.571429

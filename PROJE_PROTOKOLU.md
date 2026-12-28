@@ -34,9 +34,17 @@ Ocak–Haziran 2023’te Süper Lig’deki 199 fikstür kaydından hükmen sonu�
 
 Etiket İstanbul’da %47,98, diğer şehirlerde %12,25 oranında ilk 10’u kaçırdı. **35,73 yüzde puanlık farkın** 17,60 puanı alt sıralardan, 18,13 puanı listede hiç görünmemekten geldi. Zaman pencereleri çakışan maçları birlikte örneklediğimizde %95 bootstrap aralığı +21,35 ile +50,93 puan oldu. Etiketini ayrıca doğruladığımız 24 maçta fark +35,44 puandı.
 
-**Sonraki yarım saat.** İstanbul ve en az bir başka şehir aynı anda etiketi kaçırmışsa ve hemen sonraki kayıt çifti geçerliyse ilk 10’a giriş oranlarına baktık. 15 maçta 23 ortak kayıtta bu oranlar %56,67 ve %59,96 oldu. Aynı ağırlıklandırmayla Fenerbahçe’nin yedi maçındaki oranlar %28,57 ve %86,05’ti. İlk 10’u kaçırma farkı diğer maçlarda da görüldü. Sonraki yarım saatteki fark ise çok daha küçüktü.
+**Sonraki yarım saatte hangi gözlemleri sayıyoruz?** İki hesapta da şehirde etiketin ilk 10’u kaçırması ve hemen sonraki çiftin geçerli olması gerekiyor. [Paydaları karşılaştır](extension/entry.csv)
 
-33 maçın 25’inde Beşiktaş veya Galatasaray oynadı. Sonuçları tüm lige, başka bir döneme veya taraftar davranışına genelleyemeyiz. Bu karşılaştırmayı 21 maçlık ana çalışmanın öncesi ve sonrası hesabından ayrı tuttuk. [Yeniden hesaplama adımları](extension/README.md#reproduce)
+| İlk 10’a giriş | Fenerbahçe hariç İstanbul | Fenerbahçe hariç diğer şehirler | Fenerbahçe maçlarında İstanbul | Fenerbahçe maçlarında diğer şehirler |
+|---|---:|---:|---:|---:|
+| İzlenebilen tüm çiftler | 12/51 | 81/155 | 6/40 | 36/45 |
+| Yalnız birlikte kaçırılanlar | 9/23 | 41/91 | 2/11 | 35/43 |
+| Birlikte kaçırılanlar, her maça eşit ağırlık | %56,67 | %59,96 | %28,57 | %86,05 |
+
+Fenerbahçe dışındaki maçlarda sonradan hesapladığımız tüm çiftlerde fark 28,73 puandı. Planlanan karşılaştırmada İstanbul ile en az bir başka şehrin aynı Türkiye kaydında etiketi birlikte kaçırmasını aradık. İstanbul’da dışarıda kalan 28 gözlemin yalnız üçünde etiket sonraki yarım saatte ilk 10’a girdi. Kalan 23 ortak kaydı önce maç içinde ortalayıp 15 maça eşit ağırlık verince fark 3,29 puana indi. İstanbul eksi diğer şehirler için sonradan hesaplanan %95 bootstrap aralıkları sırasıyla −50,26 ile −7,09 ve −26,11 ile +20,09 puan. İkinci tahmin, oranların eşit olduğu sonucuna varmak için fazla belirsiz.
+
+33 maçın 25’inde Beşiktaş veya Galatasaray oynadı. Sonradan bu iki kulübü birlikte çıkarınca kalan sekiz maçta ilk 10’u kaçırma farkı +38,03 puan oldu. Sonuçları tüm lige, başka bir döneme veya taraftar davranışına genelleyemeyiz. Bu karşılaştırmayı 21 maçlık ana çalışmanın öncesi ve sonrası hesabından ayrı tuttuk. [Yeniden hesaplama adımları](extension/README.md#reproduce)
 
 ## Veri ve özgün katkı
 

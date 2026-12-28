@@ -4,7 +4,7 @@
 
 **One pattern carried over.** When a match hashtag reached Türkiye’s top ten, it missed İstanbul’s top ten more often than it missed other cities’. In 33 games without Fenerbahçe, the difference was **+35.73 percentage points**. Lower ranks accounted for 17.60 points and absences from the returned list for 18.13.
 
-**The next half hour looked different.** When both sides missed the hashtag and had a valid next pair, the fraction reaching the local top ten was **56.67% in İstanbul and 59.96% elsewhere**. The large separation seen in the original sample shrank to 3.29 points here. Only 15 games contribute, so the small observed gap cannot establish equal rates.
+**The next half hour depends on which misses we count.** Across all eligible pairs, 12/51 İstanbul misses and 81/155 elsewhere entered the local top ten, a 28.73-point gap. Requiring a shared miss and giving games equal weight left a 3.29-point gap. Only 15 games contribute to that second estimate.
 
 This exploratory comparison uses the same January–June 2023 archive. It asks what happened **given national visibility**. The [primary study](../README.md#results) still compares all eligible times before and after kickoff in 21 Fenerbahçe matches. No games or labels were added to it.
 
@@ -24,6 +24,20 @@ Each national record has one İstanbul observation and at least seven other elig
 For example, on **5 January** `#TSvGRS` ranked 4th, 4th and 5th nationally in the last three bins. İstanbul omitted it each time. Of the 11 other cities, four, three and five missed it respectively. The game contributes 100% − 36.36% = **+63.64 points**. Two days later `#BJKvKAS` made İstanbul’s top ten at all six starts, giving **−10.61 points**. Across all 33 games, 24 gaps were positive, six negative and three zero.
 
 Raw counts help audit the weights. Of 149 İstanbul observations, 66 missed (30 lower, 36 absent). Other cities missed 169 of 1,596 (56 lower, 113 absent). For the next interval the raw entry counts were 9/23 and 41/91. Dividing those totals gives more weight to games with more observations.
+
+## Why the next half hour depends on the denominator
+
+The plan asks about cases where **both sides missed together**. After seeing the results I also computed the pooled counts used at the top of the main report. Both calculations require a valid next pair within the game. [Counts, weights and intervals](entry.csv) · [Calculation](entry.py)
+
+| Next-bin entry rule | Without FB · İstanbul | Without FB · others | Gap in points | Original FB · İstanbul | Original FB · others |
+|---|---:|---:|---:|---:|---:|
+| All eligible pairs | 12/51 | 81/155 | −28.73 | 6/40 | 36/45 |
+| Only shared misses, still counting pairs | 9/23 | 41/91 | −5.92 | 2/11 | 35/43 |
+| Shared misses, then equal games | 56.67% | 59.96% | −3.29 | 28.57% | 86.05% |
+
+**Most of the shift comes from which observations remain.** The shared rule sets aside 28 İstanbul misses with just three next-bin entries. It also sets aside 64 comparator misses with 40 entries. This changes who is being compared before any reweighting. Matches can have both kinds of observations.
+
+In the games without Fenerbahçe, the descriptive 95% bootstrap intervals were −50.26 to −7.09 points for all eligible pairs and −26.11 to +20.09 for shared misses with equal game weights. The latter is too wide to establish similar entry rates. These intervals are post hoc. Each resamples the contributing groups for that calculation (25 and 13 groups respectively) using the procedure below. Original Fenerbahçe games form individual groups. Draws lacking one side are undefined and omitted, affecting one of 10,000 draws for the original pooled result.
 
 ## How 151 games became 33
 
@@ -45,7 +59,7 @@ Beşiktaş or Galatasaray played in **25 of the 33** games. The comparison descr
 | Remove participating provinces from the comparator cities | 33 | +35.76 |
 | No window overlap with another study fixture | 4 | +35.32 |
 
-Omitting each club in turn gave +32.40 to +38.62 points. These splits are descriptive, especially the four isolated games. Keeping overlapping six-hour windows together gives a **95% bootstrap interval of +21.35 to +50.93 points**. Dropping one overlap group at a time gives +32.37 to +39.25. The bootstrap samples 29 groups with replacement 10,000 times, weighting games equally within each draw (sorted group IDs, Python `Random(20261228).choices`, one-based ranks 250 and 9,750). It cannot capture uncertainty about missed spellings, collection order or common news across dates.
+Omitting each club in turn gave +32.40 to +38.62 points. After observing the concentration I also removed Beşiktaş and Galatasaray together. The eight remaining games gave +38.03 points, too few to characterize the rest of the league. These splits are descriptive, especially the four isolated games. Keeping overlapping six-hour windows together gives a **95% bootstrap interval of +21.35 to +50.93 points**. Dropping one overlap group at a time gives +32.37 to +39.25. The bootstrap samples 29 groups with replacement 10,000 times, weighting games equally within each draw (sorted group IDs, Python `Random(20261228).choices`, one-based ranks 250 and 9,750). It cannot capture uncertainty about missed spellings, collection order or common news across dates.
 
 ## Reproduce
 

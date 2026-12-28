@@ -733,8 +733,8 @@
     $("club-now").setAttribute("aria-pressed", !clubNext);
     $("club-next").setAttribute("aria-pressed", clubNext);
     const caption = clubNext
-      ? t("When both sides missed, how often did the label reach the local top ten in the very next half hour?",
-          "İki taraf da etiketi kaçırdığında, etiket hemen sonraki yarım saatte şehirde ne sıklıkla ilk 10’a girdi?")
+      ? t("Shared misses · How often did the label enter the city’s top ten in the next half hour? Each game counts equally.",
+          "Ortak kaçırmalar · İki tarafın da kaçırdığı etiket sonraki yarım saatte şehirde ne sıklıkla ilk 10’a girdi? Her maç eşit ağırlıkta.")
       : t("When the label made Türkiye’s top ten in the three hours from kickoff, how often did it miss the city’s?",
           "Başlama vuruşundan itibaren üç saat içinde Türkiye’de ilk 10’a giren etiket şehirde ilk 10’u ne sıklıkla kaçırdı?");
     const samples = clubNext
@@ -746,9 +746,16 @@
       const scale = games+t(" games · "," maç · ")+records+t(" shared snapshots"," ortak kayıt");
       return "<h3>"+team+"<span>"+scale+"</span></h3>"+bar("İstanbul",ist)+bar(t("Other cities","Diğer şehirler"),rest);
     }).join("");
+    if (clubNext) {
+      const caption = t("All eligible misses · entries / pairs","İzlenebilen tüm kaçırmalar · giriş / çift");
+      const header = "<thead><tr><th scope=\"col\">"+t("Sample","Örneklem")+"</th><th scope=\"col\">İstanbul</th><th scope=\"col\">"+t("Others","Diğerleri")+"</th></tr></thead>";
+      const lines = [[t("Without Fenerbahçe","Fenerbahçe hariç"),"12/51","81/155"],["Fenerbahçe","6/40","36/45"]];
+      const body = lines.map(([name,a,b])=>'<tr><th scope="row">'+name+'</th><td>'+a+'</td><td>'+b+'</td></tr>').join("");
+      $("club-bars").insertAdjacentHTML("beforeend","<table><caption>"+caption+"</caption>"+header+"<tbody>"+body+"</tbody></table>");
+    }
     const note = clubNext
-      ? t("Only starts where both sides missed and had a valid next pair count here. That leaves seven Fenerbahçe games.",
-          "İki tarafın da ilk 10’u kaçırdığı ve sonraki çiftin geçerli olduğu anları saydım. Fenerbahçe için yedi maç kaldı.")
+      ? t("Without Fenerbahçe the gap was 28.73 points across all eligible pairs. The chart above uses only shared misses, dropping 28 of 51 İstanbul cases, and weights games equally. That gap was 3.29 points.",
+          "Fenerbahçe dışındaki tüm geçerli çiftlerde fark 28,73 puandı. Üstteki grafik yalnız ortak kaçırmaları alıyor. İstanbul’daki 51 gözlemin 28’i dışarıda kalıyor. Maçlara eşit ağırlık verince fark 3,29 puan oluyor.")
       : t("In the 33 games, lower ranks account for 17.60 points of the 35.73-point gap. The other 18.13 come from absences.",
           "33 maçtaki 35,73 puanlık farkın 17,60 puanı alt sıralardan, 18,13 puanı etiketin listede bulunmamasından geliyor.");
     $("club-bars").insertAdjacentHTML("beforeend","<p>"+note+"</p>");
