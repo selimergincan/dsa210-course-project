@@ -14,6 +14,8 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 **What happened next?** In the next half hour the label made the city’s top ten in **6 of 40** eligible İstanbul cases and **36 of 45** elsewhere. This [exploratory follow-up](EVIDENCE.md#what-happened-in-the-next-half-hour) uses 85 pairs. Fourteen misses fell in the last interval and one lacked a valid next pair.
 
+**Does it carry over?** In a [separate study of 151 league matches without Fenerbahçe](#when-fenerbahçe-sits-out), 33 allowed a direct comparison. The label missed İstanbul’s top ten more often than other cities’. The large difference in what happened next shrank to three points.
+
 [Next half hour](#one-snapshot-two-cities) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
 
 ![At 21:10 Türkiye ranked #FBvANK fourth. About two minutes earlier İstanbul ranked it eleventh. The top-ten mismatch rate rose in İstanbul and fell across the 12 cities on average.](outputs/matchday.png)
@@ -27,6 +29,17 @@ At 21:10 on 15 April, the national list paired with both İstanbul and İzmir. N
 [![Next half hour after a local miss. İstanbul 6/40, other cities 36/45. On 15 April the national rank went from fourth to second while İstanbul stayed at 11 and İzmir went from 33 to 2.](outputs/followup.png)](https://selimergincan.github.io/dsa210-course-project/#followup)
 
 Could different games explain the gap? I compared **11 national snapshots** where İstanbul and at least one other city both missed the label and had a valid next pair. Giving each snapshot equal weight, the next-interval rates were **18.2% and 73.4%**. These snapshots cover just seven matches. The difference held under [four label rules](EVIDENCE.md#what-happened-in-the-next-half-hour). We cannot tell how fast people reacted.
+
+## When Fenerbahçe sits out
+
+[Compare both samples on the site](https://selimergincan.github.io/dsa210-course-project/#other-clubs) · [Plan saved before the new counts](extension/PLAN.md) · [Results and code](extension/README.md)
+
+I built one hashtag per game from dated club codes. Of **151 other Süper Lig matches**, 42 had a national hit in the three hours from kickoff, 34 reached the national top ten and 33 had enough paired city observations. I compared İstanbul with other cities at the same national snapshot, then averaged snapshots within games and gave games equal weight.
+
+- **At the time** the label missed İstanbul’s top ten in 47.98% of these opportunities versus 12.25% elsewhere. The **35.73-point gap** split almost evenly between lower ranks and absences. It was 35.44 points in the 24 games with independent evidence for the exact hashtag.
+- **One half hour later**, among cities that missed together, entry rates were 56.67% and 59.96% across 15 games. Under the same weighting the original seven games gave 28.57% and 86.05%. The large gap in subsequent entry did not carry over at that size.
+
+This is exploratory. Beşiktaş or Galatasaray played in 25 of the 33 games. The period and archive are the same. The original before/after result stays separate.
 
 ## What did the city list actually show?
 
@@ -143,6 +156,8 @@ From the repository root, use Python 3.13 to verify four saved files, check all 
 ```bash
 python -m unittest discover -s analysis
 python analysis/reproduce.py
+python -m unittest discover -s extension
+python extension/study.py
 ```
 
 [Full rebuild from raw records and browser tests](EVIDENCE.md#rebuild) · [30 November design](https://github.com/selimergincan/dsa210-course-project/blob/99c5e1bfc559110a94b75fe92b390a16fe410fed/PROJE_PROTOKOLU.md) · [Plan saved with the first results on 2 December](outputs/protocol_pre_analysis.md) · [File fingerprints](outputs/pre_analysis_versions.json) · [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)

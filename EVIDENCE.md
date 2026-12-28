@@ -135,6 +135,12 @@ If we ask about **any later valid bin**, 10/41 İstanbul starts and 45/45 elsewh
 
 </details>
 
+### Does the İstanbul pattern appear without Fenerbahçe?
+
+The [separate league comparison](extension/README.md) covers all 151 other played Süper Lig games in the same six months, including May. The [plan](extension/PLAN.md) fixed the strings, thresholds and estimands before the new counts. The 21-game design stays intact.
+
+At 149 national top-ten observations across 33 eligible games, the equal-game miss gap was +35.73 points. Of those, 17.60 came from lower ranks and 18.13 from absences. The next-bin difference was much smaller than in the original seven games. See the [shared starts](extension/starts.csv) and [equal-game comparison](extension/comparison.csv) for both denominators. The published source examples cover only part of the calendar. A predicted string can miss the wording in use.
+
 ### What if we also look for the fixture name?
 
 At 19:11:04 on 19 March, İstanbul’s list lacked `#ALYvFB` but ranked `Alanyaspor - Fenerbahçe` 19th. The paired Türkiye snapshot at 19:13:23 ranked the hashtag sixth and the name 18th. This lets us test a specific limitation of tracking a single expression.

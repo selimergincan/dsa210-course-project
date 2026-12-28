@@ -15,6 +15,32 @@ function report(file) {
   });
 }
 
+async function checkClubs(page) {
+  const rows=report("../extension/comparison.csv");
+  const area=page.locator("#other-clubs");
+  for (const tr of [true,false]) {
+    await page.locator(tr?"#tr":"#en").click();
+    for(const next of [true,false]) {
+      const control=area.locator(next?"#club-next":"#club-now");
+      await control.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await control.getAttribute("aria-pressed"),"true");
+      const samples=rows.filter(r=>["without_FB","original_FB"].includes(r.sample) &&
+        r.measure===(next?"next_top10":"miss"));
+      const pct=samples.flatMap(r=>[+r.istanbul_pct,+r.other_pct]);
+      assert.equal(pct.length,4);
+      assert.deepEqual(await area.locator(".club-rate b").allTextContents(),
+        pct.map(n=>tr?"%"+n.toFixed(2).replace(".",","):n.toFixed(2)+"%"));
+      assert.deepEqual(await area.locator("#club-bars h3 span").allTextContents(),
+        samples.map(r=>tr?r.games+" maç · "+r.starts+" ortak kayıt":r.games+" games · "+r.starts+" shared snapshots"));
+      const message=await area.locator("#club-bars p").last().textContent();
+      if(!next) for(const r of rows.slice(0,3)) {
+        assert.ok(message.includes((+r.gap_pp).toFixed(2).replace(".",tr?",":".")));
+      }
+    }
+  }
+}
+
 async function checkFixtureNames(page) {
   const examples=report("fixture_name_pairs.csv");
   const original=report("headline_pairs.csv").filter(r=>!r.city_rank);
@@ -81,6 +107,7 @@ async function checkFollowup(page) {
 }
 
 async function checkHeadline(page) {
+  await checkClubs(page);
   const followup=await checkFollowup(page);
   const pairs=report("headline_pairs.csv");
   assert.equal(pairs.length,100);

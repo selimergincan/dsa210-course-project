@@ -82,6 +82,7 @@
           <div id="follow-bars"></div>
           <p data-tr="100 çiftin 14’ü son aralıktaydı. Birinde hemen sonraki çift geçersizdi. Diğer şehirlerdeki 45 çift yalnızca 7 maça ve 12 Türkiye kaydına dayanıyor.">Of 100 misses, 14 fell in the final half hour and one lacked a valid next pair. The 45 pairs outside İstanbul came from just 7 games and 12 national snapshots.</p>
           <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#what-happened-in-the-next-half-hour" data-tr="Aynı Türkiye kayıtlarını ve dört etiket kuralını karşılaştır">Compare shared national snapshots and four label rules</a>
+          <div><a class="city-jump" href="#other-clubs" data-tr="Fenerbahçe’nin oynamadığı 151 maçı incele">What about the 151 games without Fenerbahçe?</a></div>
         </div>
         <div class="follow-example">
           <h3 data-tr="15 Nisan · Aynı iki Türkiye kaydı">15 April · Same two national snapshots</h3>
@@ -349,6 +350,25 @@
         <label for="profile-range" data-tr="Her iki listede son sıra">Last rank on both lists</label>
         <input type="range" id="profile-range" min="1" max="33" value="10">
         <p id="profile-text"></p>
+      </div>
+    </section>
+    <section class="clubs" id="other-clubs" aria-labelledby="clubs-title">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow"><i></i><span data-tr="Ayrı keşifsel çalışma · Süper Lig">Separate exploratory study · Süper Lig</span></div>
+          <h2 id="clubs-title" data-tr="Fenerbahçe oynamadığında da aynı fark var mı?">Does the gap persist without Fenerbahçe?</h2>
+          <p data-tr="Fenerbahçe’nin oynamadığı 151 maç için takım kodlarından birer etiket oluşturdum. 34 etiket Türkiye’de ilk 10’a girdi. 33 maçta İstanbul’u aynı Türkiye kaydına bağlı en az yedi şehirle karşılaştırabildim.">I built one hashtag from the club codes for each of 151 games without Fenerbahçe. In 34 games it reached Türkiye’s top ten. In 33 I could compare İstanbul with at least seven other cities at the same national snapshot.</p>
+          <p data-tr="İstanbul’da etiket ilk 10’u daha sık kaçırdı. Sonraki yarım saatte ilk 10’a girme oranları ise birbirine yakındı. 33 maçın 25’inde Beşiktaş veya Galatasaray oynadı.">The label missed İstanbul’s top ten more often than it missed other cities’. Entry rates in the next half hour were much closer. Beşiktaş or Galatasaray played in 25 of the 33 games.</p>
+          <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/tree/main/extension" data-tr="151 maçı, etiket kaynaklarını ve belirsizliği incele">See all 151 games, label sources and uncertainty</a>
+        </div>
+        <div class="club-figure">
+          <div class="segments">
+            <button id="club-now" aria-pressed="true" aria-controls="club-bars" data-tr="İlk 10’u kaçırma">Top-ten misses</button>
+            <button id="club-next" aria-pressed="false" aria-controls="club-bars" data-tr="Sonraki yarım saat">Next half hour</button>
+          </div>
+          <div id="club-bars" aria-live="polite" aria-atomic="true"></div>
+          <small data-tr="Her maça eşit ağırlık verdim. Fenerbahçe için ana çalışmadaki etiketleri korudum. İki örneklem ayrı hesaplandı.">Each game counts equally. Fenerbahçe keeps its original labels. The samples are calculated separately.</small>
+        </div>
       </div>
     </section>
     <section class="wrap chapter method" id="method">

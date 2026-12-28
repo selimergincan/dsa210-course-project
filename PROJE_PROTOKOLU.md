@@ -24,6 +24,20 @@ Bu keşifsel karşılaştırmada diğer şehirlerin 45 çifti yalnızca yedi ma�
 
 **Etiket yoksa maçın adı da mı yok?** 19 Mart’ta saat 19.11.04’te İstanbul listesinde `#ALYvFB` yoktu. Oysa `Alanyaspor - Fenerbahçe` aynı listede 19. sıradaydı. Özgün etiketi içermeyen [44 listenin yedisinde](outputs/fixture_name_pairs.csv) iki takımın adı birlikte geçiyordu. 44 örneğin tamamında, aynı şehirdeki başka bir geçerli yarım saatte özgün etiket listede yer aldı. Bu inceleme başlama anından itibaren üç saatle sınırlı. Mevcut kayıtlara göre 18’inde yalnızca önce, 19’unda yalnızca sonra, yedisinde de her iki tarafta görüldü. Bu yüzden bir etiketin görünmemesinden maçın şehirde konuşulmadığı sonucunu çıkaramayız.
 
+## Fenerbahçe oynamadığında
+
+[Ayrı keşifsel çalışmanın grafiği](https://selimergincan.github.io/dsa210-course-project/#other-clubs) · [Sonuçlara bakmadan kaydedilen plan](extension/PLAN.md) · [151 maç](extension/coverage.csv) · [Hesaplar](extension/comparison.csv)
+
+Ocak–Haziran 2023’te Süper Lig’deki 199 fikstür kaydından hükmen sonuçlanan 29 maçı ve Fenerbahçe’nin oynadığı 19 maçı ayırdık. Kalan 151 maç için [kulüp kodlarıyla](extension/codes.csv) ev sahibi önce gelecek biçimde tek etiket ürettik. 40 maçta aynı etiketi tarihli bir [paylaşımda](extension/sources.csv) da doğrulayabildik. Başka yazımlar gözden kaçabilir. Maçın oynandığı dönemdeki paylaşımlar geriye dönük kanıt sağlıyor.
+
+**İlk 10’u kaçırma.** Maçın başlamasından sonraki üç saatte 42 etiket Türkiye listesinde göründü, 34’ü ilk 10’a girdi. İstanbul’da 8 Mayıs maçı için geçerli üç çift vardı. En az dört çift gerektiğinden bu maç elendi. Kalan 33 maçta [149 Türkiye kaydının](extension/starts.csv) her biri için İstanbul’u en az yedi başka şehirle karşılaştırdık. Önce diğer şehirlerin, sonra maç içindeki kayıtların ortalamasını aldık. Her maça eşit ağırlık verdik.
+
+Etiket İstanbul’da %47,98, diğer şehirlerde %12,25 oranında ilk 10’u kaçırdı. **35,73 yüzde puanlık farkın** 17,60 puanı alt sıralardan, 18,13 puanı listede hiç görünmemekten geldi. Zaman pencereleri çakışan maçları birlikte örneklediğimizde %95 bootstrap aralığı +21,35 ile +50,93 puan oldu. Etiketini ayrıca doğruladığımız 24 maçta fark +35,44 puandı.
+
+**Sonraki yarım saat.** İstanbul ve en az bir başka şehir aynı anda etiketi kaçırmışsa ve hemen sonraki kayıt çifti geçerliyse ilk 10’a giriş oranlarına baktık. 15 maçta 23 ortak kayıtta bu oranlar %56,67 ve %59,96 oldu. Aynı ağırlıklandırmayla Fenerbahçe’nin yedi maçındaki oranlar %28,57 ve %86,05’ti. İlk 10’u kaçırma farkı diğer maçlarda da görüldü. Sonraki yarım saatteki fark ise çok daha küçüktü.
+
+33 maçın 25’inde Beşiktaş veya Galatasaray oynadı. Sonuçları tüm lige, başka bir döneme veya taraftar davranışına genelleyemeyiz. Bu karşılaştırmayı 21 maçlık ana çalışmanın öncesi ve sonrası hesabından ayrı tuttuk. [Yeniden hesaplama adımları](extension/README.md#reproduce)
+
 ## Veri ve özgün katkı
 
 [Ders yönergesindeki](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf) araştırma verisi seçeneğini kullandım. Temel veri Sabancı Viral Lab’ın [#Seçim2023 arşivi](https://doi.org/10.7910/DVN/QJA1ZW), Harvard Dataverse sürüm 8. Resmî fikstür ve tarihli etiket kaynakları bu arşivi tamamlıyor. Ocak–Haziran 2023 için 13 bölgeye ait [78 aylık dosyanın](data/dataverse_manifest.csv) boyutu, MD5 değeri ve sıkıştırılmış içeriği doğrulandı.

@@ -727,6 +727,35 @@
     ).join("");
   }
 
+  // Estimated separately from the 21-game explorer. See extension/comparison.csv.
+  let clubNext = false;
+  function renderClubs() {
+    $("club-now").setAttribute("aria-pressed", !clubNext);
+    $("club-next").setAttribute("aria-pressed", clubNext);
+    const caption = clubNext
+      ? t("When both sides missed, how often did the label reach the local top ten in the very next half hour?",
+          "İki taraf da etiketi kaçırdığında, etiket hemen sonraki yarım saatte şehirde ne sıklıkla ilk 10’a girdi?")
+      : t("When the label made Türkiye’s top ten in the three hours from kickoff, how often did it miss the city’s?",
+          "Başlama vuruşundan itibaren üç saat içinde Türkiye’de ilk 10’a giren etiket şehirde ilk 10’u ne sıklıkla kaçırdı?");
+    const samples = clubNext
+      ? [[15,23,56.666667,59.960317],[7,11,28.571429,86.054422]]
+      : [[33,149,47.979798,12.253750],[18,93,58.240741,4.372428]];
+    const bar = (name,pct) => '<div class="club-rate"><span>'+name+'</span><i aria-hidden="true"><span style="width:'+pct+'%"></span></i><b>'+percent(pct)+'</b></div>';
+    $("club-bars").innerHTML = "<p>"+caption+"</p>"+samples.map(([games,records,ist,rest],i) => {
+      const team = i===0 ? t("Without Fenerbahçe","Fenerbahçe hariç") : "Fenerbahçe";
+      const scale = games+t(" games · "," maç · ")+records+t(" shared snapshots"," ortak kayıt");
+      return "<h3>"+team+"<span>"+scale+"</span></h3>"+bar("İstanbul",ist)+bar(t("Other cities","Diğer şehirler"),rest);
+    }).join("");
+    const note = clubNext
+      ? t("Only starts where both sides missed and had a valid next pair count here. That leaves seven Fenerbahçe games.",
+          "İki tarafın da ilk 10’u kaçırdığı ve sonraki çiftin geçerli olduğu anları saydım. Fenerbahçe için yedi maç kaldı.")
+      : t("In the 33 games, lower ranks account for 17.60 points of the 35.73-point gap. The other 18.13 come from absences.",
+          "33 maçtaki 35,73 puanlık farkın 17,60 puanı alt sıralardan, 18,13 puanı etiketin listede bulunmamasından geliyor.");
+    $("club-bars").insertAdjacentHTML("beforeend","<p>"+note+"</p>");
+  }
+  $("club-now").addEventListener("click",()=>{clubNext=false;renderClubs();});
+  $("club-next").addEventListener("click",()=>{clubNext=true;renderClubs();});
+
   const staticCopy = all("[data-tr]").map(el=>[el,el.textContent,el.dataset.tr]);
   function language(tr) {
     turkish = tr;
@@ -737,6 +766,7 @@
     $("tr").setAttribute("aria-pressed",tr);
     staticCopy.forEach(([el,en,trText])=>el.textContent=t(en,trText));
     renderFollowup();
+    renderClubs();
     renderTrace();
     renderNames();
     renderFlips();
