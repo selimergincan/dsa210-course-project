@@ -1,0 +1,33 @@
+﻿# Does the İstanbul gap travel to matches without Fenerbahçe?
+
+**Exploratory plan · 28 December 2026.** The original 21 games suggested the question. I knew the Fenerbahçe results, including the city breakdown, the alternative spelling checks and the following half hour. This plan fixes the new calendar, strings, stopping rules and comparison before counting these new labels. Some of the same underlying lists were used earlier. This is a dated project decision, with no external registration. The primary design of 30 November, its five pilot games and its estimates remain unchanged.
+
+## Choose the games and strings first
+
+1. Read all 38 [TFF matchweeks](https://www.tff.org/Default.aspx?hafta=36&pageID=1628) by **date played** in Türkiye, January through June 2023. This includes a rearranged week 14 game. Of [199 fixtures](fixtures.csv), remove the 29 unplayed awards after the [withdrawal decision](https://www.tff.org/default.aspx?ftxtID=39572&pageID=285) for [Hatayspor and Gaziantep](https://www.tff.org/default.aspx?ftxtID=39836&pageID=285). Check club ID, date, missing kickoff and score together. Exclude all 19 played Fenerbahçe league games. Retain **151 fixtures on 66 dates**, including May. No selection on audience size or observed trends.
+2. For each match use exactly `#HOMEvAWAY` from the [club codes](codes.csv) in [TFF order](tff.py). Reuse the codes in the [earlier label file](../data/match_labels.csv) for 15 clubs including FB. The other four have dated examples before January 2023. Apply the original Turkish normalization, including the distinction between i and ı. No reversals, spelling searches, single clubs or substitutions. This predicts a string. A code example cannot establish that a club used the string in a particular fixture. Record exact fixture-specific corroboration from dated public material separately, before opening the new outcomes. Missing corroboration stays unknown. Check the corroborated subset separately, without using it to define the sample.
+3. Build connected groups of overlapping six-hour windows (three hours either side of kickoff) across the 151 games before filtering. Track any overlap with **all** 26 played Fenerbahçe windows, including cups and pilots. Retain the full calendar even for games whose string never appears.
+
+## What could be checked independently?
+
+The [source log](sources.csv) contains 47 dated club, league or broadcaster posts for 44 games. I searched by predicted hashtag and match date, with a further fixture-by-fixture search for Galatasaray. An exact example exists for **40** fixtures. In four more the located post uses another spelling only, and for 107 there is no example in the log. Three of the 40 have competing spellings in the log. For example, Galatasaray and the broadcaster used different codes for Ankaragücü. Keep the original prediction even where a different form exists.
+
+The date is the embedded post's date. Some posts are from during or after play. These are retrospective examples of usage, with uneven search coverage. The corroborated subset is a sensitivity check, not an estimate of the accuracy of the dictionary. A missing predicted string cannot establish that a match went unmentioned.
+
+## Stop if coverage is inadequate
+
+- Start with only the six national files of the [same archive](https://doi.org/10.7910/DVN/QJA1ZW). Use six half-hour bins from kickoff, nearest national observation to the midpoint, ties earlier. Report the number of games with a hit anywhere and in the top ten. For a qualifying observation the list must have at least ten entries.
+- Require **20 games, 10 overlap groups and 8 distinct participating clubs** with national top-ten hits before reading the cities. Require these minima again for matched observations before interpreting the contrast. These are pragmatic coverage floors, with no power guarantee. On failure report coverage only. No threshold changes or replacement labels.
+- Reuse the [original pairing](../analysis/run_analysis.py) in both phases. Select the nearest city observation in the same bin within ten minutes, ties earlier. Both lists need ten entries. Keep cities with at least four valid pairs in each phase and fixtures with at least eight such cities. For the comparison require İstanbul and at least seven other eligible cities paired to the **same national record** in that bin. Index each result by match as well as time. Simultaneous fixtures can share a record.
+
+## Compare like opportunities
+
+**Main contrast for this extension.** Restrict to the first three hours from kickoff and to bins where the exact string is in Türkiye’s top ten. A miss equals one when the city top ten omits it. Subtract the mean miss indicator in the other cities from İstanbul’s indicator. Average bins inside games and give games equal weight. Report percentage points and split that gap additively into ranks below tenth and absences from the returned list. Show the corresponding measure in the original sample with its original labels for context only. The national condition differs from the original before/after question.
+
+Resample whole overlap groups, drawing the observed number of contributing groups with replacement, keeping the games in each draw together. Recompute the equal-game mean in 10,000 draws (Python Random, seed 20261228), using sorted positions 250 and 9,750 for descriptive limits. Report the range after dropping one group at a time. Calendar dependence can extend beyond a group. Neither the interval nor a directional agreement identifies a cause.
+
+**Checks.** Show counts and descriptive contrasts for games with and without an İstanbul club, isolated windows, games clear of every Fenerbahçe window, dates outside May, and corroborated strings. Recompute the comparison after excluding participating provinces from the *other* cities (at least one comparator must remain). Omit each club in turn to expose concentration. With few games treat splits as descriptions only. If one or two clubs dominate, name them and limit the conclusion accordingly.
+
+**Next half hour.** As a secondary description, take only shared national starting records where İstanbul and at least one comparator both missed and have valid pairs in the immediately following bin of the same match. Compare their next top-ten entry rates in the same averaging order. Do not require the label to remain nationally visible. No skipping ahead or rolling past bin six. Leave undefined rates blank. Report counts even if too sparse to interpret.
+
+No pooling across studies, causal claim, fan-behaviour inference or extrapolation to a different year, platform or archive.
