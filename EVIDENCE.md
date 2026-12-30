@@ -141,6 +141,8 @@ The [separate league comparison](extension/README.md) covers all 151 other playe
 
 At 149 national top-ten observations across 33 eligible games, the equal-game miss gap was +35.73 points. Of those, 17.60 came from lower ranks and 18.13 from absences. The next-bin gap was 28.73 points across all eligible pairs, and 3.29 points after requiring shared misses and weighting each game equally. [Why those estimates differ](extension/README.md#why-the-next-half-hour-depends-on-the-denominator). See the [shared starts](extension/starts.csv) and [equal-game comparison](extension/comparison.csv) for both denominators. The published source examples cover only part of the calendar. A predicted string can miss the wording in use.
 
+Two [post hoc checks](extension/README.md#was-the-gap-specific-to-match-hashtags) put the +35.73 points in context. On the same 1,745 pairs, neighbouring topics showed a +30.30-point gap. Subtracting the two scores within each pair gave +5.43 points (95% group bootstrap interval −4.54 to +16.24). Averaging all other distinct top-ten names instead gave a paired difference of −3.08 points (−13.04 to +8.17). In the 142 snapshots with cities observed both before and after İstanbul, the hashtag gaps were +35.72 points against earlier cities and +36.14 against later ones. [Reproducible estimates](extension/context.csv)
+
 ### What if we also look for the fixture name?
 
 At 19:11:04 on 19 March, İstanbul’s list lacked `#ALYvFB` but ranked `Alanyaspor - Fenerbahçe` 19th. The paired Türkiye snapshot at 19:13:23 ranked the hashtag sixth and the name 18th. This lets us test a specific limitation of tracking a single expression.
@@ -343,7 +345,7 @@ For each of the 12 omissions we retained the same 21 fixtures and averaged the o
 
 There were 125 distinct national snapshots in each phase. The 50 pre-kickoff mismatches shared 13 of them. The 100 after kickoff shared 54. The median absolute time gap was 140 seconds in both phases, across all valid comparisons. After kickoff, the city record preceded the national one in 739 of 1,456 pairs and 73 of 100 mismatches.
 
-Collection order also varied by city. İstanbul came first in 108/121 post-kickoff pairs, including 45/53 mismatches. İzmir came first in 103/122 pairs and recorded four mismatches in total. This timing limits any attempt to infer geographic diffusion or fan behavior. [City and timing checks](outputs/city_influence.csv) · [Code](analysis/audit_cities.py)
+Collection order also varied by city. İstanbul was recorded before Türkiye in 108/121 post-kickoff pairs, including 45/53 mismatches. İzmir preceded Türkiye in 103/122 pairs and recorded four mismatches in total. This timing limits any attempt to infer geographic diffusion or fan behavior. [City and timing checks](outputs/city_influence.csv) · [Code](analysis/audit_cities.py)
 
 </details>
 
@@ -465,11 +467,12 @@ Across all cities, changes ranged from +1.83 points at rank 15 to +7.08 at rank 
 
 **Offline.** The [short commands](README.md#reproduce) use Python’s standard library. The [runner](analysis/reproduce.py) checks four saved fingerprints and reproduces 15 outputs from the published tables and [ranks](docs/data.js). The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions. It links the 100 headline pairs to times and ranks. Checking the ranks against the original lists requires the full run.
 
-**Full verification.** From the repository root, use Python 3.13 and Node.js. The downloader checks each archive against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page, check [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Skip the first command if all 78 archives are already in `data/raw/`.
+**Full verification.** From the repository root, use Python 3.13 and Node.js. The downloader checks each archive against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page or HTTP 429, use the offline checks and consult [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Skip the first command if all 78 archives are already in `data/raw/`.
 
 ```bash
 python analysis/download_data.py
 python analysis/reproduce.py --raw
+python extension/study.py --raw
 ```
 
 <details>
@@ -531,4 +534,6 @@ Here every city contributed six pairs per phase. The game therefore went from 2/
 
 The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
 
-**Reproduction record, 28 December 2026.** All 97 Python tests passed. The four design fingerprints matched. The runner verified 78 previously downloaded archives and regenerated 52 files. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
+**Verification on 30 December 2026.** All 97 main tests and 15 extension tests passed. The four design fingerprints matched. The main runner verified 78 previously downloaded archives and regenerated 52 files. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
+
+The [league extension](extension/README.md#reproduce) also matched the 199 TFF fixtures and the archived national and city ranks. Use the 1,745 rows of [rank flags](extension/neighbours.csv) and the city timestamps to reproduce the [two post hoc checks](extension/context.csv) offline. The full run verifies the flags against the names on the lists. A fresh download of one archive returned HTTP 429 during this check.

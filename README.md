@@ -39,6 +39,8 @@ I built one hashtag per game from dated club codes. Of **151 other Süper Lig ma
 - **At the time** the label missed İstanbul’s top ten in 47.98% of these opportunities versus 12.25% elsewhere. The **35.73-point gap** split almost evenly between lower ranks and absences. It was 35.44 points in the 24 games with independent evidence for the exact hashtag.
 - **One half hour later**, counting all eligible pairs gives 23.53% in İstanbul and 52.26% elsewhere, a **28.73-point gap**. Requiring both sides to miss at the same start leaves 23 of 51 İstanbul cases. Giving each of the 15 remaining games equal weight yields 56.67% and 59.96%, a **3.29-point gap**. Under that same rule the original seven games gave 28.57% and 86.05%. [Compare the denominators](extension/README.md#why-the-next-half-hour-depends-on-the-denominator)
 
+**How much of the gap was specific to the match hashtag?** Nearby topics in Türkiye’s top ten showed a 30.30-point gap on the same lists. The extra 5.43 points for the hashtag had a 95% bootstrap interval of −4.54 to +16.24. With all other top-ten topics as the benchmark, the difference changed sign to −3.08 points (−13.04 to +8.17). Both intervals include zero. We cannot tell whether the match hashtags stand out from other topics. [Compare neighbouring ranks and collection times](extension/README.md#was-the-gap-specific-to-match-hashtags)
+
 This is exploratory. Beşiktaş or Galatasaray played in 25 of the 33 games. The period and archive are the same. The original before/after result stays separate.
 
 ## What did the city list actually show?

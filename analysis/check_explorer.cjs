@@ -17,9 +17,24 @@ function report(file) {
 
 async function checkClubs(page) {
   const rows=report("../extension/comparison.csv");
+  const context=report("../extension/context.csv");
+  const near=context.find(r=>r.measure==="neighbours");
+  const paired=context.find(r=>r.measure==="label_minus_neighbours");
+  const broad=context.find(r=>r.measure==="label_minus_all_others");
   const area=page.locator("#other-clubs");
   for (const tr of [true,false]) {
     await page.locator(tr?"#tr":"#en").click();
+    const overview=await page.locator(".hero p").textContent();
+    for(const term of ["21","53","100",tr?"üç saat":"three hours from kickoff"]) {
+      assert.ok(overview.includes(term),term);
+    }
+    const baseGap=(+rows[0].gap_pp).toFixed(2).replace(".",tr?",":".");
+    assert.ok((await area.locator(".wrap > div:first-child p").last().textContent()).includes(baseGap));
+    const text=await area.locator("#club-context").textContent();
+    for(const value of [near.gap_pp,paired.gap_pp,paired.lower_pp,paired.upper_pp,broad.gap_pp]) {
+      const number=(+value).toFixed(2).replace("-","−").replace(".",tr?",":".");
+      assert.ok(text.includes(number),number);
+    }
     for(const next of [true,false]) {
       const control=area.locator(next?"#club-next":"#club-now");
       await control.focus();
