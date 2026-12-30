@@ -19,7 +19,7 @@ This exploratory comparison uses the same January–June 2023 archive. It asks w
 
 [Full comparison](comparison.csv) · [Per game](games.csv) · [All 149 shared starts](starts.csv)
 
-Each national record has one İstanbul observation and at least seven other eligible cities. For each record I averaged the other cities, then averaged records within games and gave games equal weight. The next-bin comparison keeps just the cities that missed together with İstanbul and have a valid pair in the very next half hour, with at least one such comparator. The label can leave Türkiye’s top ten. These matched, equal-game rates answer a narrower question than the [pooled counts of 6/40 and 36/45](../EVIDENCE.md#what-happened-in-the-next-half-hour).
+Each shared national record has one İstanbul observation and at least seven other eligible cities. Each city was recorded within ten minutes of Türkiye’s timestamp. The local collection times can differ. For each record I averaged the other cities, then averaged records within games and gave games equal weight. The next-bin comparison keeps just the cities that missed together with İstanbul and have a valid pair in the very next half hour, with at least one such comparator. The label can leave Türkiye’s top ten. These matched, equal-game rates answer a narrower question than the [pooled counts of 6/40 and 36/45](../EVIDENCE.md#what-happened-in-the-next-half-hour).
 
 For example, on **5 January** `#TSvGRS` ranked 4th, 4th and 5th nationally in the last three bins. İstanbul omitted it each time. Of the 11 other cities, four, three and five missed it respectively. The game contributes 100% − 36.36% = **+63.64 points**. Two days later `#BJKvKAS` made İstanbul’s top ten at all six starts, giving **−10.61 points**. Across all 33 games, 24 gaps were positive, six negative and three zero.
 
@@ -44,6 +44,24 @@ In the games without Fenerbahçe, the descriptive 95% bootstrap intervals were �
 1. The [TFF schedule](fixtures.csv) gave 199 fixtures. Remove 29 awards and 19 played Fenerbahçe matches. For the other **151** predict one exact hashtag per game from the [club codes](codes.csv). The [source log](sources.csv) has direct examples of 40 predictions. Some posts use different codes. In particular, Galatasaray used `#GSvAG` and the broadcaster used `#GSvANK` for the same game. Keep the fixed prediction throughout.
 2. Of 906 post-kickoff national slots, 896 have a record. The predicted string appeared anywhere in **42 games**, and in the top ten in **34** (157 slots, 30 overlap groups, 16 clubs). Those counts passed the [coverage rules](PLAN.md) before the city analysis. A string absent from a list says little about the match under other names.
 3. For each match, require four valid bins per phase in the same city and eight such cities. İstanbul had just three valid post-kickoff pairs for Galatasaray–Başakşehir on 8 May, costing all six starts. Two other starts lacked a valid İstanbul pair. On 4 March the gap was 604 seconds against a 600-second limit. On 21 May the city record was missing. That leaves **149 starts in 33 games, 29 groups and 16 clubs**, above the three thresholds again.
+
+## Was the gap specific to match hashtags?
+
+**The İstanbul gap also appears for other topics.** I added two exploratory checks on 30 December, after seeing the results. Both use the original 33 games. [Calculations](benchmarks.py) · [Estimates and intervals](context.csv)
+
+| National top-ten item | İstanbul miss rate | Other cities | Gap in points | 95% bootstrap interval for the gap |
+|---|---:|---:|---:|---:|
+| Match hashtag | 47.98% | 12.25% | +35.73 | +21.35 to +50.93 |
+| Nearest topics | 38.61% | 8.31% | +30.30 | +19.13 to +41.54 |
+| Hashtag minus nearest topics, in points | +9.37 | +3.94 | **+5.43** | **−4.54 to +16.24** |
+
+For each of the same 1,745 pairs at 149 national snapshots I checked which names in Türkiye’s top ten appeared in the city’s top ten. I kept each distinct normalized name at its first rank. I used the closest other rank to the hashtag, averaging both neighbours when tied (82 snapshots) and counting one otherwise (67). The [rank flags](neighbours.csv) use 1 for a miss, 0 for a hit and a blank for an empty or repeated name.
+
+I subtracted the neighbour score from the hashtag score **within each pair** before applying the same city, snapshot and game weights and resampling the 29 overlap groups as described below. The interval for the extra 5.43 points includes zero.
+
+The choice of comparison matters. Averaging **all other distinct topics** in each national top ten gives a gap of +38.81 points. The paired difference changes sign to −3.08 points (95% interval −13.04 to +8.17). This broader comparison mixes ranks. Both comparisons can include football topics, so neither establishes a football-specific effect.
+
+**Could the order of collection explain the gap?** At 142 of 149 snapshots at least one other city was recorded before İstanbul and at least one after it. On those same 142 snapshots the hashtag gap was +36.07 points using all comparators, +35.72 using only earlier ones and +36.14 using only later ones. The gap persists in both orders. The cities in the two groups differ, and the records can still be minutes apart.
 
 ## How far does the result travel?
 
@@ -73,4 +91,4 @@ python extension/reference.py
 
 [National ranks](national.csv) cover both phases for all games. [City ranks](cities.csv) cover the 34 candidates. Bins −6 to −1 precede kickoff and 1 to 6 follow it. A rank of zero means absence from an observed list. A blank means no selected record. Use the match ID as well as the time because simultaneous games can share a list. In [starts.csv](starts.csv) each denominator counts other cities and a blank follow-up indicates no eligible shared comparison.
 
-To check the original sources, run `python extension/tff.py --check` with network access. After the [archive download and verification](../EVIDENCE.md#rebuild), run `python extension/study.py --national` for the screen or `python extension/study.py --raw` for the full comparison. The latter verifies both rank tables against the archives before comparing the summaries. Add `--write` only to regenerate the derived tables. The [plan](PLAN.md), [selection code](study.py) and [calculations](report.py) are separate from the original pipeline.
+To check the original sources, run `python extension/tff.py --check` with network access. After the [archive download and verification](../EVIDENCE.md#rebuild), run `python extension/study.py --national` for the screen or `python extension/study.py --raw` for the full comparison. The offline run compares the ranks using the published flags. The full run verifies both rank tables and the flags against the archives before comparing the summaries. Add `--write` only to regenerate the derived tables. The [plan](PLAN.md), [selection code](study.py) and [calculations](report.py) are separate from the original pipeline.

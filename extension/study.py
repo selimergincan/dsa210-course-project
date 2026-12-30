@@ -209,6 +209,18 @@ def run():
     tables["entry.csv"] = (
         reconcile("without_FB", pairs, measures["next_top10"], {k: g["group"] for k, g in games.items()})
         + reconcile("original_FB", original, outcomes(original)["next_top10"], {k: k for k, _, _ in original}))
+    from benchmarks import compare_context, raw_flags
+    starts = measures["miss"]
+    flags = raw_flags(games, starts, cities) if args.raw else read(HERE / "neighbours.csv")
+    if args.raw:
+        tables["neighbours.csv"] = flags
+    tables["context.csv"] = compare_context(games, starts, national, cities, flags)
+    baseline = next(r for r in tables["comparison.csv"]
+                    if r["sample"] == "without_FB" and r["measure"] == "miss")
+    label = next(r for r in tables["context.csv"] if r["measure"] == "label")
+    for key in ("games", "groups", "starts", "gap_pp", "lower_pp", "upper_pp",
+                "omit_group_min_pp", "omit_group_max_pp"):
+        check(label[key] == baseline[key], f"Benchmark changed {key}")
     for filename, table in tables.items():
         output(filename, table, args.write)
     print("Wrote" if args.write else "Verified", len(tables["starts.csv"]), "shared snapshots.")
