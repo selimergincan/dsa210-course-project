@@ -513,7 +513,9 @@ This [exploratory plan](https://github.com/selimergincan/dsa210-course-project/b
 
 The additional [half-hour plot](https://selimergincan.github.io/dsa210-course-project/#city-evenings) was suggested during review. It uses available date pairs in each half hour, with equal weights for games. Individual points cover 18–20 games and 28–32 date pairs. No gaps are imputed. Averaging the plotted points would change the weights. Use the block table above to compare the same games.
 
-[Four blocks](outputs/city_blocks.csv) · [Twelve half hours](outputs/city_half_hours.csv) · [Code](analysis/audit_city_blocks.py) · [Tests](analysis/test_city_blocks.py)
+**Could the changing sample explain the first and last points?** After seeing the plot, I compared the first and sixth half hours using the same date pairs. Within each pair I kept cities observed at both times on both dates, requiring İstanbul and at least seven others. I averaged comparisons within games, then games equally. For the 19 games and 30 pairs that qualified, the city gap on match nights went from 23.06 points in the first half hour to 80.89 in the sixth. On comparison nights it went from 23.85 to 40.03. The curves still separated in this subset. Requiring the same cities across **all six** post-kickoff bins left 11 games and 16 pairs, below the 15-game minimum for reporting estimates.
+
+[Four blocks](outputs/city_blocks.csv) · [Twelve half hours](outputs/city_half_hours.csv) · [Matched endpoints](outputs/city_endpoints.csv) · [Code](analysis/audit_city_blocks.py) · [Tests](analysis/test_city_blocks.py)
 
 </details>
 
@@ -565,7 +567,7 @@ The [per-pair export](outputs/timing_brackets.csv) joins to [paired windows](out
 
 ### What if we move the sampling time?
 
-The original midpoint gives a larger change than most other sampling times. Keeping the same city slots, **every common time gave a positive estimate, from +1.49 to +3.41 points**. That range measures sensitivity to a clock rule. The primary 95% interval still includes zero.
+With the same city slots, **estimates ranged from +1.49 to +3.41 points**. The original midpoint (+3.39) was near the high end. Giving each of the 1,800 target seconds equal weight, the median was **+1.61**. Only 40 target seconds gave an estimate at least as large as the original. Adjacent seconds often select identical records. These counts describe the clock rule. The primary 95% interval still includes zero.
 
 [Try the clock](https://selimergincan.github.io/dsa210-course-project/#clock-check) · [Exploratory plan saved before this sweep](https://github.com/selimergincan/dsa210-course-project/blob/435dd9c975e841074c9b8d5e8dace94ac9918ffe/analysis/clock_plan.md) · [All 1,800 targets](outputs/clock_sweep.csv)
 
@@ -600,7 +602,7 @@ Across all cities, changes ranged from +1.83 points at rank 15 to +7.08 at rank 
 
 ## Rebuild
 
-**Offline.** The [short commands](README.md#reproduce) use Python’s standard library. The [runner](analysis/reproduce.py) checks four saved fingerprints and reproduces 25 outputs from the published tables and [ranks](docs/data.js). The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions. It links the 100 headline pairs to times and ranks. Checking the ranks against the original lists requires the full run.
+**Offline.** The [short commands](README.md#reproduce) use Python’s standard library. The [runner](analysis/reproduce.py) checks four saved fingerprints and reproduces 26 outputs from the published tables and [ranks](docs/data.js). The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions. It links the 100 headline pairs to times and ranks. Checking the ranks against the original lists requires the full run.
 
 **Full verification.** From the repository root, use Python 3.13 and Node.js. The downloader checks each archive against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page or HTTP 429, use the offline checks and consult [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Skip the first command if all 78 archives are already in `data/raw/`.
 
@@ -675,6 +677,6 @@ Here every city contributed six pairs per phase. The game therefore went from 2/
 
 The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The tests also check all 1,800 time targets in both series, the 12 half hours and the four 90-minute blocks against the CSVs. The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
 
-**Verification on 1 January 2027.** All 124 main tests and 15 extension tests passed. The four design fingerprints matched. The main runner verified 78 previously downloaded archives and regenerated 65 files, including the sampling sweep, visibility contributions and both evening profiles. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
+**Verification on 1 January 2027.** All 126 main tests and 15 extension tests passed. The four design fingerprints matched. The main runner verified 78 previously downloaded archives and regenerated 66 files, including the sampling sweep, visibility contributions, evening profiles and matched endpoints. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
 
 The [league extension](extension/README.md#reproduce) also matched the 199 TFF fixtures and the archived national and city ranks. Use the 1,745 rows of [rank flags](extension/neighbours.csv) and the city timestamps to reproduce the [two post hoc checks](extension/context.csv) offline. The full run verifies the flags against the names on the lists. A fresh download of one archive returned HTTP 429 during this check.

@@ -165,7 +165,7 @@ For 66 of the 100 post-kickoff mismatches, the national label was in the top ten
 
 ## Reproduce
 
-From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 25 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
+From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 26 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
 
 ```bash
 python -m unittest discover -s analysis

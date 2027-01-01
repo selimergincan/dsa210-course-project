@@ -1,5 +1,6 @@
 import unittest
 from fractions import Fraction
+from statistics import median
 
 from audit_clock import (LENGTH, MID, LEDGER, REGIONS, analyze, choices, game_rates, index,
                          nearest, pair, schedule, switches)
@@ -90,6 +91,9 @@ class PublishedClocks(unittest.TestCase):
                                 ("free_change_pp", ("0.669192", "3.437951"))):
             values = [r[field] for r in series]
             self.assertEqual((min(values, key=float), max(values, key=float)), expected)
+        fixed = [float(r["fixed_change_pp"]) for r in series]
+        self.assertEqual(median(fixed), 1.607143)
+        self.assertEqual(sum(x >= fixed[MID] for x in fixed), 40)
         self.assertEqual({r["free_games"] for r in series}, {21})
         self.assertEqual([{k: str(v) for k, v in row.items()} for row in series],
                          read_csv(OUT / "clock_sweep.csv"))

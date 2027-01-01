@@ -96,6 +96,8 @@ async function checkTimes(page) {
   await page.waitForSelector("#clock-check[open] #clock-plot svg");
   await page.evaluate(()=>document.fonts.ready);
   const steps=await page.evaluate(()=>window.MATCH_CLOCK.steps);
+  const ordered=series.map(r=>+r.fixed_change_pp).sort((a,b)=>a-b);
+  const median=(ordered[899]+ordered[900])/2;
   let j=0;
   for (let t=0;t<1800;t++) {
     if(j+1<steps.length && steps[j+1][0]<=t) j++;
@@ -125,6 +127,9 @@ async function checkTimes(page) {
     for(const lang of ["tr","en"]) {
       await page.locator("#"+lang).click();
       const value=n=>Number(n).toFixed(2).replace(".",lang==="tr"?",":".");
+      const caption=await text("#clock-caption");
+      for (const v of [ordered[0],median,series[900].fixed_change_pp,ordered.at(-1)])
+        assert.ok(caption.includes("+"+value(v)),`Missing ${v} in ${lang} timing note`);
       await checkPlot("#clock-plot");
       for(const second of [300,1500,900]) {
         await page.locator('[data-second="'+second+'"]').click();

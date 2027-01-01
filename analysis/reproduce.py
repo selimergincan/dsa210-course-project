@@ -115,7 +115,8 @@ def rebuild(root, raw):
     for name in ("audit_visibility_parts", "audit_city_blocks", "build_clock_data"):
         stage(name)
     files.update(Path("outputs") / f for f in (
-        "clock_bins.csv", "clock_sweep.csv", "city_blocks.csv", "city_half_hours.csv", "visibility_parts.csv"))
+        "clock_bins.csv", "clock_sweep.csv", "city_blocks.csv", "city_half_hours.csv",
+        "city_endpoints.csv", "visibility_parts.csv"))
     files.add(Path("docs/clock.js"))
     compare(root, sorted(files))
 
