@@ -1,0 +1,9 @@
+side,phase,zero,snapshots,dates,national_topics,below_local,local_topics,below_national,equal_local,equal_national,sets_changed,top_changed,lists_changed,no_adjacent,label_lower,name_present
+match,pre,1,6,1,60,37,60,2,37,2,6,6,6,0,0,0
+match,pre,0,110,19,1100,287,1099,56,287,56,109,110,110,0,31,2
+match,post,1,31,14,305,237,310,19,235,19,31,31,31,0,12,0
+match,post,0,86,20,857,355,857,56,355,56,83,85,86,0,12,7
+comparison,pre,1,15,3,150,103,150,5,103,5,15,15,15,0,,0
+comparison,pre,0,155,25,1548,429,1549,82,429,82,154,155,155,0,,0
+comparison,post,1,23,6,229,175,230,14,175,14,23,23,23,0,,0
+comparison,post,0,142,24,1417,351,1417,72,351,72,140,141,141,0,,1

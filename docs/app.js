@@ -8,6 +8,7 @@
     ["234850", "Istanbul", 7, "10"],
     ["234872", "Adana", 2, "full"],
     ["234962", "Istanbul", 7, "10"],
+    ["234962", "Istanbul", 11, "full"],
   ];
   let [id, city, slot, depth] = examples[2];
   let turkish = false, fold = false;
@@ -870,5 +871,14 @@
   setupChart();
   language(false);
   document.body.classList.remove("static-view");
+  function openCitySection() {
+    if (location.hash === "#city-evenings" || location.hash === "#city-zero") {
+      const section = $(location.hash.slice(1));
+      section.open = true;
+      section.scrollIntoView({block:"start"});
+    }
+  }
+  window.addEventListener("hashchange", openCitySection);
+  openCitySection();
   trackSection();
 })();

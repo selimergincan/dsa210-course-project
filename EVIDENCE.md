@@ -467,6 +467,33 @@ Five comparison dates recur. I kept games connected by a shared comparison date 
 
 </details>
 
+### What if the top tens shared nothing?
+
+**The national topics often appeared further down İstanbul’s list.** On 15 April at 23:16 in İstanbul and 23:17:34 nationally, the two top tens shared no name. Of Türkiye’s ten topics, nine appeared below rank ten in İstanbul. The match label ranked 2nd nationally and 49th locally. Only one of İstanbul’s top ten appeared anywhere in the 48 national entries.
+
+A reviewer flagged these cases after seeing the [evening contrast](#did-the-city-gap-widen-more-on-match-evenings). I recorded the [raw-list checks](https://github.com/selimergincan/dsa210-course-project/blob/04e062e42b374691b72636248259e713ed0e06b4/analysis/zero_overlap_plan.md) before running them. This is a post hoc diagnostic. The original estimate and coverage rule stay fixed.
+
+**How many?** In the 20-game sample, 31 of 117 valid post-kickoff İstanbul pairs had zero overlap, across 14 games. Before kickoff there were 6 such pairs out of 116, all on 3 January. The counts here use each match bin once, before matching it to one or two comparison evenings. On 9 February and 28 May, both comparison dates, the top tens had no common name in any of the twelve bins.
+
+| Direction in the 31 post-kickoff pairs | Topic observations | Found below tenth on the other list | With both lists cut to the shorter length |
+|---|---:|---:|---:|
+| Türkiye to İstanbul | 305 | 237 | 235 |
+| İstanbul to Türkiye | 310 | 19 | 19 |
+
+I counted distinct nonempty normalized names within each top ten. Five national lists contributed nine names each. A name can recur across snapshots. Every İstanbul list had 50 entries and contained at least five national top-ten names further down. The national lists had 44–50 entries. The last column checks whether unequal list lengths explain the asymmetry.
+
+**Were the same lists repeated?** Each of the 31 İstanbul top tens differed in membership from at least one immediately adjacent valid half hour. Of 62 possible comparisons with the previous or following bin, 48 were available and all 48 changed. I never crossed a missing bin or the end of the six-hour window. The two records in each pair were 93 to 516 seconds apart. These observations rule out an unchanged list across the observed transitions. They cannot tell us when the source refreshed or whether collection issues contributed. I used `as_of` for pairing and did not infer freshness from `created_at`.
+
+**What was visible?** In 12 of the 31 pairs, İstanbul listed the selected match label below tenth. None of the 31 local top tens contained the literal string `fenerbahçe` or `fenerbahce` after normalization, compared with 7 of the other 86. Abbreviations, player names and other football references can still appear. The strings cannot establish what people discussed.
+
+**How much do the zeros contribute?** The 32 date pairs have 367 usable matched positions. One position compares the same half hour across two evenings and can reuse a match bin. In 82 positions at least one evening had no shared top-ten name. They contribute **+10.618 points**. The 285 positions with overlap on both dates contribute **+16.185 points**. Together they give +26.803 points, or **+26.80** at the precision used above. For each contribution I kept the original phase, date and game weights and set the other positions’ contributions to zero without rescaling. Both terms use the same 20 games.
+
+Removing those 82 positions and requiring four bins per phase leaves 22 date pairs covering just 14 games. That falls below the [15-game minimum](analysis/city_evening_plan.md), so I report only coverage for the deletion check. The split above describes influence without discarding outcomes.
+
+[Counts and timestamps](outputs/zero_overlap_lists.csv) · [Summary](outputs/zero_overlap_summary.csv) · [Contributions per game](outputs/zero_overlap_parts.csv) · [Code](analysis/audit_zero_overlap.py) · [Tests](analysis/test_zero_overlap.py)
+
+In the ledger, `previous` and `following` are blank when no adjacent valid pair is available. A zero label rank means absence from the returned list. The summary counts each national and local timestamp pair once per side and phase, including on reused comparison dates. The contribution table retains both comparisons where available.
+
 ## Timing check
 
 The original comparison pairs the city with one national snapshot. As an exploratory diagnostic, we went back to the national archives. For **every valid city record** we took the nearest national observations strictly before and after it. Each had to be in the original half hour, within ten minutes of the city observation and at least ten entries long. One of these can be the original national observation. The two records therefore provide context rather than independent replication.
@@ -494,7 +521,7 @@ Across all cities, changes ranged from +1.83 points at rank 15 to +7.08 at rank 
 
 ## Rebuild
 
-**Offline.** The [short commands](README.md#reproduce) use Python’s standard library. The [runner](analysis/reproduce.py) checks four saved fingerprints and reproduces 17 outputs from the published tables and [ranks](docs/data.js). The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions. It links the 100 headline pairs to times and ranks. Checking the ranks against the original lists requires the full run.
+**Offline.** The [short commands](README.md#reproduce) use Python’s standard library. The [runner](analysis/reproduce.py) checks four saved fingerprints and reproduces 19 outputs from the published tables and [ranks](docs/data.js). The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions. It links the 100 headline pairs to times and ranks. Checking the ranks against the original lists requires the full run.
 
 **Full verification.** From the repository root, use Python 3.13 and Node.js. The downloader checks each archive against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page or HTTP 429, use the offline checks and consult [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Skip the first command if all 78 archives are already in `data/raw/`.
 
@@ -530,6 +557,7 @@ python analysis/audit_context.py
 python analysis/audit_followup.py
 python analysis/audit_evenings.py
 python analysis/audit_city_evenings.py
+python analysis/audit_zero_overlap.py
 python analysis/audit_recovery.py
 python analysis/audit_fixture_names.py
 python analysis/audit_pilot_labels.py
@@ -564,6 +592,6 @@ Here every city contributed six pairs per phase. The game therefore went from 2/
 
 The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
 
-**Verification on 1 January 2027.** All 105 main tests and 15 extension tests passed. The four design fingerprints matched. The main runner verified 78 previously downloaded archives and regenerated 55 files, including the three new city and evening tables. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
+**Verification on 1 January 2027.** All 112 main tests and 15 extension tests passed. The four design fingerprints matched. The main runner verified 78 previously downloaded archives and regenerated 58 files, including the evening comparisons and the checks on top tens with no overlap. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
 
 The [league extension](extension/README.md#reproduce) also matched the 199 TFF fixtures and the archived national and city ranks. Use the 1,745 rows of [rank flags](extension/neighbours.csv) and the city timestamps to reproduce the [two post hoc checks](extension/context.csv) offline. The full run verifies the flags against the names on the lists. A fresh download of one archive returned HTTP 429 during this check.

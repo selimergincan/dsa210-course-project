@@ -57,6 +57,34 @@ async function checkPrimarySummary(page) {
   }
 }
 
+async function checkZeroOverlap(page) {
+  const rows=report("zero_overlap_summary.csv").filter(r=>r.side==="match" && r.phase==="post");
+  const zero=rows.find(r=>r.zero==="1");
+  const total=rows.reduce((sum,r)=>sum+Number(r.snapshots),0);
+  const example=report("headline_pairs.csv").find(r=>r.fixture_id==="234962" && r.city==="Istanbul" && r.bin==="6");
+  const section=page.locator("#city-zero");
+  page.setDefaultTimeout(5000);
+  await page.goto(explorerUrl+"#city-zero");
+  await page.evaluate(()=>document.fonts.ready);
+  await section.locator("p").first().waitFor();
+  assert.ok((await section.boundingBox()).y<page.viewportSize().height);
+  for (const lang of ["en","tr"]) {
+    await page.locator("#"+lang).click();
+    const contents=await section.innerText();
+    const time=example.city_time_trt.slice(0,5).replace(":",lang==="tr"?".":":");
+    for(const value of [zero.snapshots,total,zero.national_topics,zero.below_local,time]) {
+      assert.ok(contents.includes(value),String(value));
+    }
+    await section.locator("button").click();
+    assert.deepEqual(await page.locator(".series strong").allTextContents(),
+      ["#"+example.national_rank,"#"+example.city_rank]);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  await page.locator('.benchmark-note a[href="#city-evenings"]').click();
+  await page.locator("#city-evenings table").waitFor();
+  await page.close();
+}
+
 async function checkCityEvenings(page) {
   const [main,removed]=report("city_evening_summary.csv");
   const section=page.locator("#city-evenings");
@@ -723,6 +751,7 @@ async function check(page) {
   try {
     const options={reducedMotion:"reduce",offline:!process.env.EXPLORER_URL};
     await checkWithoutScripts(await browser.newPage({...options,javaScriptEnabled:false,viewport:{width:320,height:680}}));
+    await checkZeroOverlap(await browser.newPage({...options,viewport:{width:360,height:800}}));
     await check(await browser.newPage(options));
   } finally {
     await browser.close();

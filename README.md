@@ -110,13 +110,15 @@ The label reached at least one top ten much more often from kickoff. Among those
 
 ![City bars split mismatches into labels below tenth place and labels absent from the archived city list. In İstanbul, 25 were below tenth and 28 were absent.](outputs/city-check.png)
 
-**Why 53/121 and 53/93?** Of 121 valid İstanbul pairs, 93 contained the label in Türkiye’s top ten. Within these 93, İstanbul missed the match label 57.0% of the time and neighbouring national names 52.7% of the time. In the other 11 cities pooled, those figures were 4.6% (47/1,029) and 3.8%. The broader city gap makes a football-specific explanation hard to defend. Some nearby names may also concern football. [See the same comparison at 71 shared timestamps](EVIDENCE.md#did-the-city-also-miss-nearby-names)
+**Why 53/121 and 53/93?** Of 121 valid İstanbul pairs, 93 contained the label in Türkiye’s top ten. Within these 93, İstanbul missed the match label 57.0% of the time and neighbouring national names 52.7% of the time. In the other 11 cities pooled, those figures were 4.6% (47/1,029) and 3.8%. İstanbul missed nearby names almost as often as the match label. Some of those names could also concern football. To see whether the gap was wider on match nights, I compared **all** top-ten topics across evenings. [See the same comparison at 71 shared timestamps](EVIDENCE.md#did-the-city-also-miss-nearby-names)
 
 [Where the missing neighbours ranked](EVIDENCE.md#what-else-was-below-tenth) · [Complete city tables](outputs/list_context_by_city.csv)
 
 **Did İstanbul’s gap widen more on match nights?** I measured the share of distinct topics in Türkiye’s top ten missing from each city’s top ten. For 20 Fenerbahçe games I compared the same cities at the same hours one week earlier or later. The gap between İstanbul and the other cities widened by 33.23 percentage points on match nights and 6.43 on comparison nights.
 
 The difference in changes was **+26.80 points** (95% interval +13.72 to +39.84). Even after removing the match label it was +26.93 points. This exploratory comparison cannot tell us why the lists diverged. [See all 27 comparison dates](EVIDENCE.md#did-the-city-gap-widen-more-on-match-evenings) · [Earlier check on shared names](EVIDENCE.md#did-overlap-also-fall-on-other-evenings)
+
+**What if the two top tens shared nothing?** That happened in 31 of 117 valid İstanbul snapshots after kickoff in these 20 games. On 15 April at 23:16, **nine of Türkiye’s ten topics** still appeared further down İstanbul’s list, including `#FBvANK` at 49. [Open the example](https://selimergincan.github.io/dsa210-course-project/#city-zero) · [Check all 31 lists](EVIDENCE.md#what-if-the-top-tens-shared-nothing)
 
 <details>
 <summary>Does the result depend on choosing exactly ten entries?</summary>
@@ -155,7 +157,7 @@ For 66 of the 100 post-kickoff mismatches, the national label was in the top ten
 
 ## Reproduce
 
-From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 17 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
+From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 19 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
 
 ```bash
 python -m unittest discover -s analysis

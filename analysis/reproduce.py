@@ -70,6 +70,7 @@ def rebuild(root, raw):
         stage("audit_followup")
         stage("audit_evenings")
         stage("audit_city_evenings")
+        stage("audit_zero_overlap")
         stage("audit_recovery")
         stage("audit_fixture_names")
         stage("audit_pilot_labels")
@@ -90,13 +91,13 @@ def rebuild(root, raw):
                            "outputs/fixture_phase_summary.csv", "outputs/equal_depth_audit.csv",
                            "outputs/fixture_name_ranks.csv", "outputs/neighbour_recovery.csv",
                            "outputs/followup_pairs.csv", "outputs/evening_pairs.csv",
-                           "outputs/city_evening_bins.csv"])
+                           "outputs/city_evening_bins.csv", "outputs/zero_overlap_lists.csv"])
         stage("audit_depth_contrasts")
         stage("audit_cities")
         stage("audit_headline")
         stage("audit_transitions")
         for name in ("audit_fixture_names", "audit_recovery", "audit_followup", "audit_evenings",
-                     "audit_city_evenings"):
+                     "audit_city_evenings", "audit_zero_overlap"):
             run(sys.executable, "-X", "utf8", "-B", f"analysis/{name}.py", "--offline")
         pairs = valid_pairs(read_csv(OUT / "paired_windows.csv"),
                             read_csv(OUT / "visibility_by_city_fixture_phase.csv"))
@@ -106,7 +107,8 @@ def rebuild(root, raw):
                  "top20_transitions.csv", "fixture_names.csv", "fixture_name_pairs.csv",
                  "name_by_phase.csv", "neighbour_recovery_summary.csv",
                  "followup_summary.csv", "evening_summary.csv",
-                 "city_evening_pairs.csv", "city_evening_summary.csv")}
+                 "city_evening_pairs.csv", "city_evening_summary.csv",
+                 "zero_overlap_parts.csv", "zero_overlap_summary.csv")}
         files.update([Path("docs/intervals.js"), Path("docs/names.js")])
     compare(root, sorted(files))
 
