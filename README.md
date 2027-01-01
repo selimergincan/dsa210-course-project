@@ -80,6 +80,8 @@ I paired lists from the same half hour, at most ten minutes apart. Each row uses
 
 The table gives cities equal weight within each game, then gives games equal weight. I took differences before rounding and resampled whole matches for the intervals. Pooling pairs instead gives 50/1,447 before and 100/1,456 from kickoff (+3.41 points).
 
+**Would another sampling time give the same answer?** [Move the clock](https://selimergincan.github.io/dsa210-course-project/#clock-check) for all 21 games. Keeping the same city slots, the estimate was +1.49 points at minute 5, +3.39 at the original midpoint and +1.61 at minute 25. The midpoint is near the high end of [all 1,800 choices](EVIDENCE.md#what-if-we-move-the-sampling-time).
+
 **How sensitive is 56/100?** The share below tenth ranges from **42% to 56%** across [four single-label rules](EVIDENCE.md#does-the-headline-depend-on-the-label). Rizespor and Konyaspor supplied 30 of the 56 lower ranks. Removing these two games after seeing their contributions leaves 26/63 (41.3%).
 
 <details>
@@ -102,6 +104,8 @@ Top-ten disagreement rose in 13 games, fell in four and stayed unchanged in four
 
 The label reached at least one top ten much more often from kickoff. Among those pairs alone, the mismatch fraction **fell** from 50/271 (18.5%) to 100/1,122 (8.9%). The primary comparison includes pairs where both top tens lacked the label. [Same 119 match–city groups, different denominators](EVIDENCE.md#same-matches-and-cities-different-denominators)
 
+With the original weights across all 21 games, greater visibility contributed +7.91 points and less disagreement when visible contributed −4.52. The two parts add up to +3.39. [How the arithmetic works](EVIDENCE.md#how-can-both-rates-move-in-opposite-directions)
+
 </details>
 
 ## City check
@@ -117,6 +121,10 @@ The label reached at least one top ten much more often from kickoff. Among those
 **Did İstanbul’s gap widen more on match nights?** I measured the share of distinct topics in Türkiye’s top ten missing from each city’s top ten. For 20 Fenerbahçe games I compared the same cities at the same hours one week earlier or later. The gap between İstanbul and the other cities widened by 33.23 percentage points on match nights and 6.43 on comparison nights.
 
 The difference in changes was **+26.80 points** (95% interval +13.72 to +39.84). Even after removing the match label it was +26.93 points. This exploratory comparison cannot tell us why the lists diverged. [See all 27 comparison dates](EVIDENCE.md#did-the-city-gap-widen-more-on-match-evenings) · [Earlier check on shared names](EVIDENCE.md#did-overlap-also-fall-on-other-evenings)
+
+**When did the gap widen?** In the first half hour after kickoff the gaps were close, at 23 points on match nights and 25 a week apart. In the last half hour they were 77 and 42. The [90-minute comparison](EVIDENCE.md#when-did-the-gap-widen) keeps the same 20 games throughout. It shows no clear widening in the lead-up to kickoff.
+
+[![İstanbul minus the other cities. The largest gaps on match nights appear 90 to 180 minutes after kickoff. The line for a week earlier or later rises less.](outputs/evening-profile.png)](https://selimergincan.github.io/dsa210-course-project/#city-evenings)
 
 **What if the two top tens shared nothing?** That happened in 31 of 117 valid İstanbul snapshots after kickoff in these 20 games. On 15 April at 23:16, **nine of Türkiye’s ten topics** still appeared further down İstanbul’s list, including `#FBvANK` at 49. [Open the example](https://selimergincan.github.io/dsa210-course-project/#city-zero) · [Check all 31 lists](EVIDENCE.md#what-if-the-top-tens-shared-nothing)
 
@@ -157,7 +165,7 @@ For 66 of the 100 post-kickoff mismatches, the national label was in the top ten
 
 ## Reproduce
 
-From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 19 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
+From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 25 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
 
 ```bash
 python -m unittest discover -s analysis
@@ -168,4 +176,4 @@ python extension/study.py
 
 [Full rebuild from raw records and browser tests](EVIDENCE.md#rebuild) · [30 November design](https://github.com/selimergincan/dsa210-course-project/blob/99c5e1bfc559110a94b75fe92b390a16fe410fed/PROJE_PROTOKOLU.md) · [Plan saved with the first results on 2 December](outputs/protocol_pre_analysis.md) · [File fingerprints](outputs/pre_analysis_versions.json) · [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)
 
-I selected the football case and supplied the pilot judgments. I used ChatGPT for literature searches, programming, analysis checks, writing, the web interface and the [cover illustration](docs/assets/credits.md). Claude reviewed the calculations and interpretation and suggested comparing cities on other evenings.
+I selected the football case and supplied the pilot judgments. I used ChatGPT for literature searches, programming, analysis checks, writing, the web interface and the [cover illustration](docs/assets/credits.md). Claude reviewed the calculations and interpretation, suggested comparing other evenings and helped identify the timing and visibility checks.

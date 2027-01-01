@@ -85,6 +85,103 @@ async function checkZeroOverlap(page) {
   await page.close();
 }
 
+async function checkTimes(page) {
+  page.setDefaultTimeout(6000);
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const series=report("clock_sweep.csv"), evening=report("city_half_hours.csv");
+  const blocks=report("city_blocks.csv"), parts=report("visibility_parts.csv");
+  const text=selector=>page.locator(selector).innerText();
+  await page.goto(explorerUrl+"#clock-check");
+  await page.waitForSelector("#clock-check[open] #clock-plot svg");
+  await page.evaluate(()=>document.fonts.ready);
+  const steps=await page.evaluate(()=>window.MATCH_CLOCK.steps);
+  let j=0;
+  for (let t=0;t<1800;t++) {
+    if(j+1<steps.length && steps[j+1][0]<=t) j++;
+    const r=series[t];
+    assert.deepEqual(steps[j].slice(1),["fixed_pre_pct","fixed_post_pct","fixed_change_pp",
+      "free_pre_pct","free_post_pct","free_change_pp","free_pre_n","free_post_n","free_cities"].map(k=>+r[k]));
+  }
+  const checkPlot=async sel=>{
+    await page.waitForFunction(sel=>{
+      const plot=document.querySelector(sel),s=plot.querySelector("svg");
+      return s && Math.abs(s.getBoundingClientRect().width-plot.clientWidth)<1 &&
+        Math.abs(s.viewBox.baseVal.width-plot.clientWidth)<1;
+    },sel);
+    const good=await page.locator(sel+" svg").evaluate(svg=>{
+      const box=svg.getBoundingClientRect();
+      const ticks=[...svg.querySelectorAll("text")].map(el=>el.getBoundingClientRect());
+      const bottom=ticks.filter(b=>b.y>box.bottom-26);
+      return box.height>=180 && bottom.length>=5 &&
+        bottom.every((b,i)=>!i || bottom[i-1].right+2<=b.left) &&
+        ticks.every(b=>b.x>=box.x-2 && b.right<=box.right+2) &&
+        document.documentElement.scrollWidth<=innerWidth;
+    });
+    assert.ok(good,sel+" tick spacing at "+page.viewportSize().width);
+  };
+  for (const width of [320,360,460,550,820,1366]) {
+    await page.setViewportSize({width,height:830});
+    for(const lang of ["tr","en"]) {
+      await page.locator("#"+lang).click();
+      const value=n=>Number(n).toFixed(2).replace(".",lang==="tr"?",":".");
+      await checkPlot("#clock-plot");
+      for(const second of [300,1500,900]) {
+        await page.locator('[data-second="'+second+'"]').click();
+        const r=series[second];
+        const s=await text("#clock-readout");
+        assert.ok(s.includes("+"+value(r.fixed_change_pp)) && s.includes("+"+value(r.free_change_pp)));
+        assert.equal(await page.inputValue("#clock-target"),String(second));
+      }
+      await page.focus("#clock-target");
+      await page.keyboard.press("End");
+      assert.match(await text("#clock-readout"),/29:59/);
+      await page.keyboard.press("Home");
+      await page.keyboard.press("ArrowRight");
+      assert.match(await text("#clock-readout"),/00:01/);
+      const split=await page.locator("#weighted-split").textContent();
+      for (const term of parts) assert.ok(split.includes(value(Math.abs(term.contribution_pp))));
+    }
+  }
+  await page.goto(explorerUrl+"#city-evenings");
+  await page.waitForSelector("#city-evenings[open] #evening-plot svg");
+  if (process.argv.includes("--evening-preview") || process.argv.includes("--preview")) {
+    await page.setViewportSize({width:1120,height:900});
+    await page.locator("#evening-profile").screenshot({path:path.resolve(__dirname,"../outputs/evening-profile.png"),
+      style:"header{visibility:hidden}#evening-length{display:none}#evening-note{font-size:0}#evening-note:after{content:'Minutes from kickoff. Coverage varies from 18 to 20 games. Each game has equal weight.';font-size:14px}"});
+  }
+  for (const width of [320,360,460,550,820,1366]) {
+    await page.setViewportSize({width,height:850});
+    const lang=width===360 || width===550 || width===1366 ? "en" : "tr";
+    await page.locator("#"+lang).click();
+    for (const [idx,table] of [[0,evening],[1,blocks]]) {
+      await page.locator("#evening-length button").nth(idx).click();
+      await checkPlot("#evening-plot");
+      const buttons=page.locator("#evening-plot button");
+      assert.equal(await buttons.count(),table.length);
+      await buttons.first().click();
+      for(const [i,row] of table.entries()) {
+        if(i) await page.keyboard.press("ArrowRight");
+        const current=await text("#evening-readout");
+        assert.equal(await buttons.nth(i).getAttribute("aria-pressed"),"true");
+        for(const value of [row.match_gap,row.comparison_gap]) {
+          assert.ok(current.includes(Number(value).toFixed(2).replace(".",lang==="tr"?",":".")));
+        }
+        assert.ok(current.includes(row.games) && current.includes(row.pairs));
+      }
+      await page.keyboard.press("Home");
+      assert.equal(await buttons.first().getAttribute("aria-pressed"),"true");
+      await page.keyboard.press("End");
+      assert.equal(await buttons.last().getAttribute("aria-pressed"),"true");
+    }
+  }
+  await page.goto(explorerUrl+"#visibility");
+  await page.waitForSelector("#visibility[open] #weighted-split");
+  assert.deepEqual(errors,[]);
+  console.log("Both clock series at 1,800 seconds, 12 half hours, four evening blocks, labels and keyboard passed.");
+  await page.close();
+}
+
 async function checkCityEvenings(page) {
   const [main,removed]=report("city_evening_summary.csv");
   const section=page.locator("#city-evenings");
@@ -752,6 +849,7 @@ async function check(page) {
     const options={reducedMotion:"reduce",offline:!process.env.EXPLORER_URL};
     await checkWithoutScripts(await browser.newPage({...options,javaScriptEnabled:false,viewport:{width:320,height:680}}));
     await checkZeroOverlap(await browser.newPage({...options,viewport:{width:360,height:800}}));
+    await checkTimes(await browser.newPage(options));
     await check(await browser.newPage(options));
   } finally {
     await browser.close();

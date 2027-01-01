@@ -331,6 +331,54 @@ td small{display:inline-block;color:var(--muted);margin-left:7px}
 .bars div+div{margin-top:12px;background:var(--gold)}
 .bars span{position:absolute;left:100%;padding-left:9px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:650}
 .rate-note,.scope{color:#b3c2da}
+/* Time sensitivity and the matched evening profile */
+.clock-panel,#evening-profile{--first:#11429c;--second:#9e5700;--surface:white;--axis:#455872;--rule:#d5dfed;max-width:826px;background:var(--surface);padding:24px;border:1px solid var(--rule);border-radius:14px;margin:22px 0;break-inside:avoid}
+.clock-panel{--first:var(--gold);--second:#9abfff;--surface:#0e2342;--axis:#ceddf2;--rule:#364f70}
+.time-heading,.time-key,.time-key>span{display:flex;align-items:center}
+.time-heading,.time-key{gap:10px 20px;flex-wrap:wrap}
+.time-heading{justify-content:space-between;margin-bottom:14px}
+.time-heading strong,.time-heading label{font-size:clamp(17px,2.4vw,22px);font-weight:750;letter-spacing:-.025em}
+.time-heading .segments{min-height:42px}
+.time-heading .segments button{min-width:58px;padding:0 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.time-key{font-size:14px;font-weight:690;margin:10px 0}
+.time-key>span{gap:7px}
+.time-key i{display:block;width:21px;border-top:3px solid var(--first)}
+.time-key>span+span i{border-top:3px dashed var(--second)}
+.time-unit,.time-foot{color:var(--axis);font-size:14px}
+.time-foot{margin-top:12px}
+.time-plot{position:relative;width:100%;margin:14px 0 6px;min-height:192px}
+.time-plot svg{display:block;width:100%;height:auto;stroke:none;overflow:visible;font:600 12px "DM Sans",sans-serif}
+.time-plot .guide{stroke:var(--rule);stroke-width:1}
+.time-plot text{fill:var(--axis);letter-spacing:0}
+.time-plot .unit{font-size:12px;font-weight:700}
+.time-plot .band{fill:#286cdd12}
+.time-plot .cursor{stroke:white;stroke-width:1.5}
+.time-plot .divider{stroke:#697d9c;stroke-dasharray:2 4;stroke-width:1.2}
+.time-plot .first{stroke:var(--first);stroke-width:3}
+.time-plot .second{stroke:var(--second);stroke-width:2.5;stroke-dasharray:6 5}
+.time-plot .dot{fill:var(--surface);stroke-width:2.5;stroke-dasharray:none}
+.time-readout{display:grid;grid-template-columns:1.24fr 1fr 1fr;border-top:1px solid var(--rule);gap:8px;color:var(--axis);padding-top:14px;font-size:14px;font-weight:560;line-height:1.4}
+.time-readout b{display:block;font-size:clamp(19px,2.65vw,25px);font-weight:760;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.clock-panel .time-readout b{color:white}
+.time-readout div:nth-child(2) b{color:var(--first)}
+.time-readout div:nth-child(3) b{color:var(--second)}
+#clock-target{display:block;width:calc(100% - 22px);margin:0 0 4px 18px;height:36px;cursor:pointer;accent-color:var(--first)}
+.evening-hits{position:absolute;inset:22px 12px 28px 26px;display:flex}
+.evening-hits button{display:block;flex:1 1 0;border-radius:4px}
+.evening-hits button:hover{background:#11429c0e}
+.evening-hits button:focus-visible{outline:2px solid #194caa;outline-offset:-1px}
+@media(max-width:620px){
+  .clock-panel,#evening-profile{padding:14px 12px}
+  .time-key{font-size:13px;gap:7px 12px}
+  .time-heading .segments{width:100%}
+  .time-heading .segments button{min-width:0;padding-inline:4px;font-size:13px}
+  .time-unit,.time-foot,.time-readout{font-size:13px}
+  .time-readout{grid-template-columns:1.25fr 1fr 1fr}
+  .time-readout b{font-size:17px}
+  #evening-readout{grid-template-columns:1fr 1fr}
+  #evening-readout>div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+  .time-plot svg{font-size:11px}
+}
 .conditional{margin-top:20px;border-top:1px solid #334259}
 .conditional p{color:#dce5f2;max-width:830px}
 .conditional a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}

@@ -67,6 +67,32 @@ To reproduce from the [group counts](outputs/visibility_by_city_fixture_phase.cs
 
 **What changes below rank ten?** Before kickoff, scanning the full lists added 85 mismatches and resolved 34 others, taking the count from 50 to 101. After kickoff, all 100 top-ten mismatches had the label in Turkey's first ten only. **In 56 of those pairs the city list also carried the label further down.** Scanning the full lists resolved those 56 and added just 9, taking the count from 100 to 53. [Paired observations](outputs/paired_windows.csv) · [Counts by depth](outputs/visibility_by_depth_phase.csv)
 
+### How can both rates move in opposite directions?
+
+Across **all 21 games**, the label was much more likely to appear in at least one top ten after kickoff. Among those appearances, a smaller share were mismatches. The first change outweighed the second in the sample.
+
+| Original weights throughout | Before | From kickoff | Contribution to the change, points | 95% interval for contribution |
+|---|---:|---:|---:|---:|
+| In either top ten, V | 18.51% | 77.11% | +7.91 | +3.57 to +15.16 |
+| Mismatch given visibility, Q | 18.22% | 8.77% | −4.52 | −12.04 to +1.35 |
+| All pairs, D = V × Q | 3.37% | 6.77% | **+3.39** | −0.77 to +8.06 |
+
+<details>
+<summary>Recreate the two contributions</summary>
+
+For each phase, compute V and D with the same weights as the primary result. Average the valid bins within each city, then the cities within each game, then the games. Set Q = D / V **after** that averaging. This retains cities with no visible label. Q differs from both the pooled proportions above and the averages over 119 groups. The mix of visible records can change.
+
+One way to get from the earlier product to the later one is to change V first and Q second. Reversing the order allocates their interaction differently. I averaged the two orders, using unrounded rates.
+
+- Visibility's contribution is the change in V times the average of the two Q values.
+- The conditional contribution is the change in Q times the average of the two V values.
+
+This exploratory identity gives two parts of one estimate. It does not identify causes. I recalculated both parts in the same 10,000 paired game resamples used for the original interval. Together the parts recover the original change in every draw. The endpoints of their separate intervals do not add.
+
+[Inputs](outputs/visibility_by_city_fixture_phase.csv) · [Parts](outputs/visibility_parts.csv) · [Code](analysis/audit_visibility_parts.py) · [Tests](analysis/test_visibility_parts.py)
+
+</details>
+
 ### Where were the 56?
 
 <details>
@@ -467,6 +493,30 @@ Five comparison dates recur. I kept games connected by a shared comparison date 
 
 </details>
 
+### When did the gap widen?
+
+The two evenings started at different levels. Was the match-night gap already widening faster before kickoff? I split each phase into two 90-minute blocks and compared the two evenings at the same times. All four blocks retain the **same 20 games and 32 date pairs**.
+
+| Minutes relative to kickoff | Match night | A week apart | Match minus comparison | Change from preceding block (95% interval) |
+|---|---:|---:|---:|---:|
+| −180 to −90 | 21.02 | 25.67 | −4.65 | — |
+| −90 to 0 | 20.03 | 28.34 | −8.30 | −3.65 (−13.41 to +5.42) |
+| 0 to +90 | 37.22 | 29.37 | +7.85 | +16.16 (+5.15 to +26.51) |
+| +90 to +180 | 70.68 | 36.92 | +33.76 | +25.91 (+14.08 to +39.01) |
+
+Entries are percentage points. The first two columns of numbers show İstanbul minus the other cities in the share of national top-ten topics missed locally. The change between the two **pre-kickoff** blocks allows both a fall and a rise. This cannot establish parallel trends. The largest separation came 90–180 minutes after kickoff. The exact onset and cause remain unknown.
+
+<details>
+<summary>Weights, missing half hours and uncertainty</summary>
+
+This [exploratory plan](https://github.com/selimergincan/dsa210-course-project/blob/435dd9c975e841074c9b8d5e8dace94ac9918ffe/analysis/clock_plan.md) followed the original findings. I kept the same common cities in each paired bin as in the three-hour calculation. Each 90-minute block needed two of its three bins. I averaged bins within each block, then comparisons within games, then games equally. Each consecutive change compares unrounded differences within the same games. I reused the 15-group bootstrap above. These intervals are descriptive and unadjusted for multiple comparisons.
+
+The additional [half-hour plot](https://selimergincan.github.io/dsa210-course-project/#city-evenings) was suggested during review. It uses available date pairs in each half hour, with equal weights for games. Individual points cover 18–20 games and 28–32 date pairs. No gaps are imputed. Averaging the plotted points would change the weights. Use the block table above to compare the same games.
+
+[Four blocks](outputs/city_blocks.csv) · [Twelve half hours](outputs/city_half_hours.csv) · [Code](analysis/audit_city_blocks.py) · [Tests](analysis/test_city_blocks.py)
+
+</details>
+
 ### What if the top tens shared nothing?
 
 **The national topics often appeared further down İstanbul’s list.** On 15 April at 23:16 in İstanbul and 23:17:34 nationally, the two top tens shared no name. Of Türkiye’s ten topics, nine appeared below rank ten in İstanbul. The match label ranked 2nd nationally and 49th locally. Only one of İstanbul’s top ten appeared anywhere in the 48 national entries.
@@ -513,6 +563,35 @@ The [per-pair export](outputs/timing_brackets.csv) joins to [paired windows](out
 
 </details>
 
+### What if we move the sampling time?
+
+The original midpoint gives a larger change than most other sampling times. Keeping the same city slots, **every common time gave a positive estimate, from +1.49 to +3.41 points**. That range measures sensitivity to a clock rule. The primary 95% interval still includes zero.
+
+[Try the clock](https://selimergincan.github.io/dsa210-course-project/#clock-check) · [Exploratory plan saved before this sweep](https://github.com/selimergincan/dsa210-course-project/blob/435dd9c975e841074c9b8d5e8dace94ac9918ffe/analysis/clock_plan.md) · [All 1,800 targets](outputs/clock_sweep.csv)
+
+| Target within every half hour | Same 2,903 slots, points | Reapply coverage, points | Pairs after reapplying coverage |
+|---|---:|---:|---:|
+| 05:00 | +1.49 | +1.38 | 2,795 |
+| 15:00, original | +3.39 | +3.39 | 2,903 |
+| 25:00 | +1.61 | +1.16 | 2,779 |
+
+Both clocks use one national observation shared across cities. Each local observation must be nearest to that national observation in the same half hour, at most ten minutes away. The first rule keeps all originally valid cities in each half hour. The second allows the set to change and reapplies the original minimum of four bins per phase and eight cities per game. All 21 games remained eligible with 244 to 252 game–city combinations. With changing coverage estimates ranged from +0.67 to +3.44 points.
+
+<details>
+<summary>How the sweep works and why the estimate can still turn negative</summary>
+
+The [snapshot ledger](outputs/clock_snapshots.csv) gives the time in seconds from the bin's start, the returned length and the first rank of the label, blank if absent. The raw run reads 9,750 records. The [offline code](analysis/audit_clock.py) reconstructs the original timestamps and top-ten classifications, including exclusions, for all 3,024 slots. It checks the midpoint against the original rates.
+
+For each target from 0 to 1,799 seconds, use the nearest eligible national time, breaking ties earlier. For the fixed slots, national times must have a valid nearest match for **every** originally included city. For changing coverage, select the national time first, then check eligibility. Ordered times *a* and *b* switch at the first integer strictly above (*a* + *b*) / 2. The code updates the affected games only at these switches. Most adjacent targets therefore select the same records. They are far from 1,800 independent replications.
+
+**What if we picked a different target for every bin after seeing the outcome?** Among 250 nonempty half hours, 177 allowed more than one national anchor while keeping the original city slots. In 89 of 2,903 slots the mismatch status could flip, 39 before and 50 from kickoff. A choice for one city can constrain the others.
+
+Within each half hour I scored every feasible shared anchor at the original weights. A mismatch contributes 100 / (21 × 12 × valid bins for that game, city and phase) points, negative before kickoff and positive afterwards. Summing the smallest contribution from each half hour gives **−1.10 points**. Summing the largest gives **+4.86**. These extremes deliberately use outcomes to choose records. They bound this fixed-slot exercise only. Neither is an alternative estimate of the primary result.
+
+[Choices and signed contributions](outputs/clock_bins.csv) · [Tests](analysis/test_clock.py)
+
+</details>
+
 ## Moving the rank cutoff
 
 We added a [cutoff profile](outputs/cutoff_profile.csv) after examining the full-list and city results. At each rank from 1 through 33, both lists stop at that rank. All 2,903 pairs remain eligible. For each city we average the 21 within-match changes, then average the included cities. This gives the same weights as averaging cities first because all cities qualified in every match. The browser computes these curves from ranks and checks them against the Python export in the test suite.
@@ -521,7 +600,7 @@ Across all cities, changes ranged from +1.83 points at rank 15 to +7.08 at rank 
 
 ## Rebuild
 
-**Offline.** The [short commands](README.md#reproduce) use Python’s standard library. The [runner](analysis/reproduce.py) checks four saved fingerprints and reproduces 19 outputs from the published tables and [ranks](docs/data.js). The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions. It links the 100 headline pairs to times and ranks. Checking the ranks against the original lists requires the full run.
+**Offline.** The [short commands](README.md#reproduce) use Python’s standard library. The [runner](analysis/reproduce.py) checks four saved fingerprints and reproduces 25 outputs from the published tables and [ranks](docs/data.js). The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions. It links the 100 headline pairs to times and ranks. Checking the ranks against the original lists requires the full run.
 
 **Full verification.** From the repository root, use Python 3.13 and Node.js. The downloader checks each archive against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page or HTTP 429, use the offline checks and consult [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Skip the first command if all 78 archives are already in `data/raw/`.
 
@@ -558,6 +637,10 @@ python analysis/audit_followup.py
 python analysis/audit_evenings.py
 python analysis/audit_city_evenings.py
 python analysis/audit_zero_overlap.py
+python analysis/audit_clock.py
+python analysis/audit_city_blocks.py
+python analysis/audit_visibility_parts.py
+python analysis/build_clock_data.py
 python analysis/audit_recovery.py
 python analysis/audit_fixture_names.py
 python analysis/audit_pilot_labels.py
@@ -570,7 +653,7 @@ python analysis/audit_pilot_labels.py
 
 To refresh the contextual basketball calendar, run `python analysis/check_euroleague_calendar.py` with an internet connection. The source-timing script rechecks selected records with the alternative labels. It does not re-fetch news articles.
 
-The [explorer export](analysis/build_explorer_data.py) reads ranks from the paired archive timestamps and checks the outcomes and weighted rates against the analysis CSVs. The optional [browser checks](analysis/check_explorer.cjs) use Node.js, Playwright and Chrome. With Chrome installed, run `npm install --no-save --package-lock=false playwright@1.62.1` once if Playwright is missing, then `node analysis/check_explorer.cjs` from the project root. Append `--preview` to regenerate the six GitHub screenshots, `--names-preview` for the naming and next-interval graphics or `--rank-preview` for the rank-11 comparison alone. Set `BROWSER_CHANNEL=msedge` to use Edge instead. To test the [published site](https://selimergincan.github.io/dsa210-course-project/) instead of the offline copy, set the environment variable `EXPLORER_URL` to `https://selimergincan.github.io/dsa210-course-project/` before running the same check. It also checks for HTTP errors and assets requested outside the project directory. [Artwork and font credits](docs/assets/credits.md)
+The [explorer export](analysis/build_explorer_data.py) reads ranks from the paired archive timestamps and checks the outcomes and weighted rates against the analysis CSVs. The optional [browser checks](analysis/check_explorer.cjs) use Node.js, Playwright and Chrome. With Chrome installed, run `npm install --no-save --package-lock=false playwright@1.62.1` once if Playwright is missing, then `node analysis/check_explorer.cjs` from the project root. Append `--preview` to regenerate the seven GitHub screenshots, `--evening-preview` for the evening profile, `--names-preview` for the naming and next-interval graphics or `--rank-preview` for the rank-11 comparison alone. Set `BROWSER_CHANNEL=msedge` to use Edge instead. To test the [published site](https://selimergincan.github.io/dsa210-course-project/) instead of the offline copy, set the environment variable `EXPLORER_URL` to `https://selimergincan.github.io/dsa210-course-project/` before running the same check. It also checks for HTTP errors and assets requested outside the project directory. [Artwork and font credits](docs/assets/credits.md)
 
 </details>
 
@@ -590,8 +673,8 @@ Here every city contributed six pairs per phase. The game therefore went from 2/
 
 </details>
 
-The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
+The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The tests also check all 1,800 time targets in both series, the 12 half hours and the four 90-minute blocks against the CSVs. The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
 
-**Verification on 1 January 2027.** All 112 main tests and 15 extension tests passed. The four design fingerprints matched. The main runner verified 78 previously downloaded archives and regenerated 58 files, including the evening comparisons and the checks on top tens with no overlap. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
+**Verification on 1 January 2027.** All 124 main tests and 15 extension tests passed. The four design fingerprints matched. The main runner verified 78 previously downloaded archives and regenerated 65 files, including the sampling sweep, visibility contributions and both evening profiles. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
 
 The [league extension](extension/README.md#reproduce) also matched the 199 TFF fixtures and the archived national and city ranks. Use the 1,745 rows of [rank flags](extension/neighbours.csv) and the city timestamps to reproduce the [two post hoc checks](extension/context.csv) offline. The full run verifies the flags against the names on the lists. A fresh download of one archive returned HTTP 429 during this check.

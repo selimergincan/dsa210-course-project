@@ -772,6 +772,128 @@
   $("club-next").addEventListener("click",()=>{clubNext=true;renderClubs();});
 
   const staticCopy = all("[data-tr]").map(el=>[el,el.textContent,el.dataset.tr]);
+  // Coordinates use the actual container width, so labels stay readable on a phone.
+  const clockData = window.MATCH_CLOCK;
+  let longBlocks = false, selectedHalf = 11;
+  const countLocal = n => n.toLocaleString(t("en-GB","tr-TR"));
+  const timeLabel = (x,y,value,anchor="middle",style="") =>
+    '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+style+'">'+value+'</text>';
+  const timeLine = (x,y,x2,y2,style="") =>
+    '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" class="'+style+'"/>';
+
+  function timeAxes(width,max) {
+    const left=26, right=width-12, top=24, bottom=width<490 ? 162 : 200;
+    const x = r => left + (right-left)*r, y = v => bottom - (bottom-top)*v/max;
+    let grid="";
+    for (let i=0;i<=4;i++) {
+      const v=i*max/4;
+      grid+=timeLine(left,y(v),right,y(v),"guide")+timeLabel(left-8,y(v)+4,v,"end");
+    }
+    const svg = inner => '<svg width="'+width+'" height="'+(bottom+30)+'" viewBox="0 0 '+width+' '+(bottom+30)+
+      '" aria-hidden="true">'+grid+inner+'</svg>';
+    return {x,y,svg,bottom,top};
+  }
+
+  function drawClock() {
+    const plot=$("clock-plot"), input=$("clock-target"), tick=+input.value;
+    if (!clockData || !plot.clientWidth) return;
+    const {x,y,svg,bottom,top}=timeAxes(plot.clientWidth,4);
+    const rows=clockData.steps;
+    const d=rows.findLast(r=>r[0]<=tick);
+    const cx=x(tick/1800);
+    const stamp=[Math.floor(tick/60),tick%60].map(n=>String(n).padStart(2,"0")).join(":");
+    const stepLine=(j,cls)=>{
+      let path="M"+x(0)+" "+y(rows[0][j]);
+      for (let i=1;i<rows.length;i++) {
+        if (rows[i][j]!==rows[i-1][j]) path+="H"+x(rows[i][0]/1800)+"V"+y(rows[i][j]);
+      }
+      return '<path class="'+cls+'" d="'+path+'H'+x(1)+'"/>';
+    };
+    let labels=timeLabel(x(0),13,t("Change in percentage points","Değişim, yüzde puanı"),"start","unit");
+    for(let m=0;m<=30;m+=5) labels+=timeLabel(x(m/30),bottom+20,m);
+    const point=(v,cls)=>'<circle class="dot '+cls+'" cx="'+cx+'" cy="'+y(v)+'" r="4.5"/>';
+    plot.innerHTML=svg(labels+stepLine(6,"second")+stepLine(3,"first")+
+      timeLine(cx,top,cx,bottom,"cursor")+point(d[6],"second")+point(d[3],"first"));
+    const pairCount=countLocal(d[7]+d[8]);
+    const fixed=signed(d[3]), free=signed(d[6]);
+    $("clock-readout").innerHTML='<div><b>'+stamp+'</b>'+t("min : sec","dk : sn")+'</div>'+
+      '<div><b>'+fixed+'</b>'+t("Same slots","Aynı aralıklar")+'</div>'+
+      '<div><b>'+free+'</b>'+pairCount+t(" eligible pairs"," geçerli çift")+'</div>';
+    input.setAttribute("aria-valuetext",stamp+t(" into the bin. Same slots ",". Aynı aralıklar ")+fixed+
+      t(" points. Reselected "," puan. Yeniden seçilenler ")+free+t(" points."," puan."));
+    all("#clock-presets button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.second===tick));
+  }
+
+  function drawEvening() {
+    const plot=$("evening-plot"),w=plot.clientWidth;
+    if (!clockData || !w) return;
+    const rows=longBlocks ? clockData.blocks : clockData.halves;
+    const n=rows.length, span=360/n, i=Math.floor(selectedHalf*n/12);
+    const {x,y,svg,bottom}=timeAxes(w,80);
+    const center=j=>x((j+.5)/n);
+    const series=(key,cls)=>{
+      const path=rows.map((r,k)=>center(k)+","+y(r[key])).join(" ");
+      return '<polyline class="'+cls+'" points="'+path+'"/>'+rows.map((r,k)=>
+        '<circle class="dot '+cls+'" cx="'+center(k)+'" cy="'+y(r[key])+'" r="'+(i===k?5:3.4)+'"/>').join("");
+    };
+    const signedMin=v=>v===0 ? "0" : (v>0 ? "+" : "−")+Math.abs(v);
+    const period=k=>signedMin(k*span-180)+" → "+signedMin((k+1)*span-180);
+    let grid=timeLine(x(.5),20,x(.5),bottom,"divider")+
+      timeLabel(x(.5),13,t("Kickoff","Başlama"),"middle","unit");
+    const stride=longBlocks ? 1 : (w<380?3:2);
+    for (let j=0;j<=n;j+=stride) {
+      grid+=timeLabel(x(j/n),bottom+21,signedMin(j*span-180),j===n ? "end" : j===0 ? "start" : "middle");
+    }
+    const shade='<rect class="band" x="'+x(i/n)+'" y="23" width="'+(x(1)-x(0))/n+'" height="'+(bottom-22)+'"/>';
+    // Keep the same buttons and focus when navigating across the chart with arrow keys.
+    if (plot.querySelectorAll("button").length!==n) {
+      plot.innerHTML='<div class="evening-lines"></div><div class="evening-hits">'+
+        rows.map(()=>'<button type="button"></button>').join("")+'</div>';
+    }
+    plot.firstElementChild.innerHTML=svg(shade+grid+series("other","second")+series("match","first"));
+    const buttons=all("#evening-plot button");
+    buttons.forEach((button,j)=>{
+      const row=rows[j];
+      const describe=period(j)+t(" min. Match night "," dk. Maç akşamı ")+number(row.match)+
+        t(", comparison ",", karşılaştırma ")+number(row.other)+t(" points. "," puan. ")+
+        row.games+t(" matches, "," maç, ")+row.pairs+t(" date pairs."," tarih çifti.");
+      button.setAttribute("aria-label",describe);
+      button.setAttribute("aria-pressed",j===i);
+      button.tabIndex=j===i?0:-1;
+      button.onclick=()=>{selectedHalf=j*12/n;drawEvening();};
+    });
+    const row=rows[i];
+    $("evening-readout").innerHTML='<div><b>'+period(i)+t(" min"," dk")+'</b>'+
+      row.games+t(" games · "," maç · ")+row.pairs+t(" date pairs"," tarih çifti")+'</div>'+
+      '<div><b>'+number(row.match)+'</b>'+t("Match night","Maç akşamı")+'</div>'+
+      '<div><b>'+number(row.other)+'</b>'+t("A week apart","Diğer akşam")+'</div>';
+    $("evening-note").textContent=t("Minutes from kickoff. ","Başlama saatine göre dakika. ")+(longBlocks?
+      t("Each block covers the same 20 games and 32 date pairs. Select a block to compare.",
+        "Her bölüm aynı 20 maçı ve 32 tarih çiftini kapsıyor. Karşılaştırmak için bir bölüm seç."):
+      t("Select a half hour to compare. Coverage varies from 18 to 20 games.",
+        "Karşılaştırmak için bir yarım saat seç. Aralığa göre 18 ile 20 maç arasında veri var."));
+    all("#evening-length button").forEach((b,k)=>b.setAttribute("aria-pressed",k===+longBlocks));
+  }
+
+  if (clockData) {
+    document.querySelector(".clock-panel").hidden=$("evening-profile").hidden=false;
+    $("clock-target").oninput=drawClock;
+    all("#clock-presets button").forEach(b=>b.onclick=()=>{
+      $("clock-target").value=b.dataset.second;
+      drawClock();
+    });
+    all("#evening-length button").forEach((b,k)=>b.onclick=()=>{longBlocks=!!k;drawEvening();});
+    $("evening-plot").onkeydown=e=>{
+      const buttons=all("#evening-plot button"),j=buttons.indexOf(e.target);
+      const k={ArrowLeft:j-1,ArrowRight:j+1,Home:0,End:buttons.length-1}[e.key];
+      if (j<0 || k===undefined) return;
+      e.preventDefault();
+      if(buttons[k]) {buttons[k].click(); buttons[k].focus({preventScroll:true});}
+    };
+    new ResizeObserver(drawClock).observe($("clock-plot"));
+    new ResizeObserver(drawEvening).observe($("evening-plot"));
+  }
+
   function language(tr) {
     turkish = tr;
     document.documentElement.lang = t("en","tr");
@@ -791,6 +913,8 @@
     renderIntervals();
     renderCities();
     renderMethod();
+    drawClock();
+    drawEvening();
   }
 
   const sections = all("main>section"), menu = document.querySelector(".menu");
@@ -871,14 +995,14 @@
   setupChart();
   language(false);
   document.body.classList.remove("static-view");
-  function openCitySection() {
-    if (location.hash === "#city-evenings" || location.hash === "#city-zero") {
+  function openCheck() {
+    if (["#city-evenings","#city-zero","#clock-check","#visibility"].includes(location.hash)) {
       const section = $(location.hash.slice(1));
       section.open = true;
       section.scrollIntoView({block:"start"});
     }
   }
-  window.addEventListener("hashchange", openCitySection);
-  openCitySection();
+  window.addEventListener("hashchange", openCheck);
+  openCheck();
   trackSection();
 })();

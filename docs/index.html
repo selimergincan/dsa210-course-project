@@ -12,6 +12,7 @@
   <script defer src="intervals.js"></script>
   <script defer src="timing.js"></script>
   <script defer src="names.js"></script>
+  <script defer src="clock.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body class="static-view">
@@ -270,9 +271,34 @@
           <div id="intervals"></div>
           <p class="interval-note" id="contrast"></p>
         </details>
-        <details class="conditional">
+        <details class="conditional" id="clock-check">
+          <summary><span data-tr="Her yarım saatte başka bir an seçsek sonuç değişir mi?">What if we sampled earlier or later in every half hour?</span><svg><use href="#plus"/></svg></summary>
+          <p data-tr="Her yarım saatin ortasına en yakın Türkiye kaydını, sonra ona en yakın şehir kayıtlarını seçtim. Hedefi kaydırarak aynı kuralı 21 maçta birden dene. Sınır yine 10 dakika.">I chose the national snapshot nearest the middle of each half hour, then the nearest local snapshots. Move that target for all 21 matches at once. The ten-minute limit still applies.</p>
+          <div class="clock-panel" hidden>
+            <div class="time-heading">
+              <label for="clock-target" data-tr="Her yarım saatteki hedef an">Time into each half hour</label>
+              <div class="segments" id="clock-presets">
+                <button data-second="300">05:00</button>
+                <button data-second="900" data-tr="15:00 · İlk ayar">15:00 · Original</button>
+                <button data-second="1500">25:00</button>
+              </div>
+            </div>
+            <div class="time-key">
+              <span><i></i><span data-tr="Aynı 2.903 aralık">Same 2,903 slots</span></span>
+              <span><i></i><span data-tr="Yeniden seçilenler">Reselected slots</span></span>
+            </div>
+            <div id="clock-plot" class="time-plot" aria-hidden="true"></div>
+            <input type="range" min="0" max="1799" step="1" value="900" id="clock-target" aria-describedby="clock-caption">
+            <div id="clock-readout" class="time-readout" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <p id="clock-caption" class="interval-note" data-tr="İlk 10’daki uyuşmazlığın başlama öncesinden sonrasına değişimi, yüzde puanı. Aynı şehir ve aralıkları koruyunca 1.800 hedefte sonuç +1,49 ile +3,41 arasında. Uygunluk kurallarını baştan uygularsak +0,67 ile +3,44 arasında. Bunlar kayıt seçimine bağlı farklar. Ana sonucun yönü hâlâ belirsiz.">Change in top-ten mismatches from before to after kickoff, in percentage points. Keeping the same city slots gave +1.49 to +3.41 across 1,800 targets. Reapplying the coverage rules gave +0.67 to +3.44. These ranges describe timing choices. The direction of the primary result remains uncertain.</p>
+          <p><a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#what-if-we-move-the-sampling-time" data-tr="Kayıt seçimi ve en uç iki senaryo">How records were chosen and what the extremes mean</a></p>
+        </details>
+        <details class="conditional" id="visibility">
           <summary><span data-tr="Etiketin göründüğü çiftlerde uyuşmazlık neden azaldı?">Why did disagreement fall among pairs with a visible label?</span><svg><use href="#plus"/></svg></summary>
           <p data-tr="Maçtan önce çiftlerin 271’inde etiket ilk 10 listelerinden en az birinde görünüyordu. Başlama saatinden sonra bu sayı 1.122’ye çıktı. Uyuşmazlık sayısı 50’den 100’e yükselirken görünür çiftlerdeki payı %18,5’ten %8,9’a düştü. Bu ham sayımın paydasında, iki listede de etiketin görünmediği aralıklar yer almıyor. Ana hesap tüm geçerli aralıkları kullanıyor ve şehirlerle maçlara eşit ağırlık veriyor.">The number of pairs with the label in at least one top ten grew from 271 to 1,122. Mismatches doubled from 50 to 100, but their share of those visible pairs fell from 18.5% to 8.9%. This pooled count excludes pairs where both lists lacked the label. The main analysis includes all valid pairs and weights cities and matches equally.</p>
+          <p id="weighted-split" data-tr="21 maçın tümüne ana analizdeki ağırlıkları verirsek, etiketin daha sık görünmesi değişime +7,91 puan, göründüğü zaman listelerin daha sık uyuşması −4,52 puan katıyor. Toplam +3,39 puan. Bu, aynı hesabın iki parçası.">With the original weights across all 21 games, more frequent visibility contributes +7.91 points. Less disagreement when visible contributes −4.52. Together they give the original +3.39 points. This is an arithmetic breakdown.</p>
+          <p><a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#how-can-both-rates-move-in-opposite-directions" data-tr="İki parçanın hesabı ve belirsizliği">How the two parts add up and how uncertain they are</a></p>
           <p><a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#same-matches-and-cities-different-denominators" data-tr="Aynı 119 maç–şehir grubunda yalnızca paydayı değiştirince ne oluyor?">What happens if we change only the denominator in the same 119 match–city groups?</a></p>
         </details>
       </div>
@@ -360,6 +386,25 @@
           </tbody>
         </table>
         <p data-tr="Maç akşamlarında fark ortalama 26,80 puan daha fazla açıldı (%95 aralık +13,72 ile +39,84). Maç etiketini çıkarınca sonuç +26,93 puandı. 27 karşılaştırma tarihinin 10’unda başka Süper Lig maçları oynandı. Bu keşifsel karşılaştırma farkın nedenini göstermez.">The gap widened by an extra 26.80 points on match nights (95% interval +13.72 to +39.84). Removing the match label gave +26.93 points. Other Süper Lig matches took place on 10 of the 27 comparison dates. This exploratory check cannot tell us why the gap widened.</p>
+        <figure id="evening-profile" hidden>
+          <figcaption class="time-heading">
+            <strong data-tr="Fark ne zaman açıldı?">When did the gap widen?</strong>
+            <div class="segments" id="evening-length">
+              <button data-tr="30 dakika" aria-pressed="true">30 min</button>
+              <button data-tr="90 dakika" aria-pressed="false">90 min</button>
+            </div>
+          </figcaption>
+          <div class="time-key">
+            <span><i></i><span data-tr="Maç akşamı">Match night</span></span>
+            <span><i></i><span data-tr="Bir hafta önce veya sonra">A week apart</span></span>
+          </div>
+          <div class="time-unit" data-tr="Ulusal ilk 10’dan şehrin ilk 10’una giremeyenlerin payı · İstanbul eksi diğer şehirler, yüzde puanı">Share of national top-ten topics missed locally · İstanbul minus other cities, percentage points</div>
+          <div id="evening-plot" class="time-plot"></div>
+          <div id="evening-readout" class="time-readout" aria-live="polite" aria-atomic="true"></div>
+          <div class="time-foot" id="evening-note"></div>
+        </figure>
+        <p data-tr="Başlama saatini izleyen ilk yarım saatte iki akşamın farkları birbirine yakındı. Ayrışma ilerleyen saatlerde belirginleşti. 20 maçı sabit tutan 90 dakikalık karşılaştırmada, maçtan hemen önce benzer bir açılma saptayamadım.">The gaps were close in the first half hour from kickoff and further apart later. In the 90-minute comparison using the same 20 games, I found no clear widening in the lead-up to kickoff.</p>
+        <p><a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#when-did-the-gap-widen" data-tr="Maç öncesi kontrolünü ve belirsizlik aralıklarını incele">Check the lead-up to kickoff and the intervals</a></p>
         <p><a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#did-the-city-gap-widen-more-on-match-evenings" data-tr="Eşleşmeleri ve diğer lig maçlarını çıkarınca ne olduğunu incele">See the paired dates and what happens without other league games</a></p>
       </details>
       <details class="wrap city-context" id="city-zero">
