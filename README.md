@@ -14,9 +14,9 @@ Selim Ergincan · DSA 210 · Sabancı University · January–June 2023
 
 **What happened next?** In the next half hour the label made the city’s top ten in **6 of 40** eligible İstanbul cases and **36 of 45** elsewhere. This [exploratory follow-up](EVIDENCE.md#what-happened-in-the-next-half-hour) uses 85 pairs. Fourteen misses fell in the last interval and one lacked a valid next pair.
 
-**Did İstanbul also stand out without Fenerbahçe?** Of [151 other league matches](#when-fenerbahçe-sits-out), 33 allowed a comparison **between cities in the three hours from kickoff**. When a match hashtag made Türkiye’s top ten, it missed the local top ten more often in İstanbul than elsewhere. [Neighbouring topics showed a similar gap](extension/README.md#was-the-gap-specific-to-match-hashtags). The before-and-after estimate above applies only to the 21 Fenerbahçe matches.
+**Did İstanbul also stand out without Fenerbahçe?** Of [151 other league matches](#when-fenerbahçe-sits-out), 33 allowed a comparison **between cities in the three hours from kickoff**. When a match hashtag made Türkiye’s top ten, it missed the local top ten more often in İstanbul than elsewhere. [Neighbouring topics showed a similar gap](extension/README.md#was-the-gap-specific-to-match-hashtags). The +3.39 estimate applies only to the 21 Fenerbahçe matches.
 
-[Next half hour](#one-snapshot-two-cities) · [City check](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
+[Next half hour](#one-snapshot-two-cities) · [City check and other evenings](#city-check) · [Explorer](#explorer) · [Türkçe](PROJE_PROTOKOLU.md) · [Methods and evidence](EVIDENCE.md)
 
 ![At 21:10 Türkiye ranked #FBvANK fourth. About two minutes earlier İstanbul ranked it eleventh. The top-ten mismatch rate rose in İstanbul and fell across the 12 cities on average.](outputs/matchday.png)
 
@@ -36,8 +36,8 @@ Could different games explain the gap? I compared **11 national snapshots** wher
 
 I built one hashtag per game from dated club codes. Of **151 other Süper Lig matches**, 42 had a national hit in the three hours from kickoff, 34 reached the national top ten and 33 had enough paired city observations. I compared İstanbul with other cities at the same national snapshot, then averaged snapshots within games and gave games equal weight.
 
-- **At the time** the label missed İstanbul’s top ten in 47.98% of these opportunities versus 12.25% elsewhere. The **35.73-point gap** split almost evenly between lower ranks and absences. It was 35.44 points in the 24 games with independent evidence for the exact hashtag.
-- **One half hour later**, 28 games contributed eligible pairs. The hashtag entered the local top ten in **12/51** İstanbul cases (23.53%) and **81/155** elsewhere (52.26%), a **28.73-point gap**. Requiring both sides to miss at the same start leaves 23 of 51 İstanbul cases. Giving each of the 15 remaining games equal weight yields 56.67% and 59.96%, a **3.29-point gap**. Under that same rule the original seven games gave 28.57% and 86.05%. [Compare the denominators](extension/README.md#why-the-next-half-hour-depends-on-the-denominator)
+- **At the time**, the label missed İstanbul’s top ten in 47.98% of these opportunities versus 12.25% elsewhere. The **35.73-point gap** (95% bootstrap interval +21.35 to +50.93) split almost evenly between lower ranks and absences. It was 35.44 points in the 24 games with independent evidence for the exact hashtag.
+- **One half hour later**, İstanbul’s entry rate was 28.73 points lower across all eligible pairs. Counting only shared misses and weighting games equally put the gap at 3.29 points lower. Those 15 games leave room for a large difference in either direction. [Compare the counts, weights and intervals](extension/README.md#why-the-next-half-hour-depends-on-the-denominator)
 
 **Was the 35.73-point miss gap specific to match hashtags?** Nearby topics in Türkiye’s top ten showed a 30.30-point gap on the same lists. The extra 5.43 points for the hashtag had a 95% bootstrap interval of −4.54 to +16.24. With all other top-ten topics as the benchmark, the difference changed sign to −3.08 points (−13.04 to +8.17). Both intervals include zero. We cannot tell whether the match hashtags stand out from other topics. [Compare neighbouring ranks and collection times](extension/README.md#was-the-gap-specific-to-match-hashtags)
 
@@ -114,7 +114,9 @@ The label reached at least one top ten much more often from kickoff. Among those
 
 [Where the missing neighbours ranked](EVIDENCE.md#what-else-was-below-tenth) · [Complete city tables](outputs/list_context_by_city.csv)
 
-**What about other evenings?** I removed the chosen label and counted how many of the first nine remaining distinct topics İstanbul and Türkiye shared. Comparing the same hours one week earlier or later was possible for 20 games. Overlap fell by 2.57 topics on match evenings and 0.75 on comparison evenings. The [exploratory difference of −1.82 topics](EVIDENCE.md#did-overlap-also-fall-on-other-evenings) cannot separate football from other events.
+**Did İstanbul’s gap widen more on match nights?** I measured the share of distinct topics in Türkiye’s top ten missing from each city’s top ten. For 20 Fenerbahçe games I compared the same cities at the same hours one week earlier or later. The gap between İstanbul and the other cities widened by 33.23 percentage points on match nights and 6.43 on comparison nights.
+
+The difference in changes was **+26.80 points** (95% interval +13.72 to +39.84). Even after removing the match label it was +26.93 points. This exploratory comparison cannot tell us why the lists diverged. [See all 27 comparison dates](EVIDENCE.md#did-the-city-gap-widen-more-on-match-evenings) · [Earlier check on shared names](EVIDENCE.md#did-overlap-also-fall-on-other-evenings)
 
 <details>
 <summary>Does the result depend on choosing exactly ten entries?</summary>
@@ -153,7 +155,7 @@ For 66 of the 100 post-kickoff mismatches, the national label was in the top ten
 
 ## Reproduce
 
-From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 15 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
+From the repository root, use Python 3.13 to verify four saved files, check all 3,024 time slots and rebuild 17 outputs from the included ranks and tables. These checks run offline, require no extra packages and leave the published files untouched.
 
 ```bash
 python -m unittest discover -s analysis
@@ -164,4 +166,4 @@ python extension/study.py
 
 [Full rebuild from raw records and browser tests](EVIDENCE.md#rebuild) · [30 November design](https://github.com/selimergincan/dsa210-course-project/blob/99c5e1bfc559110a94b75fe92b390a16fe410fed/PROJE_PROTOKOLU.md) · [Plan saved with the first results on 2 December](outputs/protocol_pre_analysis.md) · [File fingerprints](outputs/pre_analysis_versions.json) · [Course instructions](https://sucourse.sabanciuniv.edu/plus/pluginfile.php/917669/mod_resource/content/1/project-instructions.pdf)
 
-I selected the football case and supplied the pilot judgments. I used ChatGPT for literature searches, programming, analysis checks, writing, the web interface and the [cover illustration](docs/assets/credits.md). Claude provided a second review of the calculations and interpretation.
+I selected the football case and supplied the pilot judgments. I used ChatGPT for literature searches, programming, analysis checks, writing, the web interface and the [cover illustration](docs/assets/credits.md). Claude reviewed the calculations and interpretation and suggested comparing cities on other evenings.

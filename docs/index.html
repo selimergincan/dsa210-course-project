@@ -334,7 +334,7 @@
         <p data-tr="Maç etiketi 71 listenin 36’sında vardı. Komşular için her çiftte yalnızca ilk 10’a giremeyenleri saydım. İki komşudan biri daha aşağıda bulunduysa o çiftin puanı ½ oldu. Farkın çoğu İstanbul’dan geliyor. Bazı komşu başlıklar da futbolla ilgili olabilir.">The match label appeared in 36 of 71 lists. For each pair I averaged only the neighbours that missed the city’s top ten. Finding one of two further down scored ½. Most of the gap came from İstanbul. Some neighbours may also concern football.</p>
         <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#what-else-was-below-tenth" data-tr="71 çiftin hesabını incele">Trace the 71 pairs</a>
       </details>
-      <details class="wrap city-context">
+      <details class="wrap city-context" id="city-overlap">
         <summary><span data-tr="Maç etiketini çıkarınca gündemler ne kadar benziyor?">How similar were the lists without the match label?</span><svg><use href="#plus"/></svg></summary>
         <p data-tr="İki listeden de maç etiketini çıkardık. Kalan ilk dokuz farklı başlıktan kaç tanesi ortaktı?">We removed the match label from each list. How many of the first nine remaining distinct names did the two lists share?</p>
         <table>
@@ -347,6 +347,20 @@
         </table>
         <p data-tr="Bu düşüş başka akşamlarda da var mıydı? 20 maç için bir hafta önce veya sonra aynı saatleri karşılaştırabildim. Aynı geçerli aralıklarda ortak başlık sayısı maç akşamlarında 2,57, Fenerbahçe’nin oynamadığı akşamlarda 0,75 azaldı. 1,82 başlık farkın nedenini bu karşılaştırmayla belirleyemeyiz.">Did overlap fall on other evenings too? For 20 matches I could compare the same hours a week earlier or later. In the matched intervals, overlap fell by 2.57 topics on match nights and by 0.75 on evenings without a Fenerbahçe game. This comparison cannot explain the 1.82-topic difference.</p>
         <p><a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#did-overlap-also-fall-on-other-evenings" data-tr="Keşifsel karşılaştırma ve 42 adayın seçim kuralları">Exploratory comparison and selection of the 42 candidate evenings</a></p>
+      </details>
+      <details class="wrap city-context" id="city-evenings">
+        <summary><span data-tr="İstanbul diğer şehirlerden maç akşamlarında daha mı çok ayrıştı?">Did İstanbul’s gap widen more on match nights?</span><svg><use href="#plus"/></svg></summary>
+        <p data-tr="Türkiye’nin ilk 10’undaki başlıkların ne kadarı şehrin ilk 10’una giremedi? İstanbul’un oranından diğer şehirlerin ortalamasını çıkardım. 20 Fenerbahçe maçında aynı şehirleri bir hafta önce veya sonra aynı saatlerle eşleştirdim.">What share of Türkiye’s top ten missed each city’s top ten? I subtracted the other cities’ average from İstanbul’s rate. For 20 Fenerbahçe games I matched the same cities and hours a week earlier or later.</p>
+        <table>
+          <caption data-tr="İstanbul eksi diğer şehirler · Yüzde puanı">İstanbul minus other cities · Percentage points</caption>
+          <thead><tr><th scope="col" data-tr="Akşam">Evening</th><th scope="col" data-tr="Önceki 3 saat">3 hours before</th><th scope="col" data-tr="Sonraki 3 saat">3 hours after</th><th scope="col" data-tr="Değişim">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-tr="Maç">Match</th><td data-tr="+20,73">+20.73</td><td data-tr="+53,96">+53.96</td><td data-tr="+33,23">+33.23</td></tr>
+            <tr><th scope="row" data-tr="Bir hafta arayla">A week apart</th><td data-tr="+26,84">+26.84</td><td data-tr="+33,27">+33.27</td><td data-tr="+6,43">+6.43</td></tr>
+          </tbody>
+        </table>
+        <p data-tr="Maç akşamlarında fark ortalama 26,80 puan daha fazla açıldı (%95 aralık +13,72 ile +39,84). Maç etiketini çıkarınca sonuç +26,93 puandı. 27 karşılaştırma tarihinin 10’unda başka Süper Lig maçları oynandı. Bu keşifsel karşılaştırma farkın nedenini göstermez.">The gap widened by an extra 26.80 points on match nights (95% interval +13.72 to +39.84). Removing the match label gave +26.93 points. Other Süper Lig matches took place on 10 of the 27 comparison dates. This exploratory check cannot tell us why the gap widened.</p>
+        <p><a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#did-the-city-gap-widen-more-on-match-evenings" data-tr="Eşleşmeleri ve diğer lig maçlarını çıkarınca ne olduğunu incele">See the paired dates and what happens without other league games</a></p>
       </details>
       <div class="wrap" id="profile">
         <div class="eyebrow"><i></i><span data-tr="Ek analiz · Özgün yazım">Exploratory · Original spelling</span></div>

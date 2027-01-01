@@ -761,10 +761,10 @@
       $("club-bars").insertAdjacentHTML("beforeend","<table><caption>"+caption+"</caption>"+header+"<tbody>"+body+"</tbody></table>");
     }
     const note = clubNext
-      ? t("Without Fenerbahçe the gap was 28.73 points across all eligible pairs. The chart above uses only shared misses, dropping 28 of 51 İstanbul cases, and weights games equally. That gap was 3.29 points.",
-          "Fenerbahçe dışındaki tüm geçerli çiftlerde fark 28,73 puandı. Üstteki grafik yalnız ortak kaçırmaları alıyor. İstanbul’daki 51 gözlemin 28’i dışarıda kalıyor. Maçlara eşit ağırlık verince fark 3,29 puan oluyor.")
-      : t("In the 33 games, lower ranks account for 17.60 points of the 35.73-point gap. The other 18.13 come from absences.",
-          "33 maçtaki 35,73 puanlık farkın 17,60 puanı alt sıralardan, 18,13 puanı etiketin listede bulunmamasından geliyor.");
+      ? t("Without Fenerbahçe, İstanbul’s entry rate was 28.73 points lower across all eligible pairs. The chart keeps 23 of 51 İstanbul cases with a shared miss. Weighting the 15 games equally gives −3.29 points. The post hoc 95% bootstrap interval (−26.11 to +20.09) allows a large gap in either direction.",
+          "Fenerbahçe hariç tüm geçerli çiftlerde İstanbul’un giriş oranı 28,73 puan daha düşüktü. Grafikte İstanbul’daki 51 gözlemden yalnızca 23 ortak kaçırma kaldı. 15 maça eşit ağırlık verince fark −3,29 puan oldu. Sonradan hesaplanan %95 bootstrap aralığı (−26,11 ile +20,09) iki yönde de büyük bir fark olabileceğini gösteriyor.")
+      : t("In the 33 games, the gap was 35.73 points (95% bootstrap interval +21.35 to +50.93). Lower ranks accounted for 17.60 points and absences for 18.13.",
+          "33 maçta fark 35,73 puandı (%95 bootstrap aralığı +21,35 ile +50,93). Bunun 17,60 puanı alt sıralardan, 18,13 puanı etiketin listede bulunmamasından geldi.");
     $("club-bars").insertAdjacentHTML("beforeend","<p>"+note+"</p>");
   }
   $("club-now").addEventListener("click",()=>{clubNext=false;renderClubs();});

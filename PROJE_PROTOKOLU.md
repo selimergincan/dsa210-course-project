@@ -1,6 +1,6 @@
 # Fenerbahçe maçlarında ilk 10’un ötesi
 
-Selim Ergincan · DSA 210 · Sabancı Üniversitesi · Son analiz 30 Aralık 2026
+Selim Ergincan · DSA 210 · Sabancı Üniversitesi · Son analiz 1 Ocak 2027
 
 [Etkileşimli siteyi aç](https://selimergincan.github.io/dsa210-course-project/) · [İngilizce rapor](README.md) · [Tekrar üretim](EVIDENCE.md#rebuild) · [30 Kasım tasarımı](https://github.com/selimergincan/dsa210-course-project/blob/99c5e1bfc559110a94b75fe92b390a16fe410fed/PROJE_PROTOKOLU.md) · [2 Aralık’ta saklanan metin](outputs/protocol_pre_analysis.md) · [Dosya parmak izleri](outputs/pre_analysis_versions.json)
 
@@ -179,6 +179,15 @@ Her maçın ilk 10 değişiminden aynı maçın tam liste değişimini çıkard�
 
 **Benzer akşamlarda da ortak başlık sayısı düştü mü?** İstanbul sonucunu gördükten sonra, karşılaştırma akşamlarının sonuçlarını hesaplamadan önce [seçim kuralını kaydettim](analysis/evening_plan.md). Bir hafta önce veya sonra, aynı saatte, Fenerbahçe’nin oynamadığı günlerde her iki akşamda da geçerli olan yarım saatleri karşılaştırdım. Yeterli kaydı olan 20 maçta ortak başlık sayısı maç akşamlarında ortalama 2,57, diğer akşamlarda 0,75 azaldı. Değişimler arasındaki ortalama fark −1,82 başlık. 20 maçın 17’sinde maç akşamındaki değişim daha düşüktü. [32 karşılaştırma](outputs/evening_pairs.csv) 27 ayrı tarihe dayanıyor. Tarihler tekrarlanıyor ve başka olaylar da gündemi etkileyebilir. Bu keşifsel sonuçtan nedensellik çıkaramayız. [Hesap ve dışlamalar](EVIDENCE.md#did-overlap-also-fall-on-other-evenings)
 
+**İstanbul ile diğer şehirlerin arasındaki fark maç akşamlarında daha mı çok açıldı?** 1 Ocak’ta, önceki sonuçları gördükten sonra bu keşifsel sorunun [hesaplama kuralını kaydettim](https://github.com/selimergincan/dsa210-course-project/blob/4f070755e354fe0f62a62c804d7f60fe2158b09b/analysis/city_evening_plan.md). 20 Fenerbahçe maçı için aynı şehirleri bir hafta önce veya sonra aynı saatlerde karşılaştırdım. Her yarım saatte Türkiye’nin ilk 10’undaki farklı başlıkların ne kadarının şehrin ilk 10’una giremediğini ölçtüm. İstanbul’un oranından diğer şehirlerin ortalamasını çıkardım. Maç etiketinin Türkiye’de ilk 10’a girmesi şartı yoktu.
+
+| İstanbul eksi diğer şehirler, yüzde puanı | Önceki üç saat | Sonraki üç saat | Değişim |
+|---|---:|---:|---:|
+| Maç akşamı | +20,73 | +53,96 | +33,23 |
+| Bir hafta önce veya sonra aynı saatler | +26,84 | +33,27 | +6,43 |
+
+Değişimler arasındaki fark **+26,80 yüzde puanıydı**. 20 maçın 16’sında sonuç pozitifti. 27 karşılaştırma tarihinin beşi tekrarlandığından aynı tarihi paylaşan maçları birlikte örnekledim. 15 gruba dayalı %95 bootstrap aralığı +13,72 ile +39,84 puan. Seçili maç etiketini iki tarihte de çıkarınca fark +26,93 puandı. Karşılaştırma tarihlerinin 10’unda başka Süper Lig maçları oynandı. Bunları çıkardığımda kalan 15 maçta fark +30,80 puandı. Başka futbol başlıkları ve eşzamanlı olaylar listelerde kalabilir. Bu sonuç ayrışmanın nedenini göstermiyor. [Ayrıntılar](EVIDENCE.md#did-the-city-gap-widen-more-on-match-evenings) · [Hesap tablosu](outputs/city_evening_summary.csv)
+
 **Tekrar eden başlıklar.** Ana analiz arşivdeki sıra numarasını korur. İlk 10 girdi yerine ilk 10 farklı ve boş olmayan başlığı aldığımızda 2.903 çiftin hiçbirinde seçili etiketin görünürlük sınıfı değişmedi. [Hesaplama](analysis/audit_context.py)
 
 **İlk 10’a giremeyen komşu başlıklar da alt sıralarda mıydı?** 100 çiftin 71’inde hem maç etiketi hem de Türkiye’de hemen yanındaki en az bir başlık şehrin ilk 10’una giremedi. Aynı 71 şehir listesinde maç etiketini 36 kez (%50,7) daha aşağıda buldum. İlk 10’a giremeyen komşular için çift başına ortalama %73,2 çıktı. İki komşudan biri daha aşağıda bulunuyorsa çifte ½ puan verdim. Farkın büyük kısmı İstanbul’dan geliyor. Bu [keşifsel karşılaştırmadaki 71 çift](EVIDENCE.md#what-else-was-below-tenth) 51 farklı Türkiye kaydına dayanıyor.
@@ -235,4 +244,4 @@ Yenilik iddiamızı 18 doğrudan veya yakın birincil çalışmayla karşılaşt
 
 ## Katkı ve tekrar üretim
 
-Vaka seçimi ve pilot yanıtları bana ait. Kaynak tarama, kod, hesap kontrolleri, yazım, arayüz ve kapak görselinde yapay zekâ desteği kullandım. ChatGPT ile çalıştım, Claude’dan bağımsız inceleme istedim. [Kod ve çalıştırma sırası](EVIDENCE.md#rebuild) · [Görsel ve yazı tipi kaynakları](docs/assets/credits.md)
+Vaka seçimi ve pilot yanıtları bana ait. Kaynak tarama, kod, hesap kontrolleri, yazım, arayüz ve kapak görselinde yapay zekâ desteği kullandım. ChatGPT ile çalıştım. Claude hesapları ve yorumları inceledi, başka akşamlarda da şehirleri karşılaştırmayı önerdi. [Kod ve çalıştırma sırası](EVIDENCE.md#rebuild) · [Görsel ve yazı tipi kaynakları](docs/assets/credits.md)

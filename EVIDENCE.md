@@ -438,6 +438,35 @@ Require at least four bin positions with valid pairs on both dates per phase. Av
 
 </details>
 
+### Did the city gap widen more on match evenings?
+
+**Yes, by 26.80 percentage points on average.** The earlier check counted names shared by İstanbul and Türkiye. Here I ask whether İstanbul diverged more than **the same other cities** around kickoff, compared with the same hours a week away. I used every distinct topic in Türkiye’s top ten, including times when the match label never appeared. This is an exploratory follow-up to the 21-game study. The separate 33-game comparison conditions on a nationally visible hashtag.
+
+[Plan saved before calculating these gaps](https://github.com/selimergincan/dsa210-course-project/blob/4f070755e354fe0f62a62c804d7f60fe2158b09b/analysis/city_evening_plan.md) · [Bin counts](outputs/city_evening_bins.csv) · [Date pairs](outputs/city_evening_pairs.csv) · [Summary](outputs/city_evening_summary.csv) · [Code](analysis/audit_city_evenings.py) · [Tests](analysis/test_city_evenings.py)
+
+| İstanbul minus other cities, in percentage points | Earlier three hours | Later three hours | Change |
+|---|---:|---:|---:|
+| Fenerbahçe match evening | +20.73 | +53.96 | +33.23 |
+| Same weekday and clock time, a week earlier or later | +26.84 | +33.27 | +6.43 |
+
+In 16 of the 20 games the gap widened more, or narrowed less, on the match evening. The other four contrasts were negative. The **95% group bootstrap interval was +13.72 to +39.84 points**. Leaving out one group at a time gave +23.69 to +30.10 points.
+
+- **Does the selected label drive this?** Removing it from the national set on both dates, without filling its place, gave **+26.93 points**. Other football topics could remain.
+- **Were comparison evenings free of football?** Fenerbahçe did not play on any of the 27 dates, but the [league calendar](extension/fixtures.csv) shows other Süper Lig matches on ten. Keeping only the 17 dates without a played league fixture gave **+30.80 points** across 15 games and 20 date pairs. This restriction also changes which games contribute.
+
+<details>
+<summary>How the paired calculation works</summary>
+
+I started with the [32 eligible date pairs](outputs/evening_pairs.csv) from the earlier comparison. All 32 passed the city checks, with **367 of 384** possible paired half hours. In each bin I used the original nearest-snapshot rule, a ten-minute tolerance and lists of at least ten entries. Match-night record IDs must match the original paired table. A city needed four common bins in each phase. A bin needed İstanbul and at least seven of the same other cities on both dates. A date pair needed four such bins per phase.
+
+Each row of the bin file identifies the game, date, phase and half hour. The column named for a city counts distinct nonempty national top-ten names absent from its local top ten. Divide by `topics`. Blanks indicate unavailable pairs. For the label removal check, subtract the city's `_label` indicator from its count and `has_label` from the denominator. Ranks below ten never fill a vacancy.
+
+For each bin, subtract the other cities’ mean miss rate from İstanbul’s. Average bins within each three-hour phase. Subtract the earlier gap from the later one on each date, then subtract the comparison change from the match change. Average the available date pairs per game, then give each game equal weight. Differences use unrounded values.
+
+Five comparison dates recur. I kept games connected by a shared comparison date together in 15 groups, ordered by smallest numeric fixture ID. I drew 15 groups with replacement per draw using Python `Random(20270101).choices`, retained equal game weights and took sorted positions 250 and 9,750 of 10,000 draws. This interval does not capture all calendar dependence. I selected İstanbul after seeing the main results. Concurrent events and changing lists could explain the contrast.
+
+</details>
+
 ## Timing check
 
 The original comparison pairs the city with one national snapshot. As an exploratory diagnostic, we went back to the national archives. For **every valid city record** we took the nearest national observations strictly before and after it. Each had to be in the original half hour, within ten minutes of the city observation and at least ten entries long. One of these can be the original national observation. The two records therefore provide context rather than independent replication.
@@ -465,7 +494,7 @@ Across all cities, changes ranged from +1.83 points at rank 15 to +7.08 at rank 
 
 ## Rebuild
 
-**Offline.** The [short commands](README.md#reproduce) use Python’s standard library. The [runner](analysis/reproduce.py) checks four saved fingerprints and reproduces 15 outputs from the published tables and [ranks](docs/data.js). The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions. It links the 100 headline pairs to times and ranks. Checking the ranks against the original lists requires the full run.
+**Offline.** The [short commands](README.md#reproduce) use Python’s standard library. The [runner](analysis/reproduce.py) checks four saved fingerprints and reproduces 17 outputs from the published tables and [ranks](docs/data.js). The [rank audit](analysis/audit_headline.py) checks all 3,024 slots, including exclusions. It links the 100 headline pairs to times and ranks. Checking the ranks against the original lists requires the full run.
 
 **Full verification.** From the repository root, use Python 3.13 and Node.js. The downloader checks each archive against its [catalogue](data/dataverse_manifest.csv) size and MD5. If Harvard returns a maintenance page or HTTP 429, use the offline checks and consult [Dataverse status](https://support.dataverse.harvard.edu/status) before retrying. Skip the first command if all 78 archives are already in `data/raw/`.
 
@@ -500,6 +529,7 @@ node analysis/audit_label_source_timing.cjs
 python analysis/audit_context.py
 python analysis/audit_followup.py
 python analysis/audit_evenings.py
+python analysis/audit_city_evenings.py
 python analysis/audit_recovery.py
 python analysis/audit_fixture_names.py
 python analysis/audit_pilot_labels.py
@@ -534,6 +564,6 @@ Here every city contributed six pairs per phase. The game therefore went from 2/
 
 The browser suite checks all 12,096 city–interval classifications (21 matches × 12 cities × 12 slots × 4 display settings). It compares the 12-city rates at each setting and all city exclusions with the Python tables. It also exercises keyboard navigation, both languages, 20 viewport widths and offline assets. The [uncertainty plot](docs/intervals.js) uses the original spelling throughout. Its three estimates and six endpoints come from the same analysis as the [interval table](outputs/depth_contrasts.csv). The site reads only the exported observations and local assets. The images in the README capture its original spelling setting.
 
-**Verification on 30 December 2026.** All 97 main tests and 15 extension tests passed. The four design fingerprints matched. The main runner verified 78 previously downloaded archives and regenerated 52 files. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
+**Verification on 1 January 2027.** All 105 main tests and 15 extension tests passed. The four design fingerprints matched. The main runner verified 78 previously downloaded archives and regenerated 55 files, including the three new city and evening tables. All matched after normalizing line endings. This count excludes the separate online EuroLeague screen, manual responses, frozen records and screenshots.
 
 The [league extension](extension/README.md#reproduce) also matched the 199 TFF fixtures and the archived national and city ranks. Use the 1,745 rows of [rank flags](extension/neighbours.csv) and the city timestamps to reproduce the [two post hoc checks](extension/context.csv) offline. The full run verifies the flags against the names on the lists. A fresh download of one archive returned HTTP 429 during this check.

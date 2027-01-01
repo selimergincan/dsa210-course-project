@@ -1,0 +1,4 @@
+sample,games,date_pairs,dates,groups,status,positive,tied,negative,match_pre,match_post,comparison_pre,comparison_post,match_change,comparison_change,contrast,omit_min,omit_max,lower,upper
+all,20,32,27,15,reported,16,0,4,20.727089,53.956216,26.839728,33.265849,33.229127,6.426121,26.803006,23.687729,30.095384,13.721554,39.840170
+without_label,20,32,27,15,reported,16,0,4,20.928455,54.280663,26.839728,33.265849,33.352209,6.426121,26.926088,24.002474,29.969239,,
+no_league_on_comparison_date,15,20,17,12,reported,13,0,2,22.859913,53.967405,26.416744,26.728793,31.107492,0.312049,30.795442,26.489263,33.716078,,

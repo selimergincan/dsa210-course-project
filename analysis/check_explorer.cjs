@@ -57,8 +57,29 @@ async function checkPrimarySummary(page) {
   }
 }
 
+async function checkCityEvenings(page) {
+  const [main,removed]=report("city_evening_summary.csv");
+  const section=page.locator("#city-evenings");
+  await section.locator("summary").click();
+  for(const tr of [true,false]) {
+    await page.locator(tr?"#tr":"#en").click();
+    const format=n=>Number(n).toFixed(2).replace(".",tr?",":".");
+    const expected=["match","comparison"].flatMap(side=>
+      ["pre","post","change"].map(phase=>"+"+format(main[side+"_"+phase])));
+    assert.deepEqual(await section.locator("td").allTextContents(),expected);
+    const text=await section.innerText();
+    for (const value of [main.contrast,main.lower,main.upper,removed.contrast]) {
+      assert.ok(text.includes(format(value)),value);
+    }
+    assert.ok(text.includes(main.dates));
+  }
+  await section.locator("summary").click();
+}
+
 async function checkClubs(page) {
   const rows=report("../extension/comparison.csv");
+  const entries=report("../extension/entry.csv");
+  const shared=entries.find(r=>r.sample==="without_FB" && r.rule==="shared_equal_game");
   const context=report("../extension/context.csv");
   const near=context.find(r=>r.measure==="neighbours");
   const paired=context.find(r=>r.measure==="label_minus_neighbours");
@@ -97,8 +118,12 @@ async function checkClubs(page) {
       assert.deepEqual(await area.locator("#club-bars h3 span").allTextContents(),
         samples.map(r=>tr?r.games+" maç · "+r.starts+" ortak kayıt":r.games+" games · "+r.starts+" shared snapshots"));
       const message=await area.locator("#club-bars p").last().textContent();
+      const interval=next?shared:samples[0];
+      const signed=value=>(+value<0?"−":"+")+Math.abs(+value).toFixed(2).replace(".",tr?",":".");
+      assert.deepEqual(message.match(/[+−]\d+[.,]\d{2}/g),
+        (next?[interval.gap_pp,interval.lower_pp,interval.upper_pp]:[interval.lower_pp,interval.upper_pp]).map(signed));
       if(next) {
-        const entry=report("../extension/entry.csv").filter(r=>r.rule==="all_pairs");
+        const entry=entries.filter(r=>r.rule==="all_pairs");
         const labels=await area.locator("#club-bars tbody th").allTextContents();
         assert.deepEqual(labels.map(label=>label.split(" · ").pop()),entry.map(r=>r.games+(tr?" maç":" games")));
         assert.deepEqual(await area.locator("#club-bars td").allTextContents(),
@@ -180,6 +205,7 @@ async function checkFollowup(page) {
 
 async function checkHeadline(page) {
   await checkPrimarySummary(page);
+  await checkCityEvenings(page);
   await checkClubs(page);
   const followup=await checkFollowup(page);
   const pairs=report("headline_pairs.csv");
@@ -452,8 +478,8 @@ async function check(page) {
     assert.equal(selected.length,istanbul?1:11);
     return (selected.reduce((sum,r)=>sum+Number(r.shared_out_of_9),0)/selected.length).toFixed(2);
   }));
-  await click(".city-context summary");
-  assert.deepEqual(await page.locator(".city-context td").allTextContents(),contextNumbers);
+  await click("#city-overlap summary");
+  assert.deepEqual(await page.locator("#city-overlap td").allTextContents(),contextNumbers);
   await click("#open-example");
   assert.equal(await text("#quick-note"),"Türkiye #4 · İstanbul #11");
   await click("#quick-depth");
@@ -643,7 +669,7 @@ async function check(page) {
   assert.match(await text(".story-grid p"),/%42 ile %56/);
   assert.deepEqual(await page.locator("#recovery td").allTextContents(),recovered(true));
   assert.match(await text("#trace .trace-intro"),/1\.456.*100.*56.*44/);
-  assert.deepEqual(await page.locator(".city-context td").allTextContents(),contextNumbers.map(s=>s.replace(".",",")));
+  assert.deepEqual(await page.locator("#city-overlap td").allTextContents(),contextNumbers.map(s=>s.replace(".",",")));
   await click("#open-example");
   assert.equal(await text("#quick-depth"),"İlk 20’yi göster");
   assert.deepEqual(await page.locator("#quick-decisions span:not([aria-hidden])").allTextContents(),
