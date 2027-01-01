@@ -629,6 +629,14 @@ footer a{white-space:nowrap}
   :root{scroll-behavior:auto}
   *{transition:none!important}
 }
+/* Keep the study readable until the interactive charts are ready. */
+body:not(.static-view) .static-only,
+.static-view :is(.skip,#nav,.language,.menu,.actions:not(.reports),.primary-summary a,
+  .story-grid .city-jump,.story-grid>div+div,#followup,#names,#trace,
+  #explorer,#findings,#city-check,.club-figure,#method){display:none}
+.static-view :is(.story-grid,.clubs>.wrap){grid-template-columns:1fr;max-width:78ch}
+.static-view :is(.story,.primary-summary,.hero p){display:block}
+
 /* The GitHub figure uses this same print layout with the opening selection. */
 @media print{
   #quick-check:not([hidden]),#spelling-check,#eleventh{display:none}

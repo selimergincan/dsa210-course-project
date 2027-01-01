@@ -753,7 +753,10 @@
     if (clubNext) {
       const caption = t("All eligible misses · entries / pairs","İzlenebilen tüm kaçırmalar · giriş / çift");
       const header = "<thead><tr><th scope=\"col\">"+t("Sample","Örneklem")+"</th><th scope=\"col\">İstanbul</th><th scope=\"col\">"+t("Others","Diğerleri")+"</th></tr></thead>";
-      const lines = [[t("Without Fenerbahçe","Fenerbahçe hariç"),"12/51","81/155"],["Fenerbahçe","6/40","36/45"]];
+      const lines = [
+        [t("Without Fenerbahçe · 28 games","Fenerbahçe hariç · 28 maç"),"12/51","81/155"],
+        [t("Fenerbahçe · 14 games","Fenerbahçe · 14 maç"),"6/40","36/45"]
+      ];
       const body = lines.map(([name,a,b])=>'<tr><th scope="row">'+name+'</th><td>'+a+'</td><td>'+b+'</td></tr>').join("");
       $("club-bars").insertAdjacentHTML("beforeend","<table><caption>"+caption+"</caption>"+header+"<tbody>"+body+"</tbody></table>");
     }
@@ -866,5 +869,6 @@
   });
   setupChart();
   language(false);
+  document.body.classList.remove("static-view");
   trackSection();
 })();

@@ -2,9 +2,9 @@
 
 [See the two comparisons](https://selimergincan.github.io/dsa210-course-project/#other-clubs) · [Plan saved before the counts](https://github.com/selimergincan/dsa210-course-project/blob/c68fbb4f387adda32e76af94aa47dcb76e623b21/extension/PLAN.md) · [All 151 predictions](coverage.csv) · [Türkçe](../PROJE_PROTOKOLU.md#fenerbahçe-oynamadığında)
 
-**One pattern carried over.** When a match hashtag reached Türkiye’s top ten, it missed İstanbul’s top ten more often than it missed other cities’. In 33 games without Fenerbahçe, the difference was **+35.73 percentage points**. Lower ranks accounted for 17.60 points and absences from the returned list for 18.13.
+**How did İstanbul compare with other cities?** I compared cities at [149 matched observations](starts.csv) across 33 games without Fenerbahçe. Each observation fell in the three hours from kickoff, with the match hashtag in Türkiye’s top ten. Giving each game equal weight, I found that the hashtag missed the local top ten **35.73 percentage points** more often in İstanbul than elsewhere. Lower ranks accounted for 17.60 points and absences for 18.13. [Neighbouring topics](#was-the-gap-specific-to-match-hashtags) also showed a large gap (+30.30 points). We cannot tell whether the match hashtags differed from their neighbours.
 
-**The next half hour depends on which misses we count.** Across all eligible pairs, 12/51 İstanbul misses and 81/155 elsewhere entered the local top ten, a 28.73-point gap. Requiring a shared miss and giving games equal weight left a 3.29-point gap. Only 15 games contribute to that second estimate.
+**The next half hour depends on which misses we count.** Across all eligible pairs in 28 games, 12/51 İstanbul misses and 81/155 elsewhere entered the local top ten, a 28.73-point gap. Requiring a shared miss and giving games equal weight left a 3.29-point gap. Only 15 games contribute to that second estimate.
 
 This exploratory comparison uses the same January–June 2023 archive. It asks what happened **given national visibility**. The [primary study](../README.md#results) still compares all eligible times before and after kickoff in 21 Fenerbahçe matches. No games or labels were added to it.
 

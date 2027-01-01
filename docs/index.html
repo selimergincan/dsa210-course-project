@@ -14,7 +14,7 @@
   <script defer src="names.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body class="static-view">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <defs>
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
@@ -54,6 +54,10 @@
         <div class="eyebrow"><i></i><span data-tr="Fenerbahçe · Twitter gündemi · 2023">Fenerbahçe · Twitter trends · 2023</span></div>
         <h1><span data-tr="İLK 10’UN">BEYOND THE</span><br><em data-tr="ÖTESİNDE">TOP TEN</em></h1>
         <p data-tr="15 Nisan’da Fenerbahçe–Ankaragücü etiketi Türkiye’de 4., İstanbul’da 11. sıradaydı. 21 maçta, başlama vuruşundan sonraki üç saatte etiket 100 kez Türkiye’de ilk 10’a girip şehirde giremedi. Bu 100 kaydın 53’ü İstanbul’a aitti.">On 15 April the Fenerbahçe–Ankaragücü hashtag ranked 4th in Türkiye and 11th in İstanbul. I checked the three hours from kickoff in 21 matches. Of 100 cases where the label made the national top ten but missed a city’s, 53 were in İstanbul.</p>
+        <div class="actions reports static-only">
+          <a class="primary" href="https://github.com/selimergincan/dsa210-course-project/blob/main/README.md">Read the study</a>
+          <a class="ghost" lang="tr" href="https://github.com/selimergincan/dsa210-course-project/blob/main/PROJE_PROTOKOLU.md">Türkçe rapor</a>
+        </div>
         <div class="actions">
           <a class="primary" id="open-example" href="#explorer"><span data-tr="Örneği gör">See the example</span><svg><use href="#down"/></svg></a>
           <a class="ghost" href="#story" id="all-pairs"><span data-tr="100 uyuşmazlık">100 top-ten misses</span><svg><use href="#next"/></svg></a>
@@ -64,7 +68,8 @@
       <div class="wrap">
         <div>
           <h2 data-tr="Maç başlayınca ilk 10’daki uyuşmazlıklar arttı mı?">Did top-ten mismatches become more frequent after kickoff?</h2>
-          <p id="primary-summary"></p>
+          <p class="static-only">I compared the three hours before kickoff with the three hours after. I counted a mismatch when the label appeared in only one top-ten list, national or local.</p>
+          <p id="primary-summary">The average change was +3.39 percentage points (95% interval −0.77 to +8.06). A small decline is also plausible.</p>
         </div>
         <a href="#findings"><span data-tr="Öncesini ve sonrasını karşılaştır">Compare before and after</span><svg aria-hidden="true"><use href="#down"/></svg></a>
       </div>
@@ -143,7 +148,6 @@
         <p><strong data-tr="Etiket seçimi önemli.">The label matters.</strong> <span data-tr="Konyaspor için maç öncesi paylaşımındaki #FBvKNY etiketini, 4 Mart için Kayserispor - Fenerbahçe adını kullandığımızda şehirde 10. sıranın altında görünenlerin oranı 56/100’den 45/99’a iniyor.">Substituting the pre-match hashtag #FBvKNY for Konyaspor and the fixture name Kayserispor - Fenerbahçe for 4 March lowers the share below tenth from 56/100 to 45/99.</span> <a href="https://github.com/selimergincan/dsa210-course-project/blob/main/EVIDENCE.md#does-the-headline-depend-on-the-label" target="_blank" rel="noopener" data-tr="Dört kuralı karşılaştır">Compare all four rules</a></p>
       </details>
     </div>
-    <noscript><p class="wrap">Enable JavaScript for the explorer or <a href="https://github.com/selimergincan/dsa210-course-project/blob/main/README.md">read the full study on GitHub</a>.</p></noscript>
     <section id="explorer" class="wrap chapter">
       <div class="chapter-head">
         <h2 data-tr="Maç incelemesi">Match explorer</h2>
@@ -365,9 +369,9 @@
       <div class="wrap">
         <div>
           <div class="eyebrow"><i></i><span data-tr="Ayrı keşifsel çalışma · Süper Lig">Separate exploratory study · Süper Lig</span></div>
-          <h2 id="clubs-title" data-tr="Fenerbahçe oynamadığında da aynı fark var mı?">Does the gap persist without Fenerbahçe?</h2>
-          <p data-tr="Fenerbahçe’nin oynamadığı 151 maç için birer etiket oluşturdum. 34’ü Türkiye’de ilk 10’a girdi. 33 maçta İstanbul’u aynı Türkiye kaydına bağlı en az yedi şehirle karşılaştırdım. Şehirlerin kayıt saatleri farklı olabiliyor.">I built one hashtag per game for 151 games without Fenerbahçe. In 34 it reached Türkiye’s top ten. In 33 I could compare İstanbul with at least seven other cities matched to the same national snapshot. Local recording times can differ.</p>
-          <p data-tr="İstanbul’da etiketin ilk 10’u kaçırma oranı 35,73 puan daha yüksekti. Sonraki yarım saatin sonucu, hangi kayıtları saydığımıza bağlı. 33 maçın 25’inde Beşiktaş veya Galatasaray oynadı.">İstanbul’s miss rate was 35.73 percentage points higher. The gap in next-half-hour entry rates depended on which misses we counted. Beşiktaş or Galatasaray played in 25 of the 33 games.</p>
+          <h2 id="clubs-title" data-tr="Fenerbahçe oynamadığında İstanbul diğer şehirlerden nasıl ayrıştı?">Without Fenerbahçe, how did İstanbul compare with other cities?</h2>
+          <p data-tr="Fenerbahçe’nin oynamadığı 151 maç için birer etiket oluşturdum. Başlama vuruşundan sonraki üç saatte 34’ü Türkiye’de ilk 10’a girdi. 33 maçta eşleşen 149 Türkiye kaydının her birinde İstanbul’u en az yedi başka şehirle karşılaştırdım. Şehirlerin kayıt saatleri farklı olabiliyor.">I built one hashtag for each of 151 games without Fenerbahçe. In 34 games the hashtag reached Türkiye’s top ten in the three hours from kickoff. Across 33 games I compared İstanbul with at least seven other cities at each of 149 matched national snapshots. Local recording times can differ.</p>
+          <p data-tr="Maçlara eşit ağırlık verince etiketin ilk 10’u kaçırma oranı İstanbul’da 35,73 puan daha yüksekti. Sonraki yarım saatin sonucu, hangi kayıtları saydığımıza bağlı. 33 maçın 25’inde Beşiktaş veya Galatasaray oynadı.">With each game weighted equally, İstanbul’s miss rate was 35.73 percentage points higher. The gap in next-half-hour entry rates depended on which misses we counted. Beşiktaş or Galatasaray played in 25 of the 33 games.</p>
         </div>
         <div class="club-figure">
           <div class="segments">
@@ -378,7 +382,7 @@
           <small data-tr="Grafikte her maça eşit ağırlık verdim. Fenerbahçe için ana çalışmadaki etiketleri korudum. İki örneklem ayrı hesaplandı.">The bars give each game equal weight. Fenerbahçe keeps its original labels. The samples are calculated separately.</small>
         </div>
         <div class="club-check">
-          <h3 data-tr="Fark maç etiketine özgü mü?">Was the gap specific to match hashtags?</h3>
+          <h3 data-tr="İlk 10’u kaçırmadaki 35,73 puanlık fark maç etiketine özgü mü?">Was the 35.73-point gap in top-ten misses specific to match hashtags?</h3>
           <p id="club-context" data-tr="Bunu söyleyemiyoruz. Türkiye sıralamasında etikete komşu başlıklarda da fark 30,30 puandı. Etiketin ek 5,43 puanlık farkı belirsiz (%95 aralık −4,54 ile +16,24). İlk 10’daki diğer tüm başlıklarla karşılaştırınca ek fark −3,08 puan oldu.">We can’t tell. Neighbouring topics in Türkiye’s top ten showed a 30.30-point gap on the same lists. The extra 5.43 points for hashtags were uncertain (95% interval −4.54 to +16.24). Against all other top-ten topics, the difference switched to −3.08 points.</p>
           <a class="city-jump" href="https://github.com/selimergincan/dsa210-course-project/tree/main/extension" data-tr="151 maçı, etiket kaynaklarını ve belirsizliği incele">See all 151 games, label sources and uncertainty</a>
         </div>

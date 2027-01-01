@@ -15,19 +15,37 @@ function report(file) {
   });
 }
 
-async function checkPrimarySummary(page) {
+function assertPrimarySummary(summary,lang) {
   const primary=report("depth_contrasts.csv").find(row=>row.measure==="10");
+  const values=[primary.mean_change_pp,primary.ci95_low_pp,primary.ci95_high_pp];
+  assert.deepEqual(summary.match(/[+−]\d+[.,]\d{2}/g),values.map(raw=>{
+    const n=Number(raw);
+    return (n<0?"−":"+")+Math.abs(n).toFixed(2).replace(".",lang==="tr"?",":".");
+  }));
+  assert.match(summary,lang==="tr"?/düşüş de olası/:/decline is also plausible/);
+}
+
+const explorerUrl=process.env.EXPLORER_URL || pathToFileURL(path.resolve(__dirname,"../docs/index.html")).href;
+
+async function checkWithoutScripts(page) {
+  await page.goto(explorerUrl);
+  assert.ok(await page.locator("#primary-summary").isVisible());
+  assertPrimarySummary(await page.locator("#primary-summary").innerText(),"en");
+  const reports=page.locator(".reports a:visible");
+  assert.deepEqual(await reports.evaluateAll(links=>links.map(a=>a.href.split("/").pop())),
+    ["README.md","PROJE_PROTOKOLU.md"]);
+  assert.equal(await page.locator("button:visible").count(),0);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.close();
+}
+
+async function checkPrimarySummary(page) {
+  assert.ok(await page.locator(".reports").isHidden());
   const link=page.locator(".primary-summary a");
   assert.equal(await link.getAttribute("href"),"#findings");
   for(const lang of ["tr","en"]) {
     await page.locator("#"+lang).click();
-    const summary=await page.locator("#primary-summary").textContent();
-    const values=[primary.mean_change_pp,primary.ci95_low_pp,primary.ci95_high_pp];
-    assert.deepEqual(summary.match(/[+−]\d+[.,]\d{2}/g),values.map(raw=>{
-      const n=Number(raw);
-      return (n<0?"−":"+")+Math.abs(n).toFixed(2).replace(".",lang==="tr"?",":".");
-    }));
-    assert.match(summary,lang==="tr"?/düşüş de olası/:/decline is also plausible/);
+    assertPrimarySummary(await page.locator("#primary-summary").innerText(),lang);
     await link.focus();
     await page.keyboard.press("Enter");
     await page.waitForURL(/#findings$/);
@@ -53,6 +71,12 @@ async function checkClubs(page) {
       assert.ok(overview.includes(term),term);
     }
     const baseGap=(+rows[0].gap_pp).toFixed(2).replace(".",tr?",":".");
+    assert.match(await area.locator("#clubs-title").innerText(),tr?/İstanbul diğer şehirlerden/:/İstanbul compare with other cities/);
+    const description=await area.locator(".wrap > div:first-child p").first().innerText();
+    for (const term of [rows[0].games,rows[0].starts,tr?"üç saatte":"three hours from kickoff"]) {
+      assert.ok(description.includes(term),term);
+    }
+    assert.ok((await area.locator(".club-check h3").innerText()).includes(baseGap));
     assert.ok((await area.locator(".wrap > div:first-child p").last().textContent()).includes(baseGap));
     const text=await area.locator("#club-context").textContent();
     for(const value of [near.gap_pp,paired.gap_pp,paired.lower_pp,paired.upper_pp,broad.gap_pp]) {
@@ -75,6 +99,8 @@ async function checkClubs(page) {
       const message=await area.locator("#club-bars p").last().textContent();
       if(next) {
         const entry=report("../extension/entry.csv").filter(r=>r.rule==="all_pairs");
+        const labels=await area.locator("#club-bars tbody th").allTextContents();
+        assert.deepEqual(labels.map(label=>label.split(" · ").pop()),entry.map(r=>r.games+(tr?" maç":" games")));
         assert.deepEqual(await area.locator("#club-bars td").allTextContents(),
           entry.flatMap(r=>[r.istanbul_hits+"/"+r.istanbul_total,r.other_hits+"/"+r.other_total]));
         for(const r of [entry[0],samples[0]]) {
@@ -329,7 +355,7 @@ async function check(page) {
     }
   });
   page.setDefaultTimeout(5000);
-  const response = await page.goto(hostedUrl || pathToFileURL(path.resolve(__dirname,"../docs/index.html")).href);
+  const response = await page.goto(explorerUrl);
   if (hostedUrl) assert.equal(response.status(), 200);
   const repo = "https://github.com/selimergincan/dsa210-course-project";
   assert.equal(await page.locator("a.repo").getAttribute("href"), repo);
@@ -669,7 +695,9 @@ async function check(page) {
 (async()=>{
   const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || "chrome",headless:true});
   try {
-    await check(await browser.newPage({reducedMotion:"reduce",offline:!process.env.EXPLORER_URL}));
+    const options={reducedMotion:"reduce",offline:!process.env.EXPLORER_URL};
+    await checkWithoutScripts(await browser.newPage({...options,javaScriptEnabled:false,viewport:{width:320,height:680}}));
+    await check(await browser.newPage(options));
   } finally {
     await browser.close();
   }
