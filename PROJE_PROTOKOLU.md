@@ -1,6 +1,6 @@
 # Fenerbahçe maçlarında ilk 10’un ötesi
 
-Selim Ergincan · DSA 210 · Sabancı Üniversitesi · 28 Aralık 2026
+Selim Ergincan · DSA 210 · Sabancı Üniversitesi · Son analiz 30 Aralık 2026
 
 [Etkileşimli siteyi aç](https://selimergincan.github.io/dsa210-course-project/) · [İngilizce rapor](README.md) · [Tekrar üretim](EVIDENCE.md#rebuild) · [30 Kasım tasarımı](https://github.com/selimergincan/dsa210-course-project/blob/99c5e1bfc559110a94b75fe92b390a16fe410fed/PROJE_PROTOKOLU.md) · [2 Aralık’ta saklanan metin](outputs/protocol_pre_analysis.md) · [Dosya parmak izleri](outputs/pre_analysis_versions.json)
 

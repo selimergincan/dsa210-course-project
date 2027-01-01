@@ -15,6 +15,30 @@ function report(file) {
   });
 }
 
+async function checkPrimarySummary(page) {
+  const primary=report("depth_contrasts.csv").find(row=>row.measure==="10");
+  const link=page.locator(".primary-summary a");
+  assert.equal(await link.getAttribute("href"),"#findings");
+  for(const lang of ["tr","en"]) {
+    await page.locator("#"+lang).click();
+    const summary=await page.locator("#primary-summary").textContent();
+    const values=[primary.mean_change_pp,primary.ci95_low_pp,primary.ci95_high_pp];
+    assert.deepEqual(summary.match(/[+−]\d+[.,]\d{2}/g),values.map(raw=>{
+      const n=Number(raw);
+      return (n<0?"−":"+")+Math.abs(n).toFixed(2).replace(".",lang==="tr"?",":".");
+    }));
+    assert.match(summary,lang==="tr"?/düşüş de olası/:/decline is also plausible/);
+    await link.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL(/#findings$/);
+    const target=await page.locator("#findings h2").boundingBox();
+    const header=await page.locator("header").boundingBox();
+    assert.ok(target.y>=header.y+header.height-1 && target.y<page.viewportSize().height);
+    await page.locator(".brand").click();
+    await page.waitForURL(/#overview$/);
+  }
+}
+
 async function checkClubs(page) {
   const rows=report("../extension/comparison.csv");
   const context=report("../extension/context.csv");
@@ -129,6 +153,7 @@ async function checkFollowup(page) {
 }
 
 async function checkHeadline(page) {
+  await checkPrimarySummary(page);
   await checkClubs(page);
   const followup=await checkFollowup(page);
   const pairs=report("headline_pairs.csv");

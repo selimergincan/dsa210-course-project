@@ -460,6 +460,10 @@
   };
   function renderIntervals() {
     const chart = window.MATCH_INTERVALS;
+    const [change,lower,upper] = chart["10"].map(signed);
+    $("primary-summary").textContent = t(
+      `The average change was ${change} percentage points (95% interval ${lower} to ${upper}). A small decline is also plausible.`,
+      `Ortalama değişim ${change} yüzde puanıydı (%95 aralık ${lower} ile ${upper}). Küçük bir düşüş de olası.`);
     for(const [host,k] of [["primary-delta","10"],["paired-delta","10_minus_full"]]) {
       const [value,low,high]=chart[k].map(signed);
       $(host).innerHTML=value+' <span>'+t("95% interval ","%95 aralık ")+low+t(" to "," ile ")+high+'</span>';
